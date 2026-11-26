@@ -298,6 +298,10 @@ td.b{font-weight:600}
 .entry-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 .entry-photo-name{font-size:9.5px;color:var(--muted);display:block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+
+.entry-table .entry-name-in{width:100%;min-width:150px;padding:5px 7px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--ink);font-size:10.5px;margin-top:3px}
+.entry-table .entry-del{border:1px solid #e7c4bd;background:var(--danger-soft);color:var(--danger);border-radius:7px;padding:4px 8px;font-size:10px;cursor:pointer;margin-top:4px}
+
 /* ---------- video reference & ERP demo cards ---------- */
 .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .video-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow);min-width:0}
