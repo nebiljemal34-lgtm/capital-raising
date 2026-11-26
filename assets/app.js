@@ -373,19 +373,27 @@
   }
 
   function renderBaltena() {
-    var body = $('#baltenaBody');
-    if (!body) return;
-    body.innerHTML = '';
+    var grid = $('#baltenaGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
     (D.baltena || []).forEach(function (b) {
-      var tr = el('tr');
-      tr.appendChild(el('td', null, String(b.n)));
-      tr.appendChild(el('td', null, tx(b.name)));
-      tr.appendChild(el('td', null, b.pack));
-      tr.appendChild(el('td','r', b.price));
-      tr.appendChild(el('td', null, tx(b.group)));
-      body.appendChild(tr);
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', String(b.n).padStart(2,'0') + ' · ' + tx(b.group)));
+      inn.appendChild(el('h4', null, tx(b.name)));
+      if (b.name && b.name.am) inn.appendChild(el('div','am', b.name.am));
+      inn.appendChild(el('div','cat-note', b.pack + ' · ' + tx(b.note || '')));
+      inn.appendChild(el('div','price', (am() ? 'የተገመተ ዋጋ፡ ' : 'Proposed: ') + b.price));
+      var meta = el('div','meta');
+      meta.appendChild(el('span','badge warn', am() ? 'ገና አልጀመረም' : 'Not started'));
+      meta.appendChild(el('span','badge bad', am() ? 'ግምት' : 'Estimate'));
+      inn.appendChild(meta);
+      card.appendChild(inn);
+      grid.appendChild(card);
     });
-    setText('#baltenaCount', am() ? '45 ዕቃዎች' : '45 items');
+    setText('#baltenaCount', (D.baltena || []).length + (am() ? ' ዕቃዎች' : ' items'));
   }
 
   function renderProducts() {

@@ -254,7 +254,8 @@ td.b{font-weight:600}
 .tabs button{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 12px;font-size:11px;cursor:pointer}
 .tabs button.on{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
 .prod{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.prod-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.prod-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:0 12px 26px -10px rgba(11,37,55,.30),0 3px 8px rgba(11,37,55,.09);transition:transform .16s ease,box-shadow .16s ease}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(11,37,55,.36),0 4px 10px rgba(11,37,55,.12)}
 .prod-card .ph{border:0;border-radius:0;min-height:150px;background:repeating-linear-gradient(135deg,#f1e8d7 0 8px,#f7f1e5 8px 16px)}
 .prod-card .in{padding:13px}
 .prod-card h4{font-family:var(--font-ui);font-weight:700;font-size:13px;color:var(--navy-800)}
@@ -440,7 +441,7 @@ td.b{font-weight:600}
   body.print-all .demo-app{min-height:0}
   body.print-all .table-wrap,body.print-all .demo-table-wrap{max-height:none!important;height:auto!important;overflow:visible!important}
   body.print-all .tabs{display:none!important}
-  .card,.kpi,.bcard,.prod-card{break-inside:avoid;box-shadow:none}
+  .card,.kpi,.bcard,.prod-card{break-inside:avoid;box-shadow:none!important}
   table{font-size:8pt;min-width:0}
   .chart svg{max-height:60mm}
   a{text-decoration:none}
@@ -972,7 +973,7 @@ td.b{font-weight:600}
       <div class="prod" id="sixMonthGrid"></div>
       <h3 class="cat-head" data-en="Baltinas" data-am="ባልቲናዎች">Baltinas</h3>
       <div class="card"><div class="card-head"><div><h2 data-en="Proposed Baltina Product & Price List" data-am="የባልቲና ምርቶችና ዋጋዎች">Proposed Baltina Product &amp; Price List</h2> <span class="badge info" id="baltenaCount">45 items</span><p data-en="45 supplied items · proposed price ranges shown as supplied · planning reference, not fixed quotes" data-am="45 የተሰጡ ዕቃዎች · የተገመቱ ዋጋዎች እንደተሰጡ ይታያሉ · የእቅድ ማጣቀሻ፣ የተረጋገጠ ዋጋ አይደለም">45 supplied items · proposed price ranges shown as supplied · planning reference, not fixed quotes</p></div></div>
-        <div class="table-wrap"><table><thead><tr><th>#</th><th data-en="Product" data-am="ምርት">Product</th><th data-en="Pack" data-am="ጥቅል">Pack</th><th class="r" data-en="Proposed price range" data-am="የተገመተ የዋጋ ክልል">Proposed price range</th><th data-en="Group" data-am="ቡድን">Group</th></tr></thead><tbody id="baltenaBody"></tbody></table></div>
+        <div class="prod" id="baltenaGrid"></div>
         <div class="callout warn mt"><div class="ci">!</div><div><b data-en="Pricing caveat" data-am="የዋጋ ማስጠንቀቂያ">Pricing caveat</b> <span data-en="These are proposed planning ranges from the supplied list, not quotations. Brand, importer margin, freight, currency movement and packaging can change landed cost. Photos are placeholders. Local and export prices are shown separately on the 6-month cards." data-am="እነዚህ ከተሰጠው ዝርዝር የተወሰዱ የእቅድ ዋጋዎች እንጂ ገላጭ ዋጋዎች አይደሉም። የምርት ስም፣ የአስመጪ ትርፍ፣ ጭነት፣ የገንዘብ መለዋወጥና ማሸጊያ ዋጋውን ሊቀይሩት ይችላሉ። ፎቶዎች ቦታዎች ናቸው። የሀገር ውስጥና የወጪ ዋጋዎች በ6 ወር ካርዶች ላይ ለየት ብለው ይታያሉ።">These are proposed planning ranges from the supplied list, not quotations. Brand, importer margin, freight, currency movement and packaging can change landed cost. Photos are placeholders. Local and export prices are shown separately on the 6-month cards.</span></div></div>
       </div>
       <h3 class="cat-head" data-en="Dried fruits" data-am="ደረቅ ፍራፍሬዎች">Dried fruits</h3>
@@ -5969,19 +5970,27 @@ window.BAREEDA_DATA = {
   }
 
   function renderBaltena() {
-    var body = $('#baltenaBody');
-    if (!body) return;
-    body.innerHTML = '';
+    var grid = $('#baltenaGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
     (D.baltena || []).forEach(function (b) {
-      var tr = el('tr');
-      tr.appendChild(el('td', null, String(b.n)));
-      tr.appendChild(el('td', null, tx(b.name)));
-      tr.appendChild(el('td', null, b.pack));
-      tr.appendChild(el('td','r', b.price));
-      tr.appendChild(el('td', null, tx(b.group)));
-      body.appendChild(tr);
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', String(b.n).padStart(2,'0') + ' · ' + tx(b.group)));
+      inn.appendChild(el('h4', null, tx(b.name)));
+      if (b.name && b.name.am) inn.appendChild(el('div','am', b.name.am));
+      inn.appendChild(el('div','cat-note', b.pack + ' · ' + tx(b.note || '')));
+      inn.appendChild(el('div','price', (am() ? 'የተገመተ ዋጋ፡ ' : 'Proposed: ') + b.price));
+      var meta = el('div','meta');
+      meta.appendChild(el('span','badge warn', am() ? 'ገና አልጀመረም' : 'Not started'));
+      meta.appendChild(el('span','badge bad', am() ? 'ግምት' : 'Estimate'));
+      inn.appendChild(meta);
+      card.appendChild(inn);
+      grid.appendChild(card);
     });
-    setText('#baltenaCount', am() ? '45 ዕቃዎች' : '45 items');
+    setText('#baltenaCount', (D.baltena || []).length + (am() ? ' ዕቃዎች' : ' items'));
   }
 
   function renderProducts() {
