@@ -1,0 +1,1078 @@
+/* ==================================================================
+   BAREEDA v2 · DEEP BUILD
+   Router, bilingual toggle, evidence-labelled data rendering, charts.
+   All figures come from window.BAREEDA_DATA (ERP + supplied answers).
+   ================================================================== */
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var D = window.BAREEDA_DATA || {};
+
+  var TITLES = {
+    overview: ['Overview', 'አጠቃላይ እይታ'],
+    dashboard: ['Shareholder dashboard', 'የአክሲዮን ባለቤት ዳሽቦርድ'],
+    company: ['Company & assets', 'ኩባንያና ንብረቶች'],
+    financials: ['Financial position', 'የፋይናንስ ሁኔታ'],
+    economics: ['Unit economics', 'የክፍል ኢኮኖሚክስ'],
+    feasibility: ['Feasibility summary', 'የአዋጭነት ማጠቃለያ'],
+    investment: ['Investment required', 'የሚያስፈልገው ኢንቨስትመንት'],
+    projections: ['Financial projection', 'የፋይናንስ ትንበያ'],
+    products: ['Products & pipeline', 'ምርቶችና ቀጣይ'],
+    customers: ['Customers & prospects', 'ደንበኞችና ተስፋዎች'],
+    team: ['Team & employees', 'ቡድንና ሠራተኞች'],
+    export: ['Export', 'ወጪ ንግድ'],
+    videos: ['Video reference & ERP demo', 'የቪዲዮ ማጣቀሻና የERP ማሳያ'],
+    dataentry: ['Data entry', 'መረጃ ማስገባት'],
+    peanut: ['Peanut · strategic expansion', 'ለውዝ · ስትራቴጂያዊ መስፋፋት']
+  };
+  var DEMO_TITLES = {
+    'demo-overview': ['Overview', 'አጠቃላይ እይታ'],
+    'demo-financial': ['Financial performance', 'የፋይናንስ አፈጻጸም'],
+    'demo-ownership': ['My shareholding', 'የእኔ የአክሲዮን ድርሻ'],
+    'demo-dividends': ['Dividends', 'ትርፍ ክፍፍል'],
+    'demo-industrial': ['Industrial performance', 'የኢንዱስትሪ አፈጻጸም'],
+    'demo-projects': ['Investments & projects', 'ኢንቨስትመንቶችና ፕሮጀክቶች'],
+    'demo-governance': ['Governance & meetings', 'አስተዳደርና ስብሰባዎች'],
+    'demo-updates': ['Announcements', 'ማስታወቂያዎች'],
+    'demo-documents': ['Documents', 'ሰነዶች'],
+    'demo-support': ['Support & inquiries', 'ድጋፍና ጥያቄዎች']
+  };
+
+  function am() { return document.body.classList.contains('lang-am'); }
+  function tx(v) {
+    if (v == null) return '—';
+    if (typeof v === 'object') return am() ? (v.am || v.en || '—') : (v.en || v.am || '—');
+    return String(v);
+  }
+  function fmt(n) {
+    if (n == null || isNaN(n)) return '—';
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function money(n) { return fmt(n) + ' ETB'; }
+  function dec(n, p) {
+    if (n == null || isNaN(n)) return '—';
+    return Number(n).toFixed(p == null ? 2 : p);
+  }
+  function setText(sel, value) {
+    var el = $(sel);
+    if (el) el.textContent = value;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  /* ------------------------------------------------------ navigation */
+  function demoGo(page) {
+    if (!DEMO_TITLES[page]) page = 'demo-overview';
+    $$('.demo-page').forEach(function (p) { p.classList.toggle('active', p.id === page); });
+    $$('.demo-nav button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-demo-page') === page);
+    });
+    var t = DEMO_TITLES[page];
+    setText('#demoCrumb', am() ? t[1] : t[0]);
+    var holder = $('#demoScroll');
+    if (holder) holder.scrollTop = 0;
+  }
+  window.demoGo = demoGo;
+
+  function currentPage() {
+    var a = $('.page.active');
+    return a ? a.id : 'overview';
+  }
+  function go(page, push) {
+    if (!TITLES[page]) page = 'overview';
+    document.body.classList.toggle('full-dashboard', page === 'dashboard');
+    $$('.page').forEach(function (p) { p.classList.toggle('active', p.id === page); });
+    $$('.nav button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-page') === page);
+    });
+    var t = TITLES[page] || TITLES.overview;
+    setText('#crumb', am() ? t[1] : t[0]);
+    if (push !== false) {
+      try { history.replaceState(null, '', '#' + page); } catch (e) { /* file:// */ }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    closeMenu();
+  }
+  window.go = go;
+
+  function applyLang(lang) {
+    var isAm = lang === 'am';
+    document.body.classList.toggle('lang-am', isAm);
+    document.documentElement.lang = isAm ? 'am' : 'en';
+    $$('[data-en]').forEach(function (node) {
+      if (!node.children.length) {
+        if (!('en' in node.dataset)) node.dataset.en = node.textContent;
+        var text = isAm ? (node.getAttribute('data-am') || node.dataset.en) : node.dataset.en;
+        if (text) node.textContent = text;
+      }
+    });
+    $('#langEn').classList.toggle('on', !isAm);
+    $('#langAm').classList.toggle('on', isAm);
+    $('#langEn').setAttribute('aria-pressed', String(!isAm));
+    $('#langAm').setAttribute('aria-pressed', String(isAm));
+    var t = TITLES[currentPage()] || TITLES.overview;
+    setText('#crumb', isAm ? t[1] : t[0]);
+    var demoActive = $('.demo-page.active');
+    if (demoActive && DEMO_TITLES[demoActive.id]) {
+      var dt = DEMO_TITLES[demoActive.id];
+      setText('#demoCrumb', isAm ? dt[1] : dt[0]);
+    }
+    document.title = isAm ? 'በሬዳ · የአክሲዮን ባለቤቶች ፖርታል' : 'Bareeda · Shareholder & Investor Portal';
+    try { localStorage.setItem('bareeda-lang', lang); } catch (e) { /* ignore */ }
+    applyEntries();
+    renderAll();
+    renderEntryForms();
+    bindEntry();
+    drawCharts();
+  }
+
+  function openMenu() { document.body.classList.add('nav-open'); $('#menuBtn').setAttribute('aria-expanded','true'); }
+  function closeMenu() { document.body.classList.remove('nav-open'); $('#menuBtn').setAttribute('aria-expanded','false'); }
+
+  /* ------------------------------------------------------ renderers */
+  var E = D.ec || {}, I = D.invest || {};
+
+  function renderHeadline() {
+    setText('#dailyGross', money(E.dailyGrossWhite));
+    setText('#monthlyGross', money(E.monthlyGrossWhite));
+    setText('#sharePriceChip', fmt(E.sharePrice) + ' ETB / share');
+  }
+
+  function renderDashboard() {
+    var e = E;
+    setText('#demoNetProfit', money(e.whiteEbitda));
+    setText('#demoMonthlyProduction', fmt(e.confirmedDaily * e.days));
+    setText('#demoUtilisation', fmt(e.confirmedDaily / e.stdCapacity * 100) + '% of 8h standard');
+    setText('#demoIndVolume', fmt(e.confirmedDaily * e.days));
+    setText('#demoIndUtil', fmt(e.confirmedDaily / e.stdCapacity * 100) + '% of 8h standard');
+    setText('#demoDemoBadge', am() ? 'DEMO · የቀጥታ ERP መረጃ አይደለም' : 'DEMO · static presentation · live ERP intended');
+    setText('#demoSharePrice', fmt(e.sharePrice) + ' ETB');
+    setText('#demoFinRevenue', money(e.monthlyGrossWhite));
+    setText('#demoFinOpex', money(e.fixed));
+    setText('#demoFinNet', money(e.whiteEbitda));
+    setText('#demoBudget', money(I.immediateTotal));
+    setText('#demoOwnershipNote', am()
+      ? 'ETB 1,500 በአንድ አክሲዮን · ስሞችና መቶኛዎች ሆነ በማለት ባዶ ናቸው'
+      : 'ETB 1,500 per share · names and percentages intentionally blank');
+  }
+
+  function renderCompany() {
+    var body = $('#assetBody');
+    if (!body) return;
+    body.innerHTML = '';
+    (D.assets || []).forEach(function (a) {
+      var tr = el('tr');
+      tr.appendChild(el('td','b', a.id + ' · ' + tx(a.name)));
+      tr.appendChild(el('td', null, a.year || '—'));
+      tr.appendChild(el('td', null, am() ? a.qtyAm : a.qty));
+      tr.appendChild(el('td', null, a.cost == null ? '—' : money(a.cost)));
+      tr.appendChild(el('td', null, a.value == null ? '—' : money(a.value)));
+      tr.appendChild(el('td', null, a.supplier || '—'));
+      tr.appendChild(el('td', null, a.condition || '—'));
+      var ph = el('td');
+      if (a.photoData) {
+        var img = el('img','entry-thumb'); img.src = a.photoData; img.alt = a.photoName || '';
+        ph.appendChild(img);
+        ph.appendChild(el('span','entry-photo-name', a.photoName || ''));
+      } else {
+        ph.appendChild(el('span','badge warn', a.photoName ? a.photoName : (am() ? 'ፎቶ እየተጠበቀ' : 'Photo pending')));
+      }
+      tr.appendChild(ph);
+      body.appendChild(tr);
+    });
+    var ownership = $('#assetOwnership');
+    if (ownership) ownership.textContent = am()
+      ? 'ሁሉም ንብረቶች የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራይ ሲሆን ዓመታዊ ኪራይ ይከፈላል።'
+      : 'All assets owned except the warehouse, which is rented with yearly rent paid.';
+    setText('#erpAssetValue', money((D.assets.find(function(a){return a.id==='C21';}) || {}).value));
+    setText('#erpLicence', money((D.assets.find(function(a){return a.id==='C21';}) || {}).cost));
+    setText('#sharePriceCompany', fmt(E.sharePrice) + ' ETB');
+    setText('#registeredCapital', money(E.registeredCapital));
+    setText('#paidInCapital', money(E.paidIn));
+  }
+
+  function renderFinancials() {
+    setText('#bsErpAsset', money(300000));
+    setText('#plNote', am()
+      ? 'የ2018 ዓ.ም የተገመገሙ ሂሳቦች እንደ እውነተኛ ማስረጃ ይቀራሉ፤ ዋጋዎች ገና አልተጫኑም — ምንም አልተፈለሰም።'
+      : 'Reviewed FY2018 E.C. accounts remain the Actual evidence base; the figures themselves are pending load — nothing is invented.');
+    setText('#depNote', am()
+      ? 'የእርጅና ቅናሽ በኢትዮጵያ የገቢ ግብር ሕግ መሠረት ከንብረት ዋጋ፣ ዓመትና ሁኔታ ከተሰጡ በኋላ ብቻ ይሰላል።'
+      : 'Depreciation is calculated under the Ethiopian income-tax framework only once asset cost, year and condition are supplied — no rates applied here.');
+  }
+
+  function renderEconomics() {
+    var e = E;
+    setText('#econTeff', e.teffTotalG + ' g');
+    setText('#econFen', e.fenugreekG + ' g');
+    setText('#econWater', e.waterMl + ' ml');
+    setText('#econBaked', e.bakedG + ' g');
+    setText('#econWhiteMat', money(e.whiteMat));
+    setText('#econRedMat', money(e.redMat));
+    setText('#econWaste', e.wastePct + '% max');
+    setText('#econStd', fmt(e.stdCapacity) + ' pcs/day');
+    setText('#econHours', e.hoursForConfirmed + ' h');
+    setText('#econTarget8', fmt(e.stdCapacity) + ' pcs/day (6 mitads)');
+    setText('#econTargetHours', '5,000/day = ' + e.planMachineHoursPerDay + ' machine-h');
+    setText('#econFixed', money(e.fixed));
+    setText('#econFullCost', fmt(e.whiteMat + e.fixed / (e.confirmedDaily * e.days)) + ' ETB');
+    setText('#econEbitda', money(e.whiteEbitda));
+    setText('#econRedEbitda', money(e.redEbitda));
+    setText('#econBE', fmt(e.whiteBE) + ' pcs/day');
+    setText('#econBERed', fmt(e.redBE) + ' pcs/day');
+    setText('#econContribution', fmt(e.whiteContribution) + ' ETB');
+    setText('#econContributionRed', fmt(e.redContribution) + ' ETB');
+    setText('#econFixedPc', fmt(e.fixedPerPiece1200) + ' ETB');
+    setText('#econFixedPc5000', dec(e.fixedPerPiece5000, 2) + ' ETB');
+    setText('#econGapHours', dec(e.planMachineHoursPerDay, 2) + ' h/day (~' + e.planHoursPerMitad + ' h per mitad)');
+    setText('#econGapMitads', '~' + e.planMitadsAt8h + ' mitads at 8h');
+    setText('#econCorrection', am()
+      ? 'የ600/ቀን ሞዴል ተሰርዟል። 6 ሚጣዶች × 22 × 8 = 1,056/ቀን፤ 1,200 ለማግኘት ~9.1 ሰዓት ይፈለጋል። 5,000/ቀን የ6 ወር እቅድ ዒላማ ነው — አቅም ከፍተኛ ክፍተት አለ።'
+      : 'The old 600/day model is deleted. 6 available mitads × 22 × 8 = 1,056/day; ~9.1 h is needed for 1,200. 5,000/day is a 6-month Plan TARGET with a flagged capacity gap; required additional mitads are to be scoped.');
+    setText('#econEca', am()
+      ? 'የአስተዳደር ጥናት፡ በድሬዳዋ 34 የተመዘገቡ የእንጀራ ጋጣዎች አሉ፤ ማንም የECAE የንጽሕነት ሰርተፍኬት እንዳለው አይታወቅም። የማረጋገጫ ሁኔታ፡ እየተጠበቀ። በሬዳ ሰርተፍኬት እንዳላት አይነገርም።'
+      : 'Management research: 34 registered injera bakers in Dire Dawa; none are known to hold an ECAE product-purity certificate. Verification status: pending. Bareeda is NOT claimed to hold this certificate.');
+  }
+
+  function renderPlanEconomics() {
+    var e = E;
+    setText('#plan5000Revenue', money(e.planRevenueMonthly));
+    setText('#plan5000Material', dec(e.planMaterial, 2) + ' ETB');
+    setText('#plan5000Contribution', dec(e.planContribution, 2) + ' ETB/piece');
+    setText('#plan5000Ebitda', money(e.planEbitdaMonthly));
+    setText('#plan5000Net', money(e.planNetMonthly));
+    setText('#plan5000Hours', dec(e.planMachineHoursPerDay, 2) + ' h/day');
+    setText('#plan5000Gap', am()
+      ? '5,000 × 42 × 30 = ' + fmt(e.planRevenueMonthly) + ' ብር/ወር። 5,000 ÷ 22 = ' + dec(e.planMachineHoursPerDay, 2) + ' የማሽን ሰዓት/ቀን፤ በ6 ሚጣዶች ~' + e.planHoursPerMitad + ' ሰዓት በእያንዳንዱ ሚጣድ ይጠይቃል (ከ8 ሰዓት በላይ)።'
+      : '5,000 × 42 × 30 = ' + fmt(e.planRevenueMonthly) + ' ETB/month. At 22 pcs/hr this is ' + dec(e.planMachineHoursPerDay, 2) + ' machine-hours/day — about ' + e.planHoursPerMitad + ' h per mitad with 6 mitads, far beyond 8 h. Required additional mitads to be scoped.');
+  }
+
+  function renderFeasibility() {
+    var hosts = $$('[data-research-for]');
+    hosts.forEach(function (host) {
+      var key = host.getAttribute('data-research-for');
+      var nums = (host.getAttribute('data-nums') || '').split(',').map(Number).filter(Boolean);
+      host.innerHTML = '';
+      nums.forEach(function (num) {
+        var r = (D.research || []).find(function (x) { return x.n === num; });
+        if (!r) return;
+        var li = el('li');
+        if (r.url) {
+          var a = el('a', null, '[' + num + '] ' + r.title);
+          a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a);
+        } else {
+          li.appendChild(el('span', null, '[' + num + '] ' + r.title));
+        }
+        li.appendChild(el('span', 'note', ' · ' + r.label + (r.source ? ' · ' + r.source : '')));
+        host.appendChild(li);
+      });
+      if (key === 'peanut') {
+        host.appendChild(el('li', 'note', am()
+          ? 'የለውዝ ፍጆታ ማስረጃ በለውዝ ትርፍ ላይ ይገኛል።'
+          : 'Peanut consumption evidence is shown on the peanut tab.'));
+      }
+    });
+    var N = D.notes || {};
+    setText('#driedFruitNote', (N.driedFruit || []).map(function (f) { return f.label + ': ' + f.text; }).join(' '));
+    setText('#driedFruitInference', N.driedInference || '');
+    var pop = N.population || {};
+    setText('#popCity', fmt(pop.city) + ' people');
+    setText('#popAdmin', fmt(pop.admin) + ' people');
+    setText('#popCityMeta', (pop.label || '') + ' · ' + pop.year);
+    setText('#popAdminMeta', (pop.label || '') + ' · ' + pop.year);
+    setText('#popSource', (am() ? 'ምንጭ፡ ' : 'Source: ') + (pop.source || '') + ' · ' + (pop.year || '') + (pop.url ? ' · ' : ''));
+    var cf = N.cateringFeasibility || {};
+    setText('#cateringFeasibilityNote', am() ? (cf.am || '') : (cf.en || ''));
+    renderNoteTable('#productEvidence', N.productEvidence || []);
+    renderNoteTable('#canadaEvidence', N.canada || []);
+    renderNoteTable('#otherMarkets', N.otherMarkets || []);
+    renderNoteTable('#peanutEvidence', N.peanut || []);
+  }
+
+  function renderNoteTable(sel, rows) {
+    var host = $(sel);
+    if (!host) return;
+    host.innerHTML = '';
+    var wrap = el('div', 'table-wrap');
+    var table = el('table');
+    var thead = el('thead'); var htr = el('tr');
+    htr.appendChild(el('th', null, am() ? 'መለያ' : 'Evidence label'));
+    htr.appendChild(el('th', null, am() ? 'ግኝት' : 'Finding'));
+    thead.appendChild(htr); table.appendChild(thead);
+    var tbody = el('tbody');
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, r.label));
+      var td = el('td');
+      td.appendChild(document.createTextNode(r.text + ' '));
+      if (r.url) {
+        var a = el('a', null, (am() ? 'ምንጭ' : 'source') + ' ↗');
+        a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+        td.appendChild(a);
+      }
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); wrap.appendChild(table); host.appendChild(wrap);
+  }
+
+  function renderInvestment() {
+    var body = $('#investImmediate');
+    if (!body) return;
+    var rows = [
+      [am() ? 'ተጨማሪ የሚጣድ ጠረጴዛ' : 'Additional mitad table', '1', money(I.mitadCost), money(I.mitadCost),
+       am() ? 'አሁን' : 'Upfront', am() ? 'አቅም 1,200 → 5,000 ገና ግምት፤ ወጪ/እንጀራ ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000) + ' ብር' : 'Capacity 1,200 → 5,000 target (capacity gap flagged); fixed cost/piece ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000)],
+      [am() ? 'የማድረሻ ሞተር ሳይክሎች' : 'Delivery bikes with boxes', '3 × ' + money(I.bikeUnit), money(I.bikeUnit), money(I.bikesCost),
+       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ብር/ወር (ከሞተር ሳይክል ደመወዝ በኋላ)' : 'Avoided ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month after rider pay'],
+      [am() ? 'የኤሌክትሪክ ጭነት ባለሶስት ጎማ' : 'Electric Safi cargo three-wheel', '1 × ' + money(I.threeWheelCost), money(I.threeWheelCost), money(I.threeWheelCost),
+       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.rentalMonthly) + ' - ' + fmt(20*30) + ' - ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ብር/ወር' : 'Avoided ' + fmt(I.rentalMonthly) + ' − ' + fmt(20*30) + ' − ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ETB/month'],
+      [am() ? 'ግብይት (የ1 ወር)' : 'Marketing (1 month)', '1 × ' + money(I.marketingMonthly), money(I.marketingMonthly), money(I.marketingMonthly),
+       am() ? 'አሁን' : 'Upfront', am() ? '1,900 የቲክቶክ ተከታዮች · ጥራት ያለው ተጽእኖ · ROI እየተጠበቀ' : '1,900 TikTok followers · qualitative reach · cash ROI pending'],
+       [am() ? 'የሥራ ካፒታል' : 'Working capital', '1', money(I.workingCapital), money(I.workingCapital),
+        am() ? 'አሁን' : 'Upfront', am() ? 'የእቅድ መስመር · የገንዘብ ፍሰት ድጋፍ' : 'Plan line · cash flow support'],
+       [am() ? 'ዴስክቶፕና ማተሚያ ለቢሮ መሣሪያዎች' : 'Desktop & printer for office facilities', '1', money(I.officeDesktopPrinter), money(I.officeDesktopPrinter),
+        am() ? 'አሁን' : 'Upfront', am() ? 'የቢሮ መሣሪያ · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Office facilities · cash saving not quantified'],
+       [am() ? 'የያዴአ የኤሌክትሪክ ስኩተር ለምርት ሥራ አስኪያጅ' : 'Yadea electric scooter · Production Manager', '1', money(I.scooterYadea), money(I.scooterYadea),
+        am() ? 'አሁን' : 'Upfront', am() ? 'የኤሌክትሪክ ስኩተር · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Electric scooter · cash saving not quantified'],
+    ];
+    body.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = el('tr');
+      r.forEach(function (v, i) { tr.appendChild(el('td', i === 3 ? 'r' : null, v)); });
+      body.appendChild(tr);
+    });
+    var total = el('tr','total');
+    [am() ? 'ንዑስ ድምር' : 'Subtotal', '', '', money(I.immediateSubtotal), '', ''].forEach(function (v,i){ total.appendChild(el('td', i===3?'r':null, v)); });
+    body.appendChild(total);
+    var cont = el('tr');
+    [am() ? '3% ድንገተኛ (በመጀመሪያዎቹ መስመሮች)' : 'Contingency 3% (on originally costed lines)', '', '', money(I.immediateContingency), '', ''].forEach(function (v,i){ cont.appendChild(el('td', i===3?'r':null, v)); });
+    body.appendChild(cont);
+    var grand = el('tr','total');
+    [am() ? 'ጠቅላላ (ፈጣን)' : 'TOTAL (immediate)', '', '', money(I.immediateTotal), '', ''].forEach(function (v,i){ grand.appendChild(el('td', i===3?'r':null, v)); });
+    body.appendChild(grand);
+    setText('#bikeSaving', money(I.bikeNetLow) + ' – ' + money(I.bikeNetHigh) + ' / month');
+    setText('#threeWheelSaving', money(I.threeWheelNet) + ' / month');
+    setText('#threeWheelPayback', I.threeWheelPayback + ' months');
+    setText('#threeWheelResale', money(I.resaleValue) + ' at year 10 (50%)');
+    setText('#recurringMonthly', money(I.recurringMonthly) + ' / month');
+    setText('#investmentTotalChip', money(I.immediateTotal));
+    setText('#erpCapitalNote', am()
+      ? 'ERP ንብረት 300,000 ብር በካፒታል ተመዝግቧል፤ 50,000 ብር የአንድ ጊዜ ፈቃድ ዋጋ ነው — አዲስ የገንዘብ ፍላጎት አይደለም።'
+      : 'ERP software: 300,000 ETB capitalised value; 50,000 ETB one-time licence — already an asset, not new cash required.');
+    setText('#contingencyNote', am()
+      ? '3% ድንገተኛ የሚሰላው በመጀመሪያዎቹ 1,530,000 ብር መስመሮች ላይ ነው፤ አዲሶቹ 500,000 + 100,000 + 300,000 ብር መስመሮች በቀጥታ ይጨመራሉ።'
+      : '3% contingency is applied to the originally costed 1,530,000 ETB lines; the new 500,000 + 100,000 + 300,000 ETB lines are added at face value.');
+  }
+
+  function renderBaltena() {
+    var body = $('#baltenaBody');
+    if (!body) return;
+    body.innerHTML = '';
+    (D.baltena || []).forEach(function (b) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, String(b.n)));
+      tr.appendChild(el('td', null, tx(b.name)));
+      tr.appendChild(el('td', null, b.pack));
+      tr.appendChild(el('td','r', b.price));
+      tr.appendChild(el('td', null, tx(b.group)));
+      body.appendChild(tr);
+    });
+    setText('#baltenaCount', am() ? '45 ዕቃዎች' : '45 items');
+  }
+
+  function renderProducts() {
+    var grid = $('#sixMonthGrid');
+    if (grid) {
+      grid.innerHTML = '';
+      (D.six || []).filter(function (p) { return !p.category || p.category.en === 'Cultural bread'; }).forEach(function (p) {
+        var card = el('div','prod-card');
+        var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+        card.appendChild(ph);
+        var inn = el('div','in');
+        inn.appendChild(el('div','lab', tx(p.category) + ' · ' + p.pack));
+        inn.appendChild(el('h4', null, tx(p.name)));
+        inn.appendChild(el('div','am', p.name.am || ''));
+        inn.appendChild(el('div','am', (am() ? 'ሀገር ውስጥ፡ ' : 'Local: ') + p.local));
+        inn.appendChild(el('div','am', (am() ? 'ወጪ፡ ' : 'Export: ') + p.export));
+        var meta = el('div','meta');
+        meta.appendChild(el('span','badge warn', am() ? 'ገና አልጀመረም' : 'Not started'));
+        meta.appendChild(el('span','badge bad', p.evidence));
+        meta.appendChild(el('span','badge frame', p.badge));
+        inn.appendChild(meta);
+        inn.appendChild(el('div','note', p.basis));
+        card.appendChild(inn);
+        grid.appendChild(card);
+      });
+    }
+    var cur = [
+      ['Bareeda White Teff','በሬዳ ነጭ ጤፍ','4 pieces · 168 ETB (42/piece)','4 ቁርጥር · 168 ብር (42/ቁርጥር)'],
+      ['Bareeda Red Teff','በሬዳ ቀይ ጤፍ','4 pieces · 160 ETB (40/piece)','4 ቁርጥር · 160 ብር (40/ቁርጥር)'],
+      ['Bareeda Family','በሬዳ ቤተሰብ','12 pieces · 504 ETB (42/piece)','12 ቁርጥር · 504 ብር (42/ቁርጥር)'],
+      ['Bareeda HORECA','በሬዳ ሆቴል','50 pieces · 2,100 ETB (42/piece)','50 ቁርጥር · 2,100 ብር (42/ቁርጥር)'],
+    ];
+    var cgrid = $('#currentGrid');
+    if (cgrid) {
+      cgrid.innerHTML = '';
+      cur.forEach(function (p) {
+        var card = el('div','prod-card');
+        var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'HD ፎቶ' : 'HD image'));
+        card.appendChild(ph);
+        var inn = el('div','in');
+        inn.appendChild(el('div','lab', am() ? 'እንጀራ' : 'Injera'));
+        inn.appendChild(el('h4', null, am() ? p[1] : p[0]));
+        inn.appendChild(el('div','am', am() ? p[3] : p[2]));
+        var meta = el('div','meta');
+        meta.appendChild(el('span','badge ok', am() ? 'እየሠራ' : 'Operating'));
+        meta.appendChild(el('span','badge actual', am() ? 'ዋጋ ተረጋግጧል' : 'Confirmed price'));
+        inn.appendChild(meta);
+        card.appendChild(inn);
+        cgrid.appendChild(card);
+      });
+    }
+  }
+
+  function renderDriedFruits() {
+    var grid = $('#driedGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.driedFruits || []).forEach(function (p) {
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', am() ? 'ደረቅ ፍራፍሬ' : 'Dried fruit'));
+      inn.appendChild(el('h4', null, tx(p.name)));
+      inn.appendChild(el('div','am', p.name.am || ''));
+      inn.appendChild(el('div','cat-note', p.pack));
+      inn.appendChild(el('div','am', (am() ? 'ሀገር ውስጥ፡ ' : 'Local: ') + p.local));
+      inn.appendChild(el('div','am', (am() ? 'ወጪ፡ ' : 'Export: ') + p.export));
+      var meta = el('div','meta');
+      meta.appendChild(el('span','badge warn', p.evidence));
+      meta.appendChild(el('span','badge frame', p.badge));
+      inn.appendChild(meta);
+      inn.appendChild(el('div','note', p.basis));
+      card.appendChild(inn);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCatering() {
+    var grid = $('#cateringGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.catering || []).forEach(function (p) {
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', (am() ? 'ፓኬጅ ' : 'Package ') + p.n + ' · ' + (am() ? p.type : p.type)));
+      inn.appendChild(el('h4', null, tx(p.name)));
+      inn.appendChild(el('div','am', p.name.am || ''));
+      inn.appendChild(el('div','cat-note', am() ? p.contents : p.contents));
+      inn.appendChild(el('div','price', (am() ? 'ዋጋ፡ ' : 'Price: ') + tx(p.price)));
+      card.appendChild(inn);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderPeanutSkus() {
+    var grid = $('#peanutSkuGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.peanutSkus || []).forEach(function (p) {
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', am() ? 'ስትራቴጂያዊ ምርት' : 'Strategic product'));
+      inn.appendChild(el('h4', null, tx(p.name)));
+      inn.appendChild(el('div','am', p.name.am || ''));
+      inn.appendChild(el('div','price', tx(p.price)));
+      var meta = el('div','meta');
+      meta.appendChild(el('span','badge warn', am() ? 'ጥቅልና ዋጋ እየተጠበቁ' : 'Pack & price pending'));
+      inn.appendChild(meta);
+      card.appendChild(inn);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderCustomers() {
+    var body = $('#prospectBody');
+    if (!body) return;
+    body.innerHTML = '';
+    (D.prospects || []).forEach(function (p) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, p.id));
+      tr.appendChild(el('td', null, p.name));
+      tr.appendChild(el('td', null, p.location));
+      var st = el('td');
+      st.appendChild(el('span','badge ' + (p.test ? 'warn' : 'frame'), p.test
+        ? (am() ? 'የፈተና ረድፍ · አልተገናኘም — መገናኘት አለበት' : 'Placeholder/test row · not contacted — to be contacted')
+        : (am() ? 'አልተገናኘም — መገናኘት አለበት' : 'not contacted — to be contacted')));
+      tr.appendChild(st);
+      body.appendChild(tr);
+    });
+    setText('#prospectCount', String((D.prospects || []).length));
+    setText('#testRowCount', String((D.prospects || []).filter(function(p){return p.test;}).length));
+  }
+
+  function renderTeam() {
+    var grid = $('#teamGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.team || []).forEach(function (m) {
+      var card = el('div','card');
+      var ph = el('div','ph sm'); ph.appendChild(el('span','ph-label', am() ? 'ፎቶ የለም' : 'No photo'));
+      card.appendChild(ph);
+      var wrap = el('div','mt');
+      wrap.appendChild(el('div','lab', m.id + ' · ' + (am() ? 'ሚና' : 'Role')));
+      wrap.appendChild(el('h3', null, m.name && m.name !== '—' ? m.name : tx(m.role)));
+      if (m.roles) wrap.appendChild(el('div','note', (am() ? 'ተጨማሪ ሚናዎች፡ ' : 'Also: ') + m.roles));
+      wrap.appendChild(el('div','note', (am() ? 'ሚና፡ ' : 'Role: ') + tx(m.role) + ' · ' + (am() ? 'ደመወዝ፡ ' : 'Pay: ') + (m.pay && m.pay !== '—' ? money(Number(m.pay)) : '—') + ' · ' + (am() ? 'ሁኔታ፡ ' : 'Status: ') + (m.status || 'pending') + ' · ' + (am() ? 'ጀመረ፡ ' : 'Start: ') + (m.start && m.start !== '—' ? m.start : '—')));
+      card.appendChild(wrap);
+      grid.appendChild(card);
+    });
+  }
+
+  function avgRange(items, field, lowKey, highKey) {
+    var lows = [], highs = [];
+    items.forEach(function (p) {
+      var m = String(p[field]).match(/(\d[\d,]*(?:\.\d+)?)\s*[–-]\s*(\d[\d,]*(?:\.\d+)?)/);
+      if (m) { lows.push(Number(m[1].replace(/,/g,''))); highs.push(Number(m[2].replace(/,/g,''))); }
+    });
+    if (!lows.length) return [0,0];
+    return [Math.round(lows.reduce(function(a,b){return a+b;},0)/lows.length),
+            Math.round(highs.reduce(function(a,b){return a+b;},0)/highs.length)];
+  }
+
+  function renderProjections() {
+    var local = avgRange(D.six || [], 'local'), exp = avgRange(D.six || [], 'export');
+    var P = D.peanutModel || {};
+    var knownRevenue = E.monthlyGrossWhite + E.planRevenueMonthly + P.revenuePerDay * E.days;
+    var netBasis = E.currentNetMonthly + E.planNetMonthly;
+    setText('#sixLocalAvg', fmt(local[0]) + ' – ' + fmt(local[1]) + ' ETB / pack');
+    setText('#sixExportAvg', 'USD ' + fmt(exp[0]) + ' – ' + fmt(exp[1]) + ' / pack');
+    setText('#injeraDaily', money(E.dailyGrossWhite));
+    setText('#injeraMonthly', money(E.monthlyGrossWhite));
+    setText('#injeraTarget', money(E.planRevenueMonthly));
+    setText('#injeraEbitda', money(E.whiteEbitda));
+    setText('#projPeanutRev', money(P.revenuePerDay));
+    setText('#projPeanutProfit', money(P.grossProfitPerMonth));
+    setText('#combinedInjera', money(E.monthlyGrossWhite));
+    setText('#combinedSix', money(E.planRevenueMonthly));
+    setText('#combinedPeanut', money(P.revenuePerDay * E.days));
+    setText('#combinedTotal', money(knownRevenue));
+    setText('#combinedNet', money(netBasis));
+    setText('#combinedPeanutProfit', money(P.grossProfitPerMonth));
+    setText('#combinedNote', am()
+      ? 'የተጣመረው ገቢ ' + fmt(knownRevenue) + ' ብር/ወር ሶስት ቁጥር ያላቸውን ክፍሎች ብቻ ያካትታል፡ የእንጀራ ዛሬ፣ የ6 ወር እንጀራና የለውዝ ግምት። የባህል/ባልቲና/ደረቅ/ኬተሪንግ መጠኖች አልተሰጡም፤ ከድምሩ ውጪ ናቸው። የለውዝ ትርፍ ጠቅላላ (ግብር አልተቀነሰም) ሲሆን ለየት ብሎ ይታያል።'
+      : 'Combined revenue ' + fmt(knownRevenue) + ' ETB/month includes only the three quantified components: current injera, the 6-month injera Plan target and the peanut Estimate. Cultural/Baltina/dried/catering volumes are not supplied and are excluded. Peanut profit is a gross figure (not tax-netted) and is shown separately.');
+    var body = $('#combinedBody');
+    if (body) {
+      body.innerHTML = '';
+      var rows = [
+        [['Injera current','የእንጀራ ዛሬ'], money(E.monthlyGrossWhite), fmt(E.confirmedDaily * E.days) + ' pcs', money(E.currentNetMonthly) + ' net', 'Plan'],
+        [['6-month injera expansion','የ6 ወር የእንጀራ መስፋፋት'], money(E.planRevenueMonthly), fmt(E.plan5000Daily * E.days) + ' pcs · cumulative', money(E.planNetMonthly) + ' net', 'Plan target · capacity gap'],
+        [['Cultural / Baltina / dried / catering','ባህላዊ / ባልቲና / ደረቅ / ኬተሪንግ'], '— volumes pending', '—', '—', 'Estimate · PENDING'],
+        [['Peanut · strategic','ለውዝ · ስትራቴጂያዊ'], money(P.revenuePerDay * E.days), fmt(P.kernelKgPerDay * E.days) + ' kg kernels', money(P.grossProfitPerMonth) + ' gross', 'Estimate'],
+        [['TOTAL known (quantified components only)','ድምር የታወቀ (የተለከፉ ክፍሎች ብቻ)'], money(knownRevenue), '—', money(netBasis) + ' net-basis', 'Quantified only']
+      ];
+      rows.forEach(function (r) {
+        var tr = el('tr');
+        [tx(r[0]), r[1], r[2], r[3], r[4]].forEach(function (v,i){ tr.appendChild(el('td', i===1||i===3?'r':null, v)); });
+        body.appendChild(tr);
+      });
+    }
+  }
+
+  function renderExports() {
+    var grid = $('#exportGrid');
+    if (grid) {
+      $$('.card', grid).forEach(function (card, idx) {
+        var ex = (D.exports || [])[idx];
+        if (!ex) return;
+        var stat = $$('.stat-line b', card);
+        if (stat[0]) stat[0].textContent = ex.share;
+        if (stat[1]) stat[1].textContent = ex.gap;
+        if (ex.lead) card.classList.add('gold');
+      });
+    }
+    var body = $('#exportShareBody');
+    if (body) {
+      body.innerHTML = '';
+      (D.notes.exportSeries || []).forEach(function (r) {
+        var tr = el('tr');
+        tr.appendChild(el('td', null, tx(r.product)));
+        tr.appendChild(el('td', null, tx(r.period)));
+        tr.appendChild(el('td', 'r', r.label.indexOf('NOT PUBLICLY VERIFIABLE') === 0 ? '— pending' : r.value));
+        var td = el('td', null, r.label);
+        if (r.source) {
+          var a = el('a', null, ' ↗'); a.href = r.source; a.target = '_blank'; a.rel = 'noopener';
+          td.appendChild(a);
+        }
+        tr.appendChild(td);
+        body.appendChild(tr);
+      });
+    }
+    setText('#exportSourceNote', am()
+      ? 'ምንጮች፡ RESEARCH_REGISTER.md። NOT PUBLICLY VERIFIABLE የተባሉ ሕዋሶች ገበታ አይሳሉም፤ እየተጠበቁ ብለው ይታያሉ።'
+      : 'Sources: RESEARCH_REGISTER.md. Cells marked NOT PUBLICLY VERIFIABLE are shown as pending and are not charted.');
+    renderDestinations();
+  }
+
+  function renderDestinations() {
+    var host = $('#destinationEvidence');
+    if (!host) return;
+    host.innerHTML = '';
+    var wrap = el('div','table-wrap');
+    var table = el('table');
+    var htr = el('tr');
+    ['Destination','Verified demand / gap','Entry requirements','Labels'].forEach(function (h) { htr.appendChild(el('th', null, h)); });
+    var thead = el('thead'); thead.appendChild(htr); table.appendChild(thead);
+    var tbody = el('tbody');
+    (D.notes.destinations || []).forEach(function (d) {
+      var tr = el('tr');
+      tr.appendChild(el('td','b', d.name));
+      tr.appendChild(el('td', null, d.demand));
+      tr.appendChild(el('td', null, d.req));
+      var td = el('td', null, d.dlabel + ' · ' + d.rlabel + ' ');
+      if (d.url) { var a = el('a',null,'source ↗'); a.href=d.url; a.target='_blank'; a.rel='noopener'; td.appendChild(a); }
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); wrap.appendChild(table); host.appendChild(wrap);
+    var ch = $('#canadaEvidence');
+    if (ch) {
+      var more = el('div','mt');
+      var h = el('h3', null, am() ? 'የገበያና ሽያጭ ሰርጦች' : 'Marketing and sales channels');
+      more.appendChild(h);
+      (D.notes.canadaChannels || []).forEach(function (c) {
+        var p = el('p','note', c.channel + ' · ' + c.label + ' ');
+        if (c.url) { var a=el('a',null,'source ↗'); a.href=c.url; a.target='_blank'; a.rel='noopener'; p.appendChild(a); }
+        more.appendChild(p);
+      });
+      ch.appendChild(more);
+    }
+  }
+
+  function renderPeanutModel() {
+    var P = D.peanutModel || {};
+    if (!P.rawKgPerDay) return;
+    setText('#peanutRawCost', money(P.rawCostPerDay));
+    setText('#peanutKernel', fmt(P.kernelKgPerDay) + ' kg/day');
+    setText('#peanutRevenue', money(P.revenuePerDay));
+    setText('#peanutGrossMonth', money(P.grossProfitPerMonth));
+    setText('#peanutProdCost', money(P.productionCostPerDay) + ' (20% of raw cost)');
+    setText('#peanutGrossDay', money(P.grossProfitPerDay));
+    setText('#peanutGrossYear', money(P.grossProfitPerYear));
+    var host = $('#peanutYieldSource');
+    if (host) {
+      host.textContent = (am() ? 'ምርት መጠን፡ ' : 'Yield source: ') + P.yieldSource + ' — 70% shelling yield, ' + P.yieldPct + '% of ' + fmt(P.rawKgPerDay) + ' kg unshelled raw = ' + fmt(P.kernelKgPerDay) + ' kg kernels. ' + (am() ? 'ምንጭ፡ ' : 'Source: ') + P.yieldUrl;
+    }
+  }
+
+  function renderFooters() {
+    setText('#buildStatus', am()
+      ? 'ጥልቅ ግንባታ · ማስረጃ የተሰየመ · DEMO ገጾች ለማሳያ ብቻ'
+      : 'Deep build · evidence labelled · DEMO screens are presentation only');
+  }
+
+  function renderAll() {
+    renderHeadline(); renderDashboard(); renderCompany(); renderFinancials();
+    renderEconomics(); renderPlanEconomics(); renderFeasibility(); renderInvestment(); renderProducts();
+    renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus();
+    renderCustomers(); renderTeam(); renderProjections(); renderPeanutModel();
+    renderExports(); renderFooters();
+  }
+
+
+  /* ------------------------------------------------------ data entry framework */
+  var ENTRY_KEY = 'bareeda-entry-v2';
+  function blankAsset() { return {year:'',cost:'',value:'',supplier:'',condition:'',photoName:'',photoData:''}; }
+  function blankMember() { return {name:'',roles:'',pay:'',status:'',start:''}; }
+  function defaultEntries() {
+    var o = {assets:{},team:{}};
+    (D.assets||[]).forEach(function(a){ o.assets[a.id] = blankAsset(); });
+    (D.team||[]).forEach(function(m){ o.team[m.id] = blankMember(); });
+    return o;
+  }
+  function loadEntries() {
+    var d = defaultEntries();
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(ENTRY_KEY) || 'null'); } catch (e) { raw = null; }
+    if (!raw) return d;
+    Object.keys(d.assets).forEach(function(k){ if (raw.assets && raw.assets[k]) Object.assign(d.assets[k], raw.assets[k]); });
+    Object.keys(d.team).forEach(function(k){ if (raw.team && raw.team[k]) Object.assign(d.team[k], raw.team[k]); });
+    return d;
+  }
+  function storeEntries(e) {
+    try { localStorage.setItem(ENTRY_KEY, JSON.stringify(e)); } catch (err) { window.alert('Browser storage full — use Export JSON instead.'); }
+  }
+  function numOrNull(v) { return (v === '' || v == null || isNaN(Number(v))) ? null : Number(v); }
+  function applyEntries() {
+    var e = loadEntries();
+    (D.assets||[]).forEach(function(a){
+      var v = e.assets[a.id]; if (!v) return;
+      if (v.year) a.year = v.year;
+      if (v.cost !== '' && v.cost != null) a.cost = numOrNull(v.cost);
+      if (v.value !== '' && v.value != null) a.value = numOrNull(v.value);
+      a.supplier = v.supplier || '';
+      a.condition = v.condition || '';
+      a.photoName = v.photoName || '';
+      a.photoData = v.photoData || '';
+    });
+    (D.team||[]).forEach(function(m){
+      var v = e.team[m.id]; if (!v) return;
+      if (v.name) m.name = v.name;
+      if (v.roles) m.roles = v.roles;
+      if (v.pay && v.pay !== '' && !isNaN(Number(v.pay))) m.pay = v.pay;
+      if (v.status) m.status = v.status;
+      if (v.start) m.start = v.start;
+    });
+    return e;
+  }
+  function input(field, id, value, type, options) {
+    var i = document.createElement('input');
+    i.type = type || 'text';
+    i.setAttribute('data-id', id);
+    i.setAttribute('data-field', field);
+    if (type === 'number') { i.step = 'any'; i.min = '0'; }
+    if (value != null && value !== '—' && value !== 'pending') i.value = value;
+    if (options) options.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; i.appendChild(op); });
+    return i;
+  }
+  function renderEntryForms() {
+    var e = loadEntries();
+    var ab = $('#assetEntryBody'), tb = $('#teamEntryBody');
+    if (ab) {
+      ab.innerHTML = '';
+      (D.assets||[]).forEach(function(a){
+        var v = e.assets[a.id] || blankAsset();
+        var tr = el('tr'); tr.setAttribute('data-id', a.id);
+        var c1 = el('td');
+        c1.appendChild(el('span','row-id', a.id));
+        c1.appendChild(el('span','row-name', tx(a.name)));
+        tr.appendChild(c1);
+        var tdy = el('td'); tdy.appendChild(input('year', a.id, v.year || a.year || '', 'number')); tr.appendChild(tdy);
+        var tdc = el('td'); tdc.appendChild(input('cost', a.id, v.cost !== '' ? v.cost : (a.cost != null ? a.cost : ''), 'number')); tr.appendChild(tdc);
+        var tdv = el('td'); tdv.appendChild(input('value', a.id, v.value !== '' ? v.value : (a.value != null ? a.value : ''), 'number')); tr.appendChild(tdv);
+        var tds = el('td'); tds.appendChild(input('supplier', a.id, v.supplier || '')); tr.appendChild(tds);
+        var c6 = el('td');
+        var sel = input('condition', a.id, v.condition || '', 'select', ['','Excellent','Good','Fair','Needs service']);
+        if (v.condition) sel.value = v.condition;
+        c6.appendChild(sel); tr.appendChild(c6);
+        var c7 = el('td');
+        var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+        f.setAttribute('data-id', a.id); f.setAttribute('data-field', 'photo');
+        f.addEventListener('change', function(){
+          var file = f.files && f.files[0]; if (!file) return;
+          var nm = file.files ? file.name : file.name;
+          tr.setAttribute('data-photo-name', nm);
+          if (file.size <= 250000) {
+            var rd = new FileReader();
+            rd.onload = function(){ tr.setAttribute('data-photo-data', rd.result); var im = tr.querySelector('.entry-thumb'); if (im) im.src = rd.result; };
+            rd.readAsDataURL(file);
+          }
+          var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = nm;
+        });
+        c7.appendChild(f);
+        c7.appendChild(el('span','entry-photo-name', v.photoName || ''));
+        if (v.photoData) { var im2 = el('img','entry-thumb'); im2.src = v.photoData; im2.alt = v.photoName || ''; c7.appendChild(im2); }
+        tr.appendChild(c7);
+        ab.appendChild(tr);
+      });
+    }
+    if (tb) {
+      tb.innerHTML = '';
+      (D.team||[]).forEach(function(m){
+        var v = e.team[m.id] || blankMember();
+        var tr = el('tr'); tr.setAttribute('data-id', m.id);
+        var c1 = el('td'); c1.appendChild(el('span','row-id', m.id)); c1.appendChild(el('span','row-name', tx(m.role))); tr.appendChild(c1);
+        var tdn = el('td'); tdn.appendChild(input('name', m.id, v.name || (m.name !== '—' ? m.name : ''))); tr.appendChild(tdn);
+        var tdr = el('td'); tdr.appendChild(input('roles', m.id, v.roles || '')); tr.appendChild(tdr);
+        var tdp = el('td'); tdp.appendChild(input('pay', m.id, v.pay || (m.pay !== '—' ? m.pay : ''), 'number')); tr.appendChild(tdp);
+        var c5 = el('td');
+        var sel = input('status', m.id, v.status || '', 'select', ['','Active','Open','Outsourced','Pending']);
+        if (v.status) sel.value = v.status; c5.appendChild(sel); tr.appendChild(c5);
+        var tdst = el('td'); tdst.appendChild(input('start', m.id, v.start || (m.start !== '—' ? m.start : ''), 'date')); tr.appendChild(tdst);
+        tb.appendChild(tr);
+      });
+    }
+    updateEntryProgress(e);
+  }
+  function collectEntries() {
+    var e = defaultEntries();
+    $$('#assetEntryBody tr').forEach(function(tr){
+      var id = tr.getAttribute('data-id'); if (!e.assets[id]) return;
+      var o = e.assets[id];
+      $$('[data-field]', tr).forEach(function(i){
+        var f = i.getAttribute('data-field');
+        if (f === 'photo') return;
+        o[f] = i.value || '';
+      });
+      if (tr.getAttribute('data-photo-name')) o.photoName = tr.getAttribute('data-photo-name');
+      if (tr.getAttribute('data-photo-data')) o.photoData = tr.getAttribute('data-photo-data');
+    });
+    $$('#teamEntryBody tr').forEach(function(tr){
+      var id = tr.getAttribute('data-id'); if (!e.team[id]) return;
+      var o = e.team[id];
+      $$('[data-field]', tr).forEach(function(i){ o[i.getAttribute('data-field')] = i.value || ''; });
+    });
+    return e;
+  }
+  function updateEntryProgress(e) {
+    e = e || loadEntries();
+    var ac = 0, tc = 0, sum = 0;
+    Object.keys(e.assets).forEach(function(k){ var v = e.assets[k]; if (v.year || v.cost || v.value || v.supplier || v.condition || v.photoName) ac++; if (v.value) sum += Number(v.value)||0; });
+    Object.keys(e.team).forEach(function(k){ var v = e.team[k]; if (v.name) tc++; });
+    setText('#progressAssets', ac + ' / ' + Object.keys(e.assets).length);
+    setText('#progressTeam', tc + ' / ' + Object.keys(e.team).length);
+    setText('#progressValue', sum ? money(sum) : '—');
+  }
+  function refreshAfterEntry() {
+    applyEntries(); renderAll(); drawCharts();
+    updateEntryProgress(loadEntries());
+    var st = $('#progressStatus');
+    if (st) st.textContent = am() ? 'ተቀምጧል' : 'Saved';
+  }
+  function bindEntry() {
+    var save = $('#entrySave');
+    if (save) save.addEventListener('click', function(){ storeEntries(collectEntries()); refreshAfterEntry(); });
+    var reset = $('#entryReset');
+    if (reset) reset.addEventListener('click', function(){
+      if (!window.confirm(am() ? 'ሁሉንም የገቡ መረጃዎች አጽዳ?' : 'Clear all entered data?')) return;
+      try { localStorage.removeItem(ENTRY_KEY); } catch (e) {}
+      renderEntryForms(); refreshAfterEntry();
+    });
+    var exp = $('#entryExport');
+    if (exp) exp.addEventListener('click', function(){
+      var blob = new Blob([JSON.stringify(collectEntries(), null, 2)], {type:'application/json'});
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bareeda-entry-data.json'; a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+    });
+    var cp = $('#entryCopy');
+    if (cp) cp.addEventListener('click', function(){
+      var txt = JSON.stringify(collectEntries(), null, 2);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ cp.textContent = 'Copied'; }, function(){ window.prompt('Copy JSON:', txt); });
+      else window.prompt('Copy JSON:', txt);
+    });
+    var imp = $('#entryImportBtn');
+    if (imp) imp.addEventListener('click', function(){
+      var ta = $('#entryImport'); if (!ta) return;
+      try {
+        var obj = JSON.parse(ta.value);
+        var e = defaultEntries();
+        Object.keys(e.assets).forEach(function(k){ if (obj.assets && obj.assets[k]) Object.assign(e.assets[k], obj.assets[k]); });
+        Object.keys(e.team).forEach(function(k){ if (obj.team && obj.team[k]) Object.assign(e.team[k], obj.team[k]); });
+        storeEntries(e); renderEntryForms(); refreshAfterEntry();
+      } catch (err) { window.alert('Invalid JSON'); }
+    });
+  }
+
+  /* ------------------------------------------------------ charts */
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgNode(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function frame(host, W, H, pad) {
+    var svg = svgNode('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Bareeda data chart' });
+    var defs = svgNode('defs');
+    var hatch = svgNode('pattern', { id: 'bh-hatch-' + host.id.replace(/[^a-z0-9]/gi,''), width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    hatch.appendChild(svgNode('line', { x1:0, y1:0, x2:0, y2:8, stroke:'#c6b79b', 'stroke-width':3 }));
+    defs.appendChild(hatch);
+    svg.appendChild(defs);
+    for (var g = 0; g <= 3; g++) {
+      var y = pad.t + ((H - pad.t - pad.b) / 3) * g;
+      svg.appendChild(svgNode('line', { x1:pad.l, y1:y, x2:W-pad.r, y2:y, stroke:'#ded2bb' }));
+    }
+    host.appendChild(svg);
+    return svg;
+  }
+  function pendingChart(host, msg) {
+    var svg = frame(host, 620, 210, {l:38,r:14,t:14,b:34});
+    svg.appendChild(svgNode('rect', { x:60, y:40, width:500, height:120, rx:6, fill:'url(#bh-hatch-' + host.id.replace(/[^a-z0-9]/gi,'') + ')', opacity:.5, stroke:'#a08a66' }));
+    svg.appendChild(svgNode('text', { x:310, y:110, 'text-anchor':'middle', fill:'#6f5c3c', 'font-size':14, 'font-family':'Bebas Neue, sans-serif', 'letter-spacing':2 }, msg));
+  }
+  function lineChart(host, labels, values, caption) {
+    var W = 620, H = 210, pad = {l:48,r:14,t:14,b:42};
+    var svg = frame(host, W, H, pad);
+    var iw = W-pad.l-pad.r, ih = H-pad.t-pad.b;
+    var max = Math.max.apply(null, values.concat([1])), min = Math.min.apply(null, values.concat([0]));
+    if (min > 0) min = 0;
+    var span = (max - min) || 1;
+    function y(v) { return pad.t + ih - ((v-min)/span)*ih; }
+    var pts = values.map(function (v,i) { return (pad.l + (iw/(values.length-1||1))*i) + ',' + y(v); }).join(' ');
+    svg.appendChild(svgNode('polyline', { points:pts, fill:'none', stroke:'#16405a', 'stroke-width':3 }));
+    values.forEach(function (v,i) {
+      var x = pad.l + (iw/(values.length-1||1))*i;
+      svg.appendChild(svgNode('circle', { cx:x, cy:y(v), r:4, fill:'#16405a' }));
+      var lab = labels[i];
+      var t = svgNode('text', { x:x, y:H-16, 'text-anchor':'middle', fill:'#6f5c3c', 'font-size':9 }, tx(lab));
+      svg.appendChild(t);
+      svg.appendChild(svgNode('text', { x:x, y:y(v)-8, 'text-anchor':'middle', fill:'#16405a', 'font-size':10, 'font-weight':700 }, fmt(v)));
+    });
+    svg.appendChild(svgNode('text', { x:W/2, y:14, 'text-anchor':'middle', fill:'#8a744f', 'font-size':10 }, tx(caption)));
+  }
+  function barChart(host, labels, values, caption) {
+    var W = 620, H = 210, pad = {l:48,r:14,t:14,b:42};
+    var svg = frame(host, W, H, pad);
+    var iw = W-pad.l-pad.r, ih = H-pad.t-pad.b;
+    var max = Math.max.apply(null, values.concat([1]));
+    var bw = iw/(values.length*1.6);
+    values.forEach(function (v,i) {
+      var h = Math.max(2,(v/max)*ih), x = pad.l + bw*(i*1.6+0.3), y = pad.t+ih-h;
+      svg.appendChild(svgNode('rect', { x:x, y:y, width:bw, height:h, rx:3, fill: i%2 ? '#bfa377' : '#16405a' }));
+      svg.appendChild(svgNode('text', { x:x+bw/2, y:y-6, 'text-anchor':'middle', fill:'#16405a', 'font-size':10, 'font-weight':700 }, fmt(v)));
+      svg.appendChild(svgNode('text', { x:x+bw/2, y:H-16, 'text-anchor':'middle', fill:'#6f5c3c', 'font-size':9 }, tx(labels[i])));
+    });
+    svg.appendChild(svgNode('text', { x:W/2, y:14, 'text-anchor':'middle', fill:'#8a744f', 'font-size':10 }, tx(caption)));
+  }
+  function pieChart(host, slices, caption) {
+    var W = 620, H = 210;
+    var svg = svgNode('svg', { viewBox:'0 0 ' + W + ' ' + H, role:'img', 'aria-label':'Bareeda data chart' });
+    var colors = ['#16405a','#bfa377','#8fa8b4'];
+    var total = slices.reduce(function(a,s){return a+s.v;},0) || 1;
+    var r = 62, cx = 180, cy = H/2, sw = 26, circ = 2*Math.PI*r, off = 0;
+    svg.appendChild(svgNode('circle', { cx:cx, cy:cy, r:r, fill:'none', stroke:'#e5dccb', 'stroke-width':sw }));
+    slices.forEach(function (s,i) {
+      var len = (s.v/total)*circ;
+      svg.appendChild(svgNode('circle', { cx:cx, cy:cy, r:r, fill:'none', stroke:colors[i%3], 'stroke-width':sw,
+        'stroke-dasharray': (len-3) + ' ' + (circ-len+3), 'stroke-dashoffset': -off, transform:'rotate(-90 '+cx+' '+cy+')' }));
+      off += len;
+      svg.appendChild(svgNode('text', { x:330, y:70+i*30, fill:'#16405a', 'font-size':12 }, tx(s.label) + ' · ' + Math.round(s.v/total*100) + '%'));
+    });
+    svg.appendChild(svgNode('text', { x:W/2, y:H-12, 'text-anchor':'middle', fill:'#8a744f', 'font-size':10 }, tx(caption)));
+    host.appendChild(svg);
+  }
+
+  function demoChart() {
+    var host = $('.demo-chart-wrap');
+    if (!host || host.getAttribute('data-drawn')) return;
+    host.setAttribute('data-drawn','1');
+    var vols = [E.trialDaily, E.stdCapacity, E.confirmedDaily, E.plan5000Daily];
+    var vals = vols.map(function (v) { return v * E.whitePrice; });
+    var svg = svgNode('svg', { viewBox:'0 0 650 220', preserveAspectRatio:'none', class:'demo-chart', role:'img', 'aria-label':'Demo plan revenue chart' });
+    svg.appendChild(svgNode('defs'));
+    for (var g=0; g<4; g++) svg.appendChild(svgNode('line', { x1:45, y1:25+g*45, x2:630, y2:25+g*45, stroke:'#e8e0d1' }));
+    var max = Math.max.apply(null, vals), minY = 175, topY = 25;
+    function y(v) { return minY - (v/max)*(minY-topY); }
+    var pts = vals.map(function (v,i) { return (55+i*180) + ',' + y(v); }).join(' ');
+    svg.appendChild(svgNode('polyline', { points:pts, fill:'none', stroke:'#123a55', 'stroke-width':3 }));
+    vals.forEach(function (v,i) {
+      svg.appendChild(svgNode('circle', { cx:55+i*180, cy:y(v), r:4, fill:'#123a55' }));
+      svg.appendChild(svgNode('text', { x:55+i*180, y:y(v)-8, 'text-anchor':'middle', fill:'#123a55', 'font-size':10 }, fmt(v)));
+      svg.appendChild(svgNode('text', { x:55+i*180, y:199, 'text-anchor':'middle', fill:'#8a744f', 'font-size':9 }, fmt(vols[i])));
+    });
+    svg.appendChild(svgNode('text', { x:337, y:115, 'text-anchor':'middle', fill:'#6f5c3c', 'font-size':11, 'font-family':'Bebas Neue, sans-serif', 'letter-spacing':2 }, 'DEMO · PLAN FIGURES'));
+    var old = $('svg', host);
+    if (old) host.replaceChild(svg, old); else host.appendChild(svg);
+  }
+
+  function drawCharts() {
+    $$('[data-chart]').forEach(function (host) {
+      var id = host.getAttribute('data-chart-id') || host.getAttribute('data-chart');
+      host.innerHTML = '';
+      var vols = [E.trialDaily, E.stdCapacity, E.confirmedDaily, E.plan5000Daily];
+      if (id === 'econ' || id === 'combined') {
+        var contrib = id === 'combined' ? E.whitePrice : E.whiteContribution;
+        var vals = vols.map(function (v) { return Math.round(v*contrib - E.fixed/E.days); });
+        lineChart(host,
+          [{en:'Trial 50',am:'ሙከራ 50'},{en:'Std 8h 1,056',am:'መደበኛ 8ሰ 1,056'},{en:'Confirmed 1,200',am:'ተረጋግጧል 1,200'},{en:'Plan 5,000',am:'የእቅድ 5,000'}],
+          vals, {en:'ETB / day · white teff · Plan model',am:'ብር / ቀን · ነጭ ጤፍ · የእቅድ ሞዴል'});
+      } else if (id === 'proj-injera') {
+        barChart(host, [{en:'1,200/day',am:'1,200/ቀን'},{en:'5,000/day Plan',am:'5,000/ቀን እቅድ'}],
+          [E.monthlyGrossWhite, E.planRevenueMonthly],
+          {en:'Gross revenue / month · ETB · Plan',am:'ጠቅላላ ገቢ / ወር · ብር · እቅድ'});
+      } else if (id === 'proj-six') {
+        var local = avgRange(D.six||[], 'local');
+        barChart(host, [{en:'Local low',am:'ሀገር ውስጥ ዝቅ'},{en:'Local high',am:'ሀገር ውስጥ ከፍ'}], local,
+          {en:'Estimate · ETB per pack (avg of 10 lines)',am:'ግምት · ብር በአንድ ጥቅል'});
+      } else if (id === 'proj-peanut') {
+        var P = D.peanutModel || {};
+        barChart(host, [{en:'Raw cost',am:'የጥሬ ዋጋ'},{en:'Sales',am:'ሽያጭ'},{en:'Gross profit',am:'ጠቅላላ ትርፍ'}],
+          [P.rawCostPerDay||0, P.revenuePerDay||0, P.grossProfitPerDay||0],
+          {en:'Estimate · ETB per day · 1,000 kg raw',am:'ግምት · ብር በቀን · 1,000 ኪ.ግ ጥሬ'});
+      } else if (id === 'channels') {
+        pieChart(host, [{label:{en:'HORECA',am:'ሆቴል/ምግብ ቤት'},v:33},{label:{en:'Retail',am:'ችርቻሮ'},v:33},{label:{en:'Home delivery',am:'ወደ ቤት ማድረሻ'},v:34}],
+          {en:'Illustrative equal channel mix (Q42) · Plan',am:'ማሳያ ተመሳሳይ የሰርጥ ክፍፍል (Q42) · እቅድ'});
+      } else if (id === 'assetdonut') {
+        var withValue = (D.assets||[]).filter(function(a){return a.value != null && a.value > 0;});
+        if (withValue.length) {
+          pieChart(host, withValue.slice(0,6).map(function(a){return {label:{en:a.id+' '+tx(a.name),am:a.id+' '+tx(a.name)},v:Number(a.value)};}),
+            {en:'Entered asset values · saved locally',am:'የገቡ የንብረት ዋጋዎች · በአካባቢ ተቀምጠዋል'});
+        } else {
+          pendingChart(host, am() ? 'PENDING — የንብረት ዋጋዎች' : 'PENDING — asset revaluation');
+        }
+      } else {
+        pendingChart(host, 'PENDING');
+      }
+    });
+    demoChart();
+  }
+
+  /* ------------------------------------------------------ boot */
+  function boot() {
+    $$('.nav button').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-page')); }); });
+    $$('.demo-nav button').forEach(function (b) { b.addEventListener('click', function () { demoGo(b.getAttribute('data-demo-page')); }); });
+    $$('[data-demo-go]').forEach(function (el) { el.addEventListener('click', function () { demoGo(el.getAttribute('data-demo-go')); }); });
+    $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { go(el.getAttribute('data-go')); }); });
+    $$('[data-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.getAttribute('data-tab-group');
+        var val = btn.getAttribute('data-tab');
+        $$('[data-tab-group="' + group + '"]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+        $$('[data-tabpanel-group="' + group + '"]').forEach(function (p) {
+          p.style.display = p.getAttribute('data-tabpanel') === val ? '' : 'none';
+        });
+      });
+    });
+    var menu = $('#menuBtn');
+    if (menu) menu.addEventListener('click', function () {
+      if (document.body.classList.contains('nav-open')) closeMenu(); else openMenu();
+    });
+    document.addEventListener('click', function (e) {
+      if (!document.body.classList.contains('nav-open')) return;
+      if ($('#sidebar') && $('#sidebar').contains(e.target)) return;
+      if (e.target.closest && e.target.closest('#menuBtn')) return;
+      closeMenu();
+    });
+    $('#langEn').addEventListener('click', function () { applyLang('en'); });
+    $('#langAm').addEventListener('click', function () { applyLang('am'); });
+    window.addEventListener('hashchange', function () {
+      var p = (location.hash || '').replace('#', '');
+      if (p && TITLES[p]) go(p, false);
+    });
+
+    var qs = '';
+    try { qs = location.search || ''; } catch (e) { /* ignore */ }
+    if (/print=all/.test(qs)) {
+      document.body.classList.add('print-all');
+      $$('.page').forEach(function (p) { p.classList.add('active'); });
+      $$('.demo-page').forEach(function (p) { p.classList.add('active'); });
+      $$('[data-tabpanel-group]').forEach(function (p) { p.style.display = 'block'; });
+    }
+
+    var hash = (location.hash || '').replace('#', '');
+    go(hash || 'overview', false);
+    var stored = 'en';
+    try { stored = localStorage.getItem('bareeda-lang') || 'en'; } catch (e) { /* ignore */ }
+    var qlang = '';
+    try { qlang = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { /* ignore */ }
+    applyLang((qlang || stored) === 'am' ? 'am' : 'en');
+    setTimeout(function () { window.scrollTo(0, 0); }, 90);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

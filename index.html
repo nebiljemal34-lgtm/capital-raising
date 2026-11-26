@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bareeda · Shareholder & Investor Portal</title>
+<meta name="description" content="Bareeda Injera and Foods — bilingual shareholder and investor portal. Actual, Plan, Estimate and Demo figures are labelled.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d2d42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23bfa377'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip noprint" href="#main">Skip to content</a>
+<div class="app">
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="mark"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23092331'/%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%23bfa377' stroke-width='2'/%3E%3Ctext x='20' y='27' text-anchor='middle' font-size='17' fill='%23bfa377'%3EB%3C/text%3E%3C/svg%3E" alt="Bareeda mark"></div>
+    <div><strong>BAREEDA</strong><span class="am">በሬዳ እንጀራ እና ምግቦች</span><small data-en="Shareholder portal" data-am="የአክሲዮን ፖርታል">Shareholder portal</small></div>
+  </div>
+
+  <div class="nav-label" data-en="Investment case" data-am="የኢንቨስትመንት ጉዳይ">Investment case</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span><span class="lab"><span class="en" data-en="Overview" data-am="አጠቃላይ እይታ">Overview</span><span class="am">አጠቃላይ እይታ</span></span></button>
+    <button data-page="dashboard"><span class="ico">▤</span><span class="lab"><span class="en" data-en="Shareholder dashboard" data-am="የአክሲዮን ዳሽቦርድ">Shareholder dashboard</span><span class="am">የአክሲዮን ዳሽቦርድ</span></span></button>
+    <button data-page="company"><span class="ico">⌂</span><span class="lab"><span class="en" data-en="Company & assets" data-am="ኩባንያና ንብረቶች">Company &amp; assets</span><span class="am">ኩባንያና ንብረቶች</span></span></button>
+    <button data-page="financials"><span class="ico">▥</span><span class="lab"><span class="en" data-en="Financial position" data-am="የፋይናንስ ሁኔታ">Financial position</span><span class="am">የፋይናንስ ሁኔታ</span></span></button>
+    <button data-page="economics"><span class="ico">◈</span><span class="lab"><span class="en" data-en="Unit economics" data-am="የክፍል ኢኮኖሚክስ">Unit economics</span><span class="am">የክፍል ኢኮኖሚክስ</span></span></button>
+  </nav>
+
+  <div class="nav-label" data-en="Operations" data-am="ሥራ ማስኬጃ">Operations</div>
+  <nav class="nav">
+    <button data-page="feasibility"><span class="ico">◎</span><span class="lab"><span class="en" data-en="Feasibility summary" data-am="የአዋጭነት ማጠቃለያ">Feasibility summary</span><span class="am">የአዋጭነት ማጠቃለያ</span></span></button>
+    <button data-page="investment"><span class="ico">＄</span><span class="lab"><span class="en" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</span><span class="am">የሚያስፈልገው ኢንቨስትመንት</span></span></button>
+    <button data-page="projections"><span class="ico">↗</span><span class="lab"><span class="en" data-en="Financial projection" data-am="የፋይናንስ ትንበያ">Financial projection</span><span class="am">የፋይናንስ ትንበያ</span></span></button>
+    <button data-page="products"><span class="ico">▦</span><span class="lab"><span class="en" data-en="Products & pipeline" data-am="ምርቶችና ቀጣይ">Products &amp; pipeline</span><span class="am">ምርቶችና ቀጣይ</span></span></button>
+    <button data-page="customers"><span class="ico">♙</span><span class="lab"><span class="en" data-en="Customers & prospects" data-am="ደንበኞችና ተስፋዎች">Customers &amp; prospects</span><span class="am">ደንበኞችና ተስፋዎች</span></span></button>
+    <button data-page="team"><span class="ico">♧</span><span class="lab"><span class="en" data-en="Team & employees" data-am="ቡድንና ሠራተኞች">Team &amp; employees</span><span class="am">ቡድንና ሠራተኞች</span></span></button>
+    <button data-page="dataentry"><span class="ico">✎</span><span class="lab"><span class="en" data-en="Data entry" data-am="መረጃ ማስገባት">Data entry</span><span class="am">መረጃ ማስገባት</span></span></button>
+  </nav>
+
+  <div class="nav-label" data-en="Growth" data-am="እድገት">Growth</div>
+  <nav class="nav">
+    <button data-page="export"><span class="ico">⇗</span><span class="lab"><span class="en" data-en="Export" data-am="ወጪ ንግድ">Export</span><span class="am">ወጪ ንግድ</span></span></button>
+    <button data-page="videos"><span class="ico">▷</span><span class="lab"><span class="en" data-en="Video reference" data-am="የቪዲዮ ማጣቀሻ">Video reference</span><span class="am">የቪዲዮ ማጣቀሻ</span></span></button>
+  </nav>
+
+  <div class="nav-label" data-en="Strategic · after 2 years" data-am="ስትራቴጂያዊ · ከ2 ዓመት በኋላ">Strategic · after 2 years</div>
+  <nav class="nav">
+    <button class="last" data-page="peanut"><span class="ico">◍</span><span class="lab"><span class="en" data-en="Peanut processing" data-am="የለውዝ ማቀነባበሪያ">Peanut processing</span><span class="am">የለውዝ ማቀነባበሪያ</span></span></button>
+  </nav>
+
+  <div class="side-foot">
+    <span class="framework-tag" data-en="Deep build" data-am="ጥልቅ ግንባታ">Deep build</span><br>
+    <b>Bareeda Injera and Foods</b><br>
+    Trade name of Dire Nuts Agro Processing Trading PLC<br>
+    TIN 0106296922 · Dire Dawa, Ethiopia<br><br>
+    <span data-en="Actual · Plan · Estimate · Demo" data-am="እውነተኛ · እቅድ · ግምት · ማሳያ">Actual · Plan · Estimate · Demo</span>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="main">
+  <header class="topbar noprint">
+    <div class="crumb">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <span data-en="Portal /" data-am="ፖርታል /">Portal /</span> <b id="crumb">Overview</b>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="langEn" class="on" aria-pressed="true">EN</button>
+        <button id="langAm" class="am" aria-pressed="false">አማርኛ</button>
+      </div>
+      <button class="icon-btn" onclick="window.print()">⎙ <span data-en="Print" data-am="አትም">Print</span></button>
+      <div class="who"><div class="avatar">IV</div><div><div class="nm" data-en="Investor view" data-am="የኢንቨስተር እይታ">Investor view</div><div class="rl" id="buildStatus">Deep build</div></div></div>
+    </div>
+  </header>
+
+  <main class="content" id="main">
+
+  <!-- ============ OVERVIEW / BENTO ============ -->
+  <section class="page active" id="overview">
+    <div class="hero">
+      <div class="photo-bg"><span class="photo-note" data-en="Factory photo placeholder" data-am="የፋብሪካ ፎቶ ቦታ">Factory photo placeholder</span></div>
+      <div class="hero-in">
+        <div>
+          <div class="eyebrow"><span class="rule"></span><span data-en="Shareholder & investor portal · Dire Dawa" data-am="የአክሲዮን ባለቤቶች ፖርታል · ድሬዳዋ">Shareholder &amp; investor portal · Dire Dawa</span></div>
+          <h1><span data-en="An operating factory." data-am="የሚሠራ ፋብሪካ።">An operating factory.</span><br><em data-en="A structured plan to grow." data-am="የተደራጀ የእድገት እቅድ።">A structured plan to grow.</em></h1>
+          <div class="am-hero">በሬዳ በድሬዳዋ ከንጹህ ጤፍ ብቻ ትኩስ እንጀራ ታመርታለች።</div>
+          <p class="sub" data-en="Confirmed operating model at 1,200 pieces/day, a costed immediate investment case and a separated strategic pipeline. Every number carries an evidence label; missing inputs stay visibly pending." data-am="በ1,200 እንጀራ/ቀን የተረጋገጠ የሥራ ሞዴል፣ ዋጋ የተሰላው ፈጣን ኢንቨስትመንትና የተለየ ስትራቴጂያዊ መስመር። እያንዳንዱ ቁጥር የማስረጃ መለያ አለው፤ የሚጎዱ ግብዓቶች እየተጠበቁ በግልጽ ይታያሉ።">Confirmed operating model at 1,200 pieces/day, a costed immediate investment case and a separated strategic pipeline. Every number carries an evidence label; missing inputs stay visibly pending.</p>
+          <span class="tag" data-en="2 tables · 3 pans each" data-am="2 ጠረጴዛዎች · 3 መጋገሪያዎች">2 tables · 3 pans each</span>
+          <span class="tag" data-en="1,200 pieces / day" data-am="1,200 እንጀራ / ቀን">1,200 pieces / day</span>
+          <span class="tag" data-en="30 operating days / month" data-am="30 የሥራ ቀናት / ወር">30 operating days / month</span>
+          <span class="tag" id="sharePriceChip">1,500 ETB / share</span>
+        </div>
+        <div class="card navy">
+          <div class="lab" data-en="Model status" data-am="የሞዴል ሁኔታ">Model status</div>
+          <div style="font-family:var(--font-display);font-size:28px;margin-top:6px" data-en="Plan built" data-am="እቅድ ተሰራ">Plan built</div>
+          <div class="note" style="margin-top:8px" data-en="ERP recipe, confirmed prices, immediate investment savings and 191 prospects are loaded. Asset values, team names and peanut scope remain pending. DEMO screens are presentation only." data-am="የERP የምጣኔ፣ የተረጋገጡ ዋጋዎች፣ ፈጣን የኢንቨስትመንት ቁጠባና 191 ተስፋዎች ገብተዋል። የንብረት ዋጋዎች፣ የሠራተኛ ስሞችና የለውዝ ወሰን እየተጠበቁ ናቸው። DEMO ገጾች ለማሳያ ብቻ ናቸው።">ERP recipe, confirmed prices, immediate investment savings and 191 prospects are loaded. Asset values, team names and peanut scope remain pending. DEMO screens are presentation only.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento mt">
+      <div class="bcard navy wide" data-go="dashboard" tabindex="0">
+        <div><div class="bico">▤</div><h3 data-en="Shareholder dashboard" data-am="የአክሲዮን ባለቤት ዳሽቦርድ">Shareholder dashboard</h3><div class="am" data-en="KPIs · charts · ERP activity · alerts" data-am="KPI · ገበታዎች · የERP እንቅስቃሴ · ማስጠንቀቂያዎች">KPIs · charts · ERP activity · alerts</div><p data-en="Full reporting view. Ownership fields remain blank until a real cap table is supplied." data-am="ሙሉ የሪፖርት እይታ። የባለቤትነት መስኮች እውነተኛ ዝርዝር እስኪመጣ ድረስ ባዶ ይቀራሉ።">Full reporting view. Ownership fields remain blank until a real cap table is supplied.</p></div><div class="go" data-en="Open dashboard →" data-am="ዳሽቦርዱን ክፈት →">Open dashboard →</div>
+      </div>
+      <div class="bcard gold wide" tabindex="0">
+        <div><div class="bico">＄</div><h3 data-en="Daily revenue" data-am="ዕለታዊ ገቢ">Daily revenue</h3><div class="am" data-en="Gross, daily and monthly" data-am="ጠቅላላ፣ ዕለታዊና ወርሃዊ">Gross, daily and monthly</div></div>
+        <div class="grid g2" style="gap:10px">
+          <div><div class="lab" data-en="Gross / day" data-am="ጠቅላላ / ቀን">Gross / day</div><div class="big" id="dailyGross">—</div></div>
+          <div><div class="lab" data-en="Gross / month" data-am="ጠቅላላ / ወር">Gross / month</div><div class="big" id="monthlyGross">—</div></div>
+        </div>
+        <div class="go" data-en="Plan · 1,200 × 42 ETB white · red at 40 ETB" data-am="እቅድ · 1,200 × 42 ብር ነጭ ጤፍ · ቀይ ጤፍ 40 ብር">Plan · 1,200 × 42 ETB white · red at 40 ETB</div>
+      </div>
+      <div class="bcard" data-go="company" tabindex="0"><div><div class="bico">⌂</div><h3 data-en="Company & assets" data-am="ኩባንያና ንብረቶች">Company &amp; assets</h3><p data-en="C1–C22 registered; cost, year and photos still pending." data-am="C1–C22 ተመዝግበዋል፤ ዋጋ፣ ዓመትና ፎቶዎች እየተጠበቁ ናቸው።">C1–C22 registered; cost, year and photos still pending.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="economics" tabindex="0"><div><div class="bico">◈</div><h3 data-en="Unit economics" data-am="የክፍል ኢኮኖሚክስ">Unit economics</h3><p data-en="ERP recipe reconciled; break-even and sensitivity at 1,200/day." data-am="የERP የምጣኔ ተመጣጣኝ ሆኗል፤ በ1,200/ቀን የትርፍ ማቋረጫና ስሜታዊነት።">ERP recipe reconciled; break-even and sensitivity at 1,200/day.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="feasibility" tabindex="0"><div><div class="bico">◎</div><h3 data-en="Feasibility" data-am="አዋጭነት">Feasibility</h3><p data-en="Three businesses, each with research basis." data-am="ሶስት ንግዶች፣ እያንዳንዱ የጥናት መሠረት ያለው።">Three businesses, each with research basis.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="investment" tabindex="0"><div><div class="bico">＄</div><h3 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h3><p data-en="Immediate lines costed with savings and 3% contingency." data-am="ፈጣን መስመሮች በቁጠባና 3% ድንገተኛ ተሰልተዋል።">Immediate lines costed with savings and 3% contingency.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="products" tabindex="0"><div><div class="bico">▦</div><h3 data-en="Products" data-am="ምርቶች">Products</h3><p data-en="Operating now vs next 6 months, with Baltina and cultural items." data-am="አሁን የሚሠሩና ቀጣዩ 6 ወር፣ ባልቲናና ባህላዊ ዕቃዎች።">Operating now vs next 6 months, with Baltina and cultural items.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="projections" tabindex="0"><div><div class="bico">↗</div><h3 data-en="Projections" data-am="ትንበያዎች">Projections</h3><p data-en="Three categories plus one combined profitability card." data-am="ሶስት ምድቦችና አንድ የተጣመረ ትርፍ ካርድ።">Three categories plus one combined profitability card.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="customers" tabindex="0"><div><div class="bico">♙</div><h3 data-en="Customers" data-am="ደንበኞች">Customers</h3><p data-en="Grouped by product category and sub-category." data-am="በምርት ምድብና ንዑስ ምድብ የተከፋፈሉ።">Grouped by product category and sub-category.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="team" tabindex="0"><div><div class="bico">♧</div><h3 data-en="Team" data-am="ቡድን">Team</h3><p data-en="Employee list revised without photos." data-am="የሠራተኞች ዝርዝር ያለ ፎቶ።">Employee list revised without photos.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard gold" data-go="export" tabindex="0"><div><div class="bico">⇗</div><h3 data-en="Export" data-am="ወጪ ንግድ">Export</h3><p data-en="Djibouti · Somaliland · Canada · USA and more." data-am="ጅቡቲ · ሶማሊላንድ · ካናዳ · አሜሪካና ሌሎች።">Djibouti · Somaliland · Canada · USA and more.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard" data-go="videos" tabindex="0"><div><div class="bico">▷</div><h3 data-en="Video reference" data-am="የቪዲዮ ማጣቀሻ">Video reference</h3><p data-en="Same business model · ERP demo · Amharic walkthrough" data-am="ተመሳሳይ የንግድ ሞዴል · የERP ማሳያ · በአማርኛ መግለጫ">Same business model · ERP demo · Amharic walkthrough</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <div class="bcard navy" data-go="peanut" tabindex="0"><div><div class="bico">◍</div><h3 data-en="Peanut · after 2 years" data-am="ለውዝ · ከ2 ዓመት በኋላ">Peanut · after 2 years</h3><p data-en="Separate final tab. Not part of the operating case." data-am="የመጨረሻ ልዩ ትርፍ። ከሥራ እቅድ ውጪ።">Separate final tab. Not part of the operating case.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+    </div>
+  </section>
+
+  <!-- ============ SHAREHOLDER DASHBOARD ============ -->
+  <section class="page" id="dashboard">
+    <!-- Exact inherited demo sub-module structure, restyled in the Bareeda ERP theme.
+         Static presentation data only · labelled DEMO · live ERP intended. Ownership fields stay blank. -->
+    <div class="demo-app">
+      <aside class="demo-sidebar">
+        <div class="demo-brand"><div class="demo-logo">▥</div><div><strong>BAREEDA</strong><small data-en="Shareholder workspace" data-am="የአክሲዮን የሥራ ቦታ">Shareholder workspace</small></div></div>
+        <div class="demo-nav-label" data-en="Shareholder workspace" data-am="የአክሲዮን የሥራ ቦታ">Shareholder workspace</div>
+        <nav class="demo-nav">
+          <button class="active" data-demo-page="demo-overview"><span class="ico">▦</span><span data-en="Overview" data-am="አጠቃላይ እይታ">Overview</span></button>
+          <button data-demo-page="demo-financial"><span class="ico">◫</span><span data-en="Financial performance" data-am="የፋይናንስ አፈጻጸም">Financial performance</span></button>
+          <button data-demo-page="demo-ownership"><span class="ico">◉</span><span data-en="My shareholding" data-am="የእኔ የአክሲዮን ድርሻ">My shareholding</span></button>
+          <button data-demo-page="demo-dividends"><span class="ico">◈</span><span data-en="Dividends" data-am="ትርፍ ክፍፍል">Dividends</span></button>
+          <button data-demo-page="demo-industrial"><span class="ico">⚙</span><span data-en="Industrial performance" data-am="የኢንዱስትሪ አፈጻጸም">Industrial performance</span></button>
+          <button data-demo-page="demo-projects"><span class="ico">▤</span><span data-en="Investments &amp; projects" data-am="ኢንቨስትመንቶችና ፕሮጀክቶች">Investments &amp; projects</span></button>
+          <div class="demo-nav-label" data-en="Company information" data-am="የኩባንያ መረጃ">Company information</div>
+          <button data-demo-page="demo-governance"><span class="ico">▣</span><span data-en="Governance &amp; meetings" data-am="አስተዳደርና ስብሰባዎች">Governance &amp; meetings</span></button>
+          <button data-demo-page="demo-updates"><span class="ico">◷</span><span data-en="Announcements" data-am="ማስታወቂያዎች">Announcements</span></button>
+          <button data-demo-page="demo-documents"><span class="ico">▧</span><span data-en="Documents" data-am="ሰነዶች">Documents</span></button>
+          <button data-demo-page="demo-support"><span class="ico">✉</span><span data-en="Support &amp; inquiries" data-am="ድጋፍና ጥያቄዎች">Support &amp; inquiries</span></button>
+        </nav>
+        <div class="demo-side-bottom">🔒 <span data-en="Secure shareholder access" data-am="ደህንነቱ የተጠበቀ የአክሲዮን መዳረሻ">Secure shareholder access</span><br><br><span data-en="DEMO · static presentation · live ERP intended" data-am="DEMO · የማሳያ መረጃ · የቀጥታ ERP ይፈለጋል">DEMO · static presentation · live ERP intended</span></div>
+      </aside>
+
+      <div class="demo-main">
+        <header class="demo-topbar">
+          <div class="demo-crumb"><span class="mobile-menu">☰ &nbsp;</span><span data-en="Portal" data-am="ፖርታል">Portal</span> / <b id="demoCrumb">Overview</b></div>
+          <div class="demo-top-actions">
+            <span class="chip est" id="demoDemoBadge">DEMO · static presentation</span>
+            <button class="demo-action ghost" data-go="overview" data-en="← Back to portal" data-am="← ወደ ፖርታል ተመለስ">← Back to portal</button>
+            <button class="demo-icon-btn" title="Notifications" data-demo-go="demo-updates">♧</button>
+            <div class="demo-avatar">IV</div>
+            <div class="demo-user"><b data-en="Investor view" data-am="የኢንቨስተር እይታ">Investor view</b><div data-en="Demo · ownership blank" data-am="ማሳያ · ባለቤትነት ባዶ">Demo · ownership blank</div></div>
+          </div>
+        </header>
+
+        <div class="demo-content" id="demoScroll">
+
+          <!-- ---------- OVERVIEW ---------- -->
+          <section class="demo-page active" id="demo-overview">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Shareholder portal" data-am="የአክሲዮን ፖርታል">Shareholder portal</div><h1 data-en="Good morning." data-am="እንደምን አደሩ።">Good morning.</h1><div class="demo-sub" data-en="Static presentation data · live ERP intended · ownership fields intentionally blank." data-am="የማሳያ መረጃ · የቀጥታ ERP ይፈለጋል · የባለቤትነት መስኮች ሆነ በማለት ባዶ ናቸው።">Static presentation data · live ERP intended · ownership fields intentionally blank.</div></div><select class="demo-period" aria-label="Reporting period"><option data-en="Reporting period — pending" data-am="የሪፖርት ጊዜ — እየተጠበቀ">Reporting period — pending</option></select></div>
+
+            <div class="demo-grid demo-stats">
+              <div class="demo-card demo-stat"><div class="demo-stat-top"><span data-en="Your investment" data-am="የእርስዎ ኢንቨስትመንት">Your investment</span><span class="demo-stat-icon">◈</span></div><div class="demo-value">—</div><div class="demo-hint" data-en="Nominal value of shares held · no cap table supplied" data-am="የያዙት አክሲዮን ዋጋ · የባለቤትነት ዝርዝር አልተሰጠም">Nominal value of shares held · no cap table supplied</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top"><span data-en="Ownership" data-am="ባለቤትነት">Ownership</span><span class="demo-stat-icon">◉</span></div><div class="demo-value">—</div><div class="demo-hint" data-en="Intentionally blank" data-am="ሆነ በማለት ባዶ">Intentionally blank</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top"><span data-en="Dividend received" data-am="የተቀበለ ትርፍ ክፍፍል">Dividend received</span><span class="demo-stat-icon">↗</span></div><div class="demo-value">—</div><div class="demo-hint" data-en="Awaiting approved declarations" data-am="የጸደቁ ገላጭ እየተጠበቁ">Awaiting approved declarations</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top"><span data-en="Company net profit" data-am="የኩባንያው የተጣራ ትርፍ">Company net profit</span><span class="demo-stat-icon">▥</span></div><div class="demo-value" id="demoNetProfit">—</div><div class="demo-hint" data-en="Share price 1,500 ETB · plan model" data-am="የአክሲዮን ዋጋ 1,500 ብር · የእቅድ ሞዴል">Share price 1,500 ETB · plan model</div></div>
+            </div>
+
+            <div class="demo-grid demo-middle">
+              <div class="demo-card"><div class="demo-card-head"><div><h2 data-en="Company financial performance" data-am="የኩባንያው የፋይናንስ አፈጻጸም">Company financial performance</h2><p data-en="Plan revenue by daily volume · white teff · ETB/day" data-am="በዕለት መጠን የተመዘገበ ገቢ · ነጭ ጤፍ · ብር/ቀን">Plan revenue by daily volume · white teff · ETB/day</p></div><button class="demo-link" data-demo-go="demo-financial" data-en="View financials →" data-am="የፋይናንስ መረጃ ይመልከቱ →">View financials →</button></div>
+                <div class="demo-chart-wrap">
+                  <svg class="demo-chart" viewBox="0 0 650 220" preserveAspectRatio="none" role="img" aria-label="Chart placeholder — data pending">
+                    <defs><linearGradient id="demoArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#123a55" stop-opacity=".18"/><stop offset="1" stop-color="#123a55" stop-opacity="0"/></linearGradient></defs>
+                    <g stroke="#e8e0d1" stroke-width="1"><line x1="45" y1="25" x2="630" y2="25"/><line x1="45" y1="70" x2="630" y2="70"/><line x1="45" y1="115" x2="630" y2="115"/><line x1="45" y1="160" x2="630" y2="160"/></g>
+                    <g fill="#8a744f" font-size="10"><text x="7" y="28">—</text><text x="7" y="73">—</text><text x="7" y="118">—</text><text x="7" y="163">—</text><text x="45" y="199">—</text><text x="225" y="199">—</text><text x="405" y="199">—</text><text x="565" y="199">—</text></g>
+                    <path d="M55 142 L235 119 L415 84 L595 55 L595 175 L55 175Z" fill="url(#demoArea)"/>
+                    <polyline points="55,142 235,119 415,84 595,55" fill="none" stroke="#123a55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="55,166 235,157 415,145 595,136" fill="none" stroke="#a08a66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g fill="#123a55"><circle cx="55" cy="142" r="4"/><circle cx="235" cy="119" r="4"/><circle cx="415" cy="84" r="4"/><circle cx="595" cy="55" r="4"/></g>
+                    <g fill="#a08a66"><circle cx="55" cy="166" r="3.5"/><circle cx="235" cy="157" r="3.5"/><circle cx="415" cy="145" r="3.5"/><circle cx="595" cy="136" r="3.5"/></g>
+                    <text x="337" y="115" text-anchor="middle" fill="#6f5c3c" font-size="11" font-family="Bebas, sans-serif" letter-spacing="2">PENDING DATA</text>
+                  </svg>
+                  <div class="demo-legend"><span><i class="demo-dot"></i><span data-en="Revenue · Plan" data-am="ገቢ · እቅድ">Revenue · Plan</span></span><span><i class="demo-dot gold"></i><span data-en="Net profit · pending" data-am="የተጣራ ትርፍ · እየተጠበቀ">Net profit · pending</span></span></div>
+                </div>
+              </div>
+              <div class="demo-card demo-ownership"><h2 data-en="Your shareholding" data-am="የእርስዎ የአክሲዮን ድርሻ">Your shareholding</h2><div class="demo-big">—</div><div class="demo-sub" id="demoOwnershipNote" data-en="ETB 1,500 per share · names and percentages intentionally blank" data-am="ETB 1,500 በአንድ አክሲዮን · ስሞችና መቶኛዎች ሆነ በማለት ባዶ">ETB 1,500 per share · names and percentages intentionally blank</div><div class="demo-progress"><span></span></div>
+                <div class="demo-mini-row"><span data-en="Shares owned" data-am="የሚያስፈልጉ አክሲዮኖች">Shares owned</span><b>—</b></div>
+                <div class="demo-mini-row"><span data-en="Total issued shares" data-am="ጠቅላላ የተሰጡ አክሲዮኖች">Total issued shares</span><b>—</b></div>
+                <div class="demo-mini-row"><span data-en="Paid-up contribution" data-am="የተከፈለ አስተዋጽኦ">Paid-up contribution</span><b>—</b></div>
+                <div class="demo-mini-row"><span data-en="Share class" data-am="የአክሲዮን ዓይነት">Share class</span><b>—</b></div>
+                <div class="demo-mini-row"><span data-en="Share price (confirmed)" data-am="የአክሲዮን ዋጋ (ተረጋግጧል)">Share price (confirmed)</span><b id="demoSharePrice">—</b></div>
+                <button class="demo-action" style="width:100%;margin-top:15px" data-demo-go="demo-ownership" data-en="View ownership details" data-am="የባለቤትነት ዝርዝር ይመልከቱ">View ownership details</button>
+              </div>
+            </div>
+
+            <div class="demo-grid demo-operations">
+              <div class="demo-card demo-op"><label data-en="Monthly production" data-am="ወርሃዊ ምርት">Monthly production</label><strong id="demoMonthlyProduction">—</strong><small data-en="Actual output pending · 1,200/day confirmed" data-am="እውነተኛ ምርት እየተጠበቀ · 1,200/ቀን ተረጋግጧል">Actual output pending · 1,200/day confirmed</small></div>
+              <div class="demo-card demo-op"><label data-en="Capacity utilization" data-am="የአቅም አጠቃቀም">Capacity utilization</label><strong id="demoUtilisation">—</strong><small data-en="Actual against rated capacity" data-am="እውነተኛ ከተመዘገበው አቅም ጋር">Actual against rated capacity</small></div>
+              <div class="demo-card demo-op"><label data-en="Equipment availability" data-am="የመሣሪያ ተገኝነት">Equipment availability</label><strong>—</strong><small data-en="From the asset register once values are supplied" data-am="የንብረት መዝገብ ዋጋዎች ከተሰጡ በኋላ">From the asset register once values are supplied</small></div>
+            </div>
+
+            <div class="demo-grid demo-bottom">
+              <div class="demo-card"><div class="demo-card-head"><div><h2 data-en="Recent company reports" data-am="የቅርብ ጊዜ የኩባንያ ሪፖርቶች">Recent company reports</h2><p data-en="Approved information published for shareholders" data-am="ለአክሲዮን ባለቤቶች የተፈቀደ መረጃ">Approved information published for shareholders</p></div><button class="demo-link" data-demo-go="demo-documents" data-en="All documents →" data-am="ሁሉም ሰነዶች →">All documents →</button></div>
+                <div class="demo-table-wrap"><table><thead><tr><th data-en="Document" data-am="ሰነድ">Document</th><th data-en="Period" data-am="ጊዜ">Period</th><th data-en="Status" data-am="ሁኔታ">Status</th></tr></thead><tbody>
+                  <tr><td data-en="Quarterly financial report" data-am="ሩብ ዓመታዊ የፋይናንስ ሪፖርት">Quarterly financial report</td><td>—</td><td><span class="demo-status pending" data-en="Pending" data-am="እየተጠበቀ">Pending</span></td></tr>
+                  <tr><td data-en="Production performance" data-am="የምርት አፈጻጸም">Production performance</td><td>—</td><td><span class="demo-status pending" data-en="Pending" data-am="እየተጠበቀ">Pending</span></td></tr>
+                  <tr><td data-en="Annual audited statements" data-am="ዓመታዊ የተመረመሩ መግለጫዎች">Annual audited statements</td><td>—</td><td><span class="demo-status review" data-en="To produce" data-am="መዘጋጀት አለበት">To produce</span></td></tr>
+                </tbody></table></div>
+              </div>
+              <div class="demo-card"><div class="demo-card-head"><div><h2 data-en="Latest announcements" data-am="የቅርብ ማስታወቂያዎች">Latest announcements</h2><p data-en="News and upcoming company activities" data-am="ዜናና የሚመጡ የኩባንያ እንቅስቃሴዎች">News and upcoming company activities</p></div><button class="demo-link" data-demo-go="demo-updates" data-en="View all →" data-am="ሁሉንም ይመልከቱ →">View all →</button></div>
+                <div class="demo-announcement">
+                  <div class="demo-notice"><div class="demo-notice-icon">▣</div><div><strong data-en="Annual General Meeting" data-am="ዓመታዊ ጠቅላላ ጉባኤ">Annual General Meeting</strong><p data-en="Meeting notice and proposed agenda — to be supplied" data-am="የስብሰባ ማስታወቂያና መርሃ ግብር — ይቀርባል">Meeting notice and proposed agenda — to be supplied</p><small data-en="Date to be confirmed · Governance" data-am="ቀን ይረጋገጣል · አስተዳደር">Date to be confirmed · Governance</small></div></div>
+                  <div class="demo-notice"><div class="demo-notice-icon">▤</div><div><strong data-en="Quarterly performance report" data-am="ሩብ ዓመታዊ የአፈጻጸም ሪፖርት">Quarterly performance report</strong><p data-en="Financial and operational report — pending" data-am="የፋይናንስና የአሠራር ሪፖርት — እየተጠበቀ">Financial and operational report — pending</p><small data-en="ERP feed pending · Reports" data-am="የERP መረጃ እየተጠበቀ · ሪፖርቶች">ERP feed pending · Reports</small></div></div>
+                  <div class="demo-notice"><div class="demo-notice-icon">⚙</div><div><strong data-en="Production expansion" data-am="የምርት መስፋፋት">Production expansion</strong><p data-en="Management update on the additional mitad table and capacity plan" data-am="ተጨማሪ የሚጣድ ጠረጴዛና የአቅም እቅድ የአስተዳደር ገላጭ">Management update on the additional mitad table and capacity plan</p><small data-en="Investment · Pending" data-am="ኢንቨስትመንት · እየተጠበቀ">Investment · Pending</small></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-footer" data-en="Bareeda Injera and Foods · DEMO presentation · live ERP intended · ownership blank" data-am="በሬዳ እንጀራ እና ምግቦች · DEMO ማሳያ · የቀጥታ ERP ይፈለጋል · ባለቤትነት ባዶ">Bareeda Injera and Foods · DEMO presentation · live ERP intended · ownership blank</div>
+          </section>
+
+          <!-- ---------- FINANCIAL ---------- -->
+          <section class="demo-page" id="demo-financial">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Company information" data-am="የኩባንያ መረጃ">Company information</div><h1 data-en="Financial performance" data-am="የፋይናንስ አፈጻጸም">Financial performance</h1><div class="demo-sub" data-en="Approved financial summaries and reporting documents." data-am="የጸደቁ የፋይናንስ ማጠቃለያዎችና የሪፖርት ሰነዶች።">Approved financial summaries and reporting documents.</div></div></div>
+            <div class="demo-grid demo-stats">
+              <div class="demo-card demo-stat"><div class="demo-stat-top" data-en="Revenue" data-am="ገቢ">Revenue</div><div class="demo-value" id="demoFinRevenue">—</div><div class="demo-hint" data-en="Pending" data-am="እየተጠበቀ">Pending</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top" data-en="Operating expenses" data-am="የሥራ ማስኬጃ ወጪዎች">Operating expenses</div><div class="demo-value" id="demoFinOpex">—</div><div class="demo-hint" data-en="Pending" data-am="እየተጠበቀ">Pending</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top" data-en="Net profit" data-am="የተጣራ ትርፍ">Net profit</div><div class="demo-value" id="demoFinNet">—</div><div class="demo-hint" data-en="Pending" data-am="እየተጠበቀ">Pending</div></div>
+              <div class="demo-card demo-stat"><div class="demo-stat-top" data-en="Total assets" data-am="ጠቅላላ ንብረቶች">Total assets</div><div class="demo-value">—</div><div class="demo-hint" data-en="Pending asset revaluation" data-am="የንብረት ግምገማ እየተጠበቀ">Pending asset revaluation</div></div>
+            </div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Published financial statements" data-am="የታተሙ የፋይናንስ መግለጫዎች">Published financial statements</h2><p data-en="Annual audited financial statements · Quarterly management accounts · Statement of cash flows · Statement of changes in equity · Independent auditor's report." data-am="ዓመታዊ የተመረመሩ የፋይናንስ መግለጫዎች · ሩብ ዓመታዊ የአስተዳደር ሂሳቦች · የገንዘብ ፍሰት መግለጫ · የፍትሐዊነት ለውጥ መግለጫ · ገለልተኛ የኦዲት ሪፖርት።">Annual audited financial statements · Quarterly management accounts · Statement of cash flows · Statement of changes in equity · Independent auditor's report.</p><button class="demo-action" data-go="financials" data-en="Open financial position" data-am="የፋይናንስ ሁኔታ ክፈት">Open financial position</button></div>
+          </section>
+
+          <!-- ---------- OWNERSHIP ---------- -->
+          <section class="demo-page" id="demo-ownership">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Personal information" data-am="የግል መረጃ">Personal information</div><h1 data-en="My shareholding" data-am="የእኔ የአክሲዮን ድርሻ">My shareholding</h1><div class="demo-sub" data-en="Your ownership and capital contribution records." data-am="የእርስዎ የባለቤትነትና የካፒታል አስተዋጽኦ መዝገቦች።">Your ownership and capital contribution records.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Shareholder statement" data-am="የአክሲዮን መግለጫ">Shareholder statement</h2><p><b data-en="Shareholder:" data-am="ባለአክሲዮን፡">Shareholder:</b> <span class="pending">—</span> &nbsp; <b data-en="ID:" data-am="መለያ፡">ID:</b> <span class="pending">—</span></p><p><b data-en="Shares owned:" data-am="የሚያስፈልጉ አክሲዮኖች፡">Shares owned:</b> <span class="pending">—</span></p><p><b data-en="Nominal value per share:" data-am="የአንድ አክሲዮን ዋጋ፡">Nominal value per share:</b> <span class="pending">—</span></p><p><b data-en="Nominal share value:" data-am="የአክሲዮኖች ዋጋ፡">Nominal share value:</b> <span class="pending">—</span></p><p><b data-en="Paid-up contribution:" data-am="የተከፈለ አስተዋጽኦ፡">Paid-up contribution:</b> <span class="pending">—</span></p><p><b data-en="Ownership:" data-am="ባለቤትነት፡">Ownership:</b> <span class="pending">—</span> <span data-en="(intentionally blank)" data-am="(ሆነ በማለት ባዶ)">(intentionally blank)</span></p><button class="demo-action" onclick="window.print()" data-en="Print statement" data-am="መግለጫውን አትም">Print statement</button></div>
+          </section>
+
+          <!-- ---------- DIVIDENDS ---------- -->
+          <section class="demo-page" id="demo-dividends">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Personal information" data-am="የግል መረጃ">Personal information</div><h1 data-en="Dividends" data-am="ትርፍ ክፍፍል">Dividends</h1><div class="demo-sub" data-en="Your dividend declarations, entitlements and payment history." data-am="የትርፍ ክፍፍል ገላጭዎች፣ መብቶችና የክፍያ ታሪክ።">Your dividend declarations, entitlements and payment history.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Dividend summary" data-am="የትርፍ ክፍፍል ማጠቃለያ">Dividend summary</h2><p><b data-en="Total received:" data-am="ጠቅላላ የተቀበለ፡">Total received:</b> <span class="pending">—</span></p><p><b data-en="Outstanding approved dividends:" data-am="ጸድቀው ያልተከፈሉ፡">Outstanding approved dividends:</b> <span class="pending">—</span></p><p><b data-en="Latest payment:" data-am="የመጨረሻ ክፍያ፡">Latest payment:</b> <span class="pending">—</span></p><p data-en="Detailed statements and withholding tax records appear here when connected to the ERP." data-am="ዝርዝር መግለጫዎችና የታክስ መዝገቦች ከERP ጋር ሲገናኙ እዚህ ይታያሉ።">Detailed statements and withholding tax records appear here when connected to the ERP.</p></div>
+          </section>
+
+          <!-- ---------- INDUSTRIAL ---------- -->
+          <section class="demo-page" id="demo-industrial">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Company operations" data-am="የኩባንያ ሥራዎች">Company operations</div><h1 data-en="Industrial performance" data-am="የኢንዱስትሪ አፈጻጸም">Industrial performance</h1><div class="demo-sub" data-en="A shareholder-level summary of production and operational performance." data-am="የምርትና የአሠራር አፈጻጸም ለአክሲዮን ባለቤቶች ማጠቃለያ።">A shareholder-level summary of production and operational performance.</div></div></div>
+            <div class="demo-grid demo-operations"><div class="demo-card demo-op"><label data-en="Production volume" data-am="የምርት መጠን">Production volume</label><strong id="demoIndVolume">—</strong><small data-en="Actual this month pending" data-am="ወርሃዊ እውነተኛ መጠን እየተጠበቀ">Actual this month pending</small></div><div class="demo-card demo-op"><label data-en="Capacity utilization" data-am="የአቅም አጠቃቀም">Capacity utilization</label><strong id="demoIndUtil">—</strong><small data-en="Actual against rated capacity" data-am="እውነተኛ ከተመዘገበው አቅም ጋር">Actual against rated capacity</small></div><div class="demo-card demo-op"><label data-en="Equipment availability" data-am="የመሣሪያ ተገኝነት">Equipment availability</label><strong>—</strong><small data-en="From the asset register" data-am="ከንብረት መዝገብ">From the asset register</small></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Operational reporting" data-am="የአሠራር ሪፖርት">Operational reporting</h2><p data-en="Production by product, downtime, quality indicators, inventory summaries, energy trends and maintenance performance." data-am="ምርት በምርት ዓይነት፣ የመቋረጥ ጊዜ፣ የጥራት አመላካቾች፣ የክምችት ማጠቃለያ፣ የኃይል አዝማሚያና የጥገና አፈጻጸም።">Production by product, downtime, quality indicators, inventory summaries, energy trends and maintenance performance.</p></div>
+          </section>
+
+          <!-- ---------- PROJECTS ---------- -->
+          <section class="demo-page" id="demo-projects">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Capital allocation" data-am="የካፒታል ክፍፍል">Capital allocation</div><h1 data-en="Investments & projects" data-am="ኢንቨስትመንቶችና ፕሮጀክቶች">Investments &amp; projects</h1><div class="demo-sub" data-en="Management-approved investment progress updates." data-am="የአስተዳደር የጸደቁ የኢንቨስትመንት ገላጭዎች።">Management-approved investment progress updates.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Immediate investment — injera" data-am="ፈጣን ኢንቨስትመንት — እንጀራ">Immediate investment — injera</h2><p><b data-en="Approved budget:" data-am="የጸደበ በጀት፡">Approved budget:</b> <span class="pending" id="demoBudget">—</span> &nbsp; <b data-en="Actual expenditure:" data-am="የወጣ ወጪ፡">Actual expenditure:</b> <span class="pending">—</span> &nbsp; <b data-en="Completion:" data-am="መጠናቀቅ፡">Completion:</b> <span class="pending">—</span></p><div class="demo-progress"><span></span></div><span class="demo-status pending" data-en="Pending costed lines" data-am="ወጪዎች እየተጠበቁ">Pending costed lines</span><button class="demo-action" style="margin-left:10px" data-go="investment" data-en="Open investment module" data-am="የኢንቨስትመንት ሞዱል ክፈት">Open investment module</button></div>
+          </section>
+
+          <!-- ---------- GOVERNANCE ---------- -->
+          <section class="demo-page" id="demo-governance">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Corporate governance" data-am="የኩባንያ አስተዳደር">Corporate governance</div><h1 data-en="Governance & meetings" data-am="አስተዳደርና ስብሰባዎች">Governance &amp; meetings</h1><div class="demo-sub" data-en="Meeting notices, agendas and shareholder resolutions." data-am="የስብሰባ ማስታወቂያዎች፣ መርሃ ግብሮችና ውሳኔዎች።">Meeting notices, agendas and shareholder resolutions.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Annual General Meeting" data-am="ዓመታዊ ጠቅላላ ጉባኤ">Annual General Meeting</h2><p data-en="Meeting date: to be confirmed. Governance, audit, the compliance calendar and the document register are folded into this shareholder workspace — no separate Governance & Risk module." data-am="የስብሰባ ቀን፡ ይረጋገጣል። አስተዳደር፣ ኦዲት፣ የተገዢነት የቀን መቁጠሪያና የሰነዶች መዝገብ እዚህ የአክሲዮን የሥራ ቦታ ውስጥ ናቸው — ልዩ የአስተዳደርና ስጋት ሞዱል የለም።">Meeting date: to be confirmed. Governance, audit, the compliance calendar and the document register are folded into this shareholder workspace — no separate Governance & Risk module.</p></div>
+          </section>
+
+          <!-- ---------- UPDATES ---------- -->
+          <section class="demo-page" id="demo-updates">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Company information" data-am="የኩባንያ መረጃ">Company information</div><h1 data-en="Announcements" data-am="ማስታወቂያዎች">Announcements</h1><div class="demo-sub" data-en="Official updates published by authorized company management." data-am="በተፈቀደው የኩባንያ አስተዳደር የሚታተሙ ይፋዊ ገላጭዎች።">Official updates published by authorized company management.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Latest announcements" data-am="የቅርብ ማስታወቂያዎች">Latest announcements</h2><p data-en="Annual General Meeting · Quarterly financial report · Production facility expansion · Shareholder information update — all pending supply." data-am="ዓመታዊ ጠቅላላ ጉባኤ · ሩብ ዓመታዊ የፋይናንስ ሪፖርት · የምርት መስፋፋት · የአክሲዮን መረጃ ዝመና — ሁሉም እየተጠበቁ ናቸው።">Annual General Meeting · Quarterly financial report · Production facility expansion · Shareholder information update — all pending supply.</p></div>
+          </section>
+
+          <!-- ---------- DOCUMENTS ---------- -->
+          <section class="demo-page" id="demo-documents">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Secure repository" data-am="ደህንነቱ የተጠበቀ ማከማቻ">Secure repository</div><h1 data-en="Documents" data-am="ሰነዶች">Documents</h1><div class="demo-sub" data-en="Approved documents available to your shareholder account." data-am="ለአክሲዮን መለያዎ የሚገኙ የጸደቁ ሰነዶች።">Approved documents available to your shareholder account.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Available documents" data-am="የሚገኙ ሰነዶች">Available documents</h2><p data-en="Annual audited financial statements · Quarterly management report · Share certificate · Dividend statement · AGM notice — to be loaded from the ERP." data-am="ዓመታዊ የተመረመሩ መግለጫዎች · ሩብ ዓመታዊ የአስተዳደር ሪፖርት · የአክሲዮን ሰርተፍኬት · የትርፍ መግለጫ · የጉባኤ ማስታወቂያ — ከERP ይጫናሉ።">Annual audited financial statements · Quarterly management report · Share certificate · Dividend statement · AGM notice — to be loaded from the ERP.</p></div>
+          </section>
+
+          <!-- ---------- SUPPORT ---------- -->
+          <section class="demo-page" id="demo-support">
+            <div class="demo-welcome"><div><div class="demo-eyebrow" data-en="Communication" data-am="ግንኙነት">Communication</div><h1 data-en="Support & inquiries" data-am="ድጋፍና ጥያቄዎች">Support &amp; inquiries</h1><div class="demo-sub" data-en="Send a question to the authorized shareholder relations team." data-am="ጥያቄዎን ለተፈቀደው የአክሲዮን ግንኙነት ቡድን ይላኩ።">Send a question to the authorized shareholder relations team.</div></div></div>
+            <div class="demo-card demo-simple-panel"><h2 data-en="Submit an inquiry" data-am="ጥያቄ ያስገቡ">Submit an inquiry</h2><p><label for="demoTopic" data-en="Subject" data-am="ርዕስ">Subject</label><br><input id="demoTopic" class="demo-input" placeholder="Enter inquiry subject"><br><label for="demoMessage" data-en="Message" data-am="መልእክት">Message</label><br><textarea id="demoMessage" class="demo-input" rows="5" placeholder="Write your message..."></textarea><br><button class="demo-action" data-en="Submit inquiry" data-am="ጥያቄውን ያስገቡ">Submit inquiry</button> <span class="pending" data-en="ERP connection pending" data-am="የERP ግንኙነት እየተጠበቀ">ERP connection pending</span></p></div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="company">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Legal identity & registered assets" data-am="ሕጋዊ መለያና የተመዘገቡ ንብረቶች">Legal identity &amp; registered assets</span></div>
+      <h1 data-en="Company & assets" data-am="ኩባንያና ንብረቶች">Company &amp; assets</h1><div class="am-title">ኩባንያና ንብረቶች</div>
+      <div class="sub" data-en="Assets were not previously registered with values. This module becomes the asset register; the financial position will be revised from it." data-am="ንብረቶች በዋጋ አስቀድመው አልተመዘገቡም። ይህ ሞዱል የንብረት መዝገብ ይሆናል፤ የፋይናንስ ሁኔታም ከእሱ ይሻሻላል።">Assets were not previously registered with values. This module becomes the asset register; the financial position will be revised from it.</div></div>
+      <div class="head-tools"><span class="chip actual"><span class="d"></span><span data-en="Legal facts: actual" data-am="ሕጋዊ ጉዳዮች፡ እውነተኛ">Legal facts: actual</span></span><span class="chip frame"><span class="d"></span><span data-en="Asset values: pending" data-am="የንብረት ዋጋዎች፡ እየተጠበቁ">Asset values: pending</span></span></div>
+    </div>
+    <div class="grid g6">
+      <div class="card span5"><div class="card-head"><div><h2 data-en="Legal identity" data-am="ሕጋዊ መለያ">Legal identity</h2><p data-en="As registered in Dire Dawa" data-am="በድሬዳዋ እንደተመዘገበ">As registered in Dire Dawa</p></div></div>
+        <div class="stat-line"><span data-en="Legal name" data-am="ሕጋዊ ስም">Legal name</span><b>Dire Nuts Agro Processing Trading PLC</b></div>
+        <div class="stat-line"><span data-en="Trade name" data-am="የንግድ ስም">Trade name</span><b>Bareeda Injera and Foods</b></div>
+        <div class="stat-line"><span>TIN</span><b>0106296922</b></div>
+        <div class="stat-line"><span data-en="Registration" data-am="ምዝገባ">Registration</span><b>BTII/DD/2/0027846/2018</b></div>
+        <div class="stat-line"><span data-en="City" data-am="ከተማ">City</span><b data-en="Dire Dawa, Ethiopia" data-am="ድሬዳዋ፣ ኢትዮጵያ">Dire Dawa, Ethiopia</b></div>
+        <div class="stat-line"><span data-en="Operating baking tables" data-am="የሚሠሩ የመጋገሪያ ጠረጴዛዎች">Operating baking tables</span><b data-en="2 tables × 3 pans" data-am="2 ጠረጴዛ × 3 መጋገሪያ">2 tables × 3 pans</b></div>
+        <div class="stat-line"><span data-en="Confirmed capacity" data-am="የተረጋገጠ አቅም">Confirmed capacity</span><b data-en="1,200 pieces / day" data-am="1,200 እንጀራ / ቀን">1,200 pieces / day</b></div>
+         <div class="stat-line"><span data-en="Share price" data-am="የአክሲዮን ዋጋ">Share price</span><b id="sharePriceCompany">—</b></div>
+         <div class="stat-line"><span data-en="Registered capital" data-am="የተመዘገበ ካፒታል">Registered capital</span><b id="registeredCapital">—</b></div>
+         <div class="stat-line"><span data-en="Paid-in capital" data-am="የተከፈለ ካፒታል">Paid-in capital</span><b id="paidInCapital">—</b></div>
+         <div class="note mt" data-en="Diligence gap: registered capital ETB 3.70M vs paid-in ETB 650,000." data-am="የክለሳ ክፍተት፡ የተመዘገበ ካፒታል 3.70 ሚሊዮን ብር፣ የተከፈለው 650,000 ብር።">Diligence gap: registered capital ETB 3.70M vs paid-in ETB 650,000.</div>
+      </div>
+      <div class="card span7 gold"><div class="card-head"><div><h2 data-en="Asset register C1–C22 — values pending" data-am="የንብረት መዝገብ C1–C22 — ዋጋዎች እየተጠበቁ">Asset register C1–C22 — values pending</h2><p data-en="Names supplied by management; purchase cost, year and current value to be added" data-am="ስሞች በአስተዳደር ተሰጥተዋል፤ የግዢ ዋጋ፣ ዓመትና ወቅታዊ ዋጋ ይጨመራሉ">Names supplied by management; purchase cost, year and current value to be added</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th data-en="Asset" data-am="ንብረት">Asset</th><th data-en="Year" data-am="ዓመት">Year</th><th data-en="Qty" data-am="ብዛት">Qty</th><th data-en="Cost" data-am="ዋጋ">Cost</th><th data-en="Current value" data-am="ወቅታዊ ዋጋ">Current value</th><th data-en="Supplier" data-am="አቅራቢ">Supplier</th><th data-en="Condition" data-am="ሁኔታ">Condition</th><th data-en="Photo" data-am="ፎቶ">Photo</th></tr></thead><tbody id="assetBody"></tbody></table></div>
+        <div class="callout mt"><div class="ci">i</div><div><b id="assetOwnership">All assets owned except the warehouse (rented, yearly rent paid).</b> <span id="depNote">Depreciation under the Ethiopian law framework — applied only after cost, year and condition are supplied.</span></div></div>
+      </div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</h2><p data-en="Capitalised value and one-time licence" data-am="በካፒታል የተመዘገበ ዋጋና የአንድ ጊዜ ፈቃድ"></p></div></div>
+        <div class="grid g3"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="One-time licence" data-am="የአንድ ጊዜ ፈቃድ">One-time licence</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
+      </div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery photo placeholders" data-am="የማሽነሪ ፎቶ ቦታዎች">Machinery photo placeholders</h2><p data-en="Send one photo per machine; each will sit in its register row" data-am="ለእያንዳንዱ ማሽን አንድ ፎቶ ይላኩ፤ በመዝገቡ ረድፍ ውስጥ ይቀመጣል">Send one photo per machine; each will sit in its register row</p></div></div>
+        <div class="grid g4">
+          <div class="ph sm"><span class="ph-label" data-en="Teff grading machine" data-am="የጤፍ መደበኛ ማሽን">Teff grading machine</span></div>
+          <div class="ph sm"><span class="ph-label" data-en="Milling machine" data-am="መፍጫ ማሽን">Milling machine</span></div>
+          <div class="ph sm"><span class="ph-label" data-en="Fermentation room" data-am="የመፍላት ክፍል">Fermentation room</span></div>
+          <div class="ph sm"><span class="ph-label" data-en="Mitad table & pans" data-am="የሚጣድ ጠረጴዛ">Mitad table &amp; pans</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINANCIAL POSITION ============ -->
+  <section class="page" id="financials">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Reviewed accounts · asset revaluation pending" data-am="የተገመገሙ ሂሳቦች · የንብረት ግምገማ እየተጠበቀ">Reviewed accounts · asset revaluation pending</span></div>
+      <h1 data-en="Financial position" data-am="የፋይናንስ ሁኔታ">Financial position</h1><div class="am-title">የፋይናንስ ሁኔታ</div>
+      <div class="sub" data-en="The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position will be revised once the registered assets have values." data-am="የተገመገሙት የ2018 ዓ.ም ሂሳቦች እንደ እውነተኛ ይቀራሉ። የፋይናንስ ሁኔታ መግለጫ ግን የንብረት ዋጋዎች ከተሰጡ በኋላ ይሻሻላል።">The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position will be revised once the registered assets have values.</div></div>
+      <div class="head-tools"><span class="chip actual"><span class="d"></span>Actual</span><span class="chip frame"><span class="d"></span><span data-en="Revision pending" data-am="ማሻሻያ እየተጠበቀ">Revision pending</span></span></div>
+    </div>
+    <div class="grid g6">
+      <div class="card span6"><div class="card-head"><div><h2 data-en="Statement of profit or loss" data-am="የትርፍና ኪሳራ መግለጫ">Statement of profit or loss</h2><p data-en="FY2018 E.C. · to be re-presented after the new model" data-am="2018 ዓ.ም · ከአዲሱ ሞዴል በኋላ ይቀርባል">FY2018 E.C. · to be re-presented after the new model</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th data-en="Line item" data-am="ዝርዝር">Line item</th><th class="r" data-en="ETB" data-am="ብር">ETB</th></tr></thead><tbody>
+          <tr><td data-en="Revenue" data-am="ገቢ">Revenue</td><td class="r">—</td></tr>
+          <tr><td data-en="Cost of goods sold" data-am="የተሸጡ ዕቃዎች ወጪ">Cost of goods sold</td><td class="r">—</td></tr>
+          <tr><td data-en="Operating expenses" data-am="የሥራ ማስኬጃ ወጪዎች">Operating expenses</td><td class="r">—</td></tr>
+          <tr><td data-en="Depreciation" data-am="የእርጅና ቅናሽ">Depreciation</td><td class="r">—</td></tr>
+          <tr class="total"><td data-en="Net result" data-am="የተጣራ ውጤት">Net result</td><td class="r">—</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card span6"><div class="card-head"><div><h2 data-en="Statement of financial position" data-am="የፋይናንስ ሁኔታ መግለጫ">Statement of financial position</h2><p data-en="With registered machinery and ERP asset values" data-am="የተመዘገቡ ማሽነሪዎችና የERP ንብረት ዋጋዎች ሲጨመሩ">With registered machinery and ERP asset values</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th data-en="Line item" data-am="ዝርዝር">Line item</th><th class="r" data-en="ETB" data-am="ብር">ETB</th></tr></thead><tbody>
+          <tr><td data-en="Cash and bank" data-am="ጥሬ ገንዘብና ባንክ">Cash and bank</td><td class="r">—</td></tr>
+          <tr><td data-en="Prepaid expenses" data-am="ቀድሞ የተከፈሉ ወጪዎች">Prepaid expenses</td><td class="r">—</td></tr>
+          <tr><td data-en="Plant and machinery (revalued)" data-am="ተክልና ማሽነሪ (እንደገና የተገመገጠ)">Plant and machinery (revalued)</td><td class="r">—</td></tr>
+          <tr><td data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</td><td class="r" id="bsErpAsset">—</td></tr>
+          <tr class="total"><td data-en="Total assets" data-am="ጠቅላላ ንብረቶች">Total assets</td><td class="r">—</td></tr>
+          <tr><td data-en="Total liabilities" data-am="ጠቅላላ ግዴታዎች">Total liabilities</td><td class="r">—</td></tr>
+          <tr><td data-en="Equity" data-am="ፍትሐዊነት">Equity</td><td class="r">—</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card span5"><div class="card-head"><div><h2 data-en="Asset composition" data-am="የንብረት ስብጥር">Asset composition</h2><p data-en="After revaluation" data-am="ከግምገማ በኋላ">After revaluation</p></div></div><div class="chart" data-chart="donut" data-chart-id="assetdonut"></div></div>
+      <div class="card span7"><div class="callout warn"><div class="ci">!</div><div><b data-en="Do not present these cells as final." data-am="እነዚህ ሕዋሶች የመጨረሻ ናቸው ብለው አያቅርቡ።">Do not present these cells as final.</b> <span id="plNote">Reviewed FY2018 E.C. accounts remain the Actual evidence base; asset values and reviewed figures are pending load.</span></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ UNIT ECONOMICS ============ -->
+  <section class="page" id="economics">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Live model shell · 1,200/day" data-am="የቀጥታ ሞዴል መዋቅር · 1,200/ቀን">Live model shell · 1,200/day</span></div>
+      <h1 data-en="Unit economics" data-am="የክፍል ኢኮኖሚክስ">Unit economics</h1><div class="am-title">የክፍል ኢኮኖሚክስ</div>
+      <div class="sub" data-en="The 600/day model is deleted entirely. The ERP recipe is reconciled at 1,200/day; standard 8h capacity and confirmed output are shown separately." data-am="የ600/ቀን ሞዴል ሙሉ በሙሉ ተሰርዟል። የERP የምጣኔ በ1,200/ቀን ተመጣጣኝ ሆኗል፤ መደበኛ 8-ሰዓት አቅምና የተረጋገጠ ምርት ለየት ብለው ይታያሉ።">The 600/day model is deleted entirely. The ERP recipe is reconciled at 1,200/day; standard 8h capacity and confirmed output are shown separately.</div></div>
+      <div class="head-tools"><span class="chip plan"><span class="d"></span><span data-en="Plan · ERP recipe" data-am="እቅድ · የERP የምጣኔ">Plan · ERP recipe</span></span></div>
+    </div>
+    <div class="grid g6">
+      <div class="card span5"><div class="card-head"><div><h2 data-en="Assumptions" data-am="መላምቶች">Assumptions</h2><p data-en="30 days · price by product type to be confirmed" data-am="30 ቀናት · ዋጋ በምርት ዓይነት ይረጋገጣል">30 days · price by product type to be confirmed</p></div></div>
+        <div class="stat-line"><span data-en="Teff input (primary + starter)" data-am="ጤፍ ግብዓት (ዋና + እስትርተር)">Teff input (primary + starter)</span><b id="econTeff">—</b></div>
+        <div class="stat-line"><span data-en="Baked weight / waste" data-am="የተጋገረ ክብደት / ብክነት">Baked weight / waste</span><b><span id="econBaked">—</span> · <span id="econWaste">—</span></b></div>
+        <div class="stat-line"><span data-en="Fenugreek / water" data-am="ወይንጠጣር / ውሃ">Fenugreek / water</span><b><span id="econFen">—</span> · <span id="econWater">—</span></b></div>
+        <div class="stat-line"><span data-en="Material cost · white / red" data-am=" የቁሳቁስ ዋጋ · ነጭ / ቀይ">Material cost · white / red</span><b><span id="econWhiteMat">—</span> / <span id="econRedMat">—</span></b></div>
+        <div class="stat-line"><span data-en="Fixed cost / month" data-am="ቋሚ ወጪ / ወር">Fixed cost / month</span><b id="econFixed">—</b></div>
+        <div class="stat-line"><span data-en="Standard 8h capacity / hours for 1,200" data-am="መደበኛ 8ሰ አቅም / ለ1,200 ሰዓት">Standard 8h capacity / hours for 1,200</span><b><span id="econStd">—</span> · <span id="econHours">—</span></b></div>
+        <div class="stat-line"><span data-en="6 available mitads × 22 × 8h / 5,000 target" data-am="6 የሚገኙ ሚጣዶች × 22 × 8ሰ / የ5,000 ዒላማ">6 available mitads × 22 × 8h / 5,000 target</span><b><span id="econTarget8">—</span> · <span id="econTargetHours">—</span></b></div>
+         <div class="stat-line"><span data-en="Fixed cost / piece · 1,200 → 5,000" data-am="ወጪ / እንጀራ · 1,200 → 5,000">Fixed cost / piece · 1,200 → 5,000</span><b><span id="econFixedPc">—</span> → <span id="econFixedPc5000">—</span></b></div>
+        <div class="stat-line"><span data-en="Capacity gap · machine-hours/day with 6 mitads" data-am="የአቅም ክፍተት · የማሽን ሰዓት/ቀን በ6 ሚጣዶች">Capacity gap · machine-hours/day with 6 mitads</span><b><span id="econGapHours">—</span> · <span id="econGapMitads">—</span></b></div>
+        <div class="stat-line"><span data-en="Facility power" data-am="የፋብሪካው የኃይል አቅርቦት">Facility power</span><b data-en="3-phase electric power available for operation" data-am="ለሥራ የሚውል 3-ፌዝ የኤሌክትሪክ ኃይል አለ">3-phase electric power available for operation</b></div>
+        <div class="callout warn"><div class="ci">i</div><div><span id="econCorrection">6 × 22 × 8 = 1,056 — the confirmed 1,200 needs ~9.1 h.</span></div></div>
+      </div>
+      <div class="card span7"><div class="card-head"><div><h2 data-en="Result · current 1,200/day model" data-am="ውጤት · የአሁኑ 1,200/ቀን ሞዴል">Result · current 1,200/day model</h2><p data-en="Plan model at 1,200/day · 30 days" data-am="የእቅድ ሞዴል በ1,200/ቀን · 30 ቀናት">Plan model at 1,200/day · 30 days</p></div><span class="chip actual"><span class="d"></span>PLAN</span></div>
+        <div class="grid g2">
+          <div class="kpi"><div class="lab" data-en="Full cost / piece" data-am="ሙሉ ወጪ / እንጀራ">Full cost / piece</div><div class="v" id="econFullCost">—</div><div class="meta" data-en="incl. fixed at 1,200/day" data-am="ቋሚ ወጪን ጨምሮ በ1,200/ቀን">incl. fixed at 1,200/day</div></div>
+          <div class="kpi"><div class="lab" data-en="EBITDA / month" data-am="EBITDA / ወር">EBITDA / month</div><div class="v" id="econEbitda">—</div><div class="meta" id="econRedEbitda">—</div></div>
+          <div class="kpi"><div class="lab" data-en="Break-even / day" data-am="የትርፍ ማቋረጫ / ቀን">Break-even / day</div><div class="v" id="econBE">—</div><div class="meta" id="econBERed">—</div></div>
+          <div class="kpi"><div class="lab" data-en="Contribution / piece" data-am="አስተዋጽኦ / እንጀራ">Contribution / piece</div><div class="v" id="econContribution">—</div><div class="meta" id="econContributionRed">—</div></div>
+        </div>
+        <div class="chart mt" data-chart="line" data-chart-id="econ"></div>
+      </div>
+
+      <div class="card span12 gold"><div class="card-head"><div><h2 data-en="Result · white teff anchor" data-am="ውጤት · የነጭ ጤፍ መሠረት">Result · white teff anchor</h2><p data-en="6-month Plan · 5,000 pieces/day cumulative total · 30 days" data-am="የ6 ወር እቅድ · 5,000 እንጀራ/ቀን ድምር ጠቅላላ · 30 ቀናት">6-month Plan · 5,000 pieces/day cumulative total · 30 days</p></div><span class="chip plan"><span class="d"></span><span data-en="Plan" data-am="እቅድ">Plan</span></span></div>
+        <div class="grid g4">
+          <div class="kpi"><div class="lab" data-en="Revenue / month" data-am="ገቢ / ወር">Revenue / month</div><div class="v" id="plan5000Revenue">—</div><div class="meta" data-en="5,000 × 42 ETB × 30 days" data-am="5,000 × 42 ብር × 30 ቀናት">5,000 × 42 ETB × 30 days</div></div>
+          <div class="kpi"><div class="lab" data-en="Material / piece" data-am="የቁሳቁስ ዋጋ / እንጀራ">Material / piece</div><div class="v" id="plan5000Material">—</div><div class="meta" data-en="ERP recipe · white teff rate · rounded plan figure" data-am="የERP የምጣኔ · የነጭ ጤፍ ዋጋ · የተጠጋጋ የእቅድ ቁጥር">ERP recipe · white teff rate · rounded plan figure</div></div>
+          <div class="kpi"><div class="lab" data-en="EBITDA / month" data-am="EBITDA / ወር">EBITDA / month</div><div class="v" id="plan5000Ebitda">—</div><div class="meta" data-en="after today's fixed 186,000 ETB/month" data-am="የዛሬው 186,000 ብር/ወር ቋሚ ወጪ ከተቀነሰ በኋላ">after today's fixed 186,000 ETB/month</div></div>
+          <div class="kpi"><div class="lab" data-en="Net profit / month" data-am="የተጣራ ትርፍ / ወር">Net profit / month</div><div class="v" id="plan5000Net">—</div><div class="meta" data-en="after 30% tax · Plan" data-am="ከ30% ግብር በኋላ · እቅድ">after 30% tax · Plan</div></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="stat-line"><span data-en="Contribution / piece" data-am="አስተዋጽኦ / እንጀራ">Contribution / piece</span><b id="plan5000Contribution">—</b></div>
+          <div class="stat-line"><span data-en="Machine-hours / day at 5,000" data-am="የማሽን ሰዓት/ቀን በ5,000">Machine-hours / day at 5,000</span><b id="plan5000Hours">—</b></div>
+        </div>
+        <div class="callout warn mt"><div class="ci">!</div><div><b data-en="Capacity gap is flagged." data-am="የአቅም ክፍተት ተጠቁሟል።">Capacity gap is flagged.</b> <span id="plan5000Gap">—</span></div></div>
+        <div class="note mt" data-en="Plan target only. Additional mitad labour and depreciation are NOT yet included; required additional mitads are to be scoped. Facility has 3-phase electric power available for operation." data-am="የእቅድ ዒላማ ብቻ። ተጨማሪ የሚጣድ ጉልበትና የእርጅና ቅናሽ ገና አልተካተቱም፤ የሚያስፈልጉ ተጨማሪ ሚጣዶች መገምገም አለባቸው። ፋብሪካው ለሥራ 3-ፌዝ የኤሌክትሪክ ኃይል አለው።">Plan target only. Additional mitad labour and depreciation are NOT yet included; required additional mitads are to be scoped. Facility has 3-phase electric power available for operation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEASIBILITY ============ -->
+  <section class="page" id="feasibility">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Research-based · three businesses" data-am="በጥናት የተመሰረተ · ሶስት ንግዶች">Research-based · three businesses</span></div>
+      <h1 data-en="Feasibility summary" data-am="የአዋጭነት ማጠቃለያ">Feasibility summary</h1><div class="am-title">የአዋጭነት ማጠቃለያ</div>
+      <div class="sub" data-en="One page, three separated cases. Each ends with feasibility studies done in Ethiopia — supplied by you, not invented here." data-am="አንድ ገጽ፣ ሶስት የተለያዩ ጉዳዮች። እያንዳንዱ በኢትዮጵያ የተደረጉ የአዋጭነት ጥናቶች ያበቃል — እርስዎ ያቀርቧቸዋል፣ እዚህ አልተፈለሱም።">One page, three separated cases. Each ends with feasibility studies done in Ethiopia — supplied by you, not invented here.</div></div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Deep build" data-am="ጥልቅ ግንባታ">Deep build</span></span></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="card-head"><div><h2 data-en="1 · Injera" data-am="1 · እንጀራ">1 · Injera</h2><p data-en="Operating now · 1,200/day" data-am="አሁን የሚሠራ · 1,200/ቀን">Operating now · 1,200/day</p></div><span class="badge ok" data-en="Live" data-am="እየሠራ">Live</span></div>
+        <p data-en="Operating now. ERP recipe reconciliation, break-even and the capacity arithmetic are in Unit economics. 2% maximum waste. ECAE note below." data-am="አሁን እየሠራ። የERP የምጣኔ ማመጣጣኝነት፣ የትርፍ ማቋረጫና የአቅም ስሌት በክፍል ኢኮኖሚክስ ውስጥ ናቸው። ከፍተኛው 2% ብክነት። የECAE ማስታወሻ ከታች።">Operating now. ERP recipe reconciliation, break-even and the capacity arithmetic are in Unit economics. 2% maximum waste. ECAE note below.</p>
+        <div class="divider"></div><div class="lab" data-en="Research basis" data-am="የጥናት መሠረት">Research basis</div><ul class="list mt" data-research-for="injera" data-nums="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20"></ul>
+      </div>
+      <div class="card gold"><div class="card-head"><div><h2 data-en="2 · Next 6 months" data-am="2 · ቀጣዩ 6 ወራት">2 · Next 6 months</h2><p data-en="Cultural breads / Dabo · Baltina products · dried foods · catering in Dire Dawa" data-am="ባህላዊ ዳቦዎች · ባልቲና · ደረቅ ምግቦች · በድሬዳዋ ኬተሪንግ">Cultural breads / Dabo · Baltina products · dried foods · catering in Dire Dawa</p></div><span class="badge warn" data-en="Planned" data-am="ታቅዷል">Planned</span></div>
+        <p data-en="Establishment stage · not started. This case deliberately does NOT focus on injera: it covers cultural breads and Dabo, Baltina products, dried foods and catering in Dire Dawa. Prices and revenue per pack are labelled Estimates derived from the supplied 45-item Baltina price list and public research. Launch from February 2027 (B1). Volume assumptions pending." data-am="የማቋቋም ደረጃ · ገና አልጀመረም። ይህ ጉዳይ በእንጀራ ላይ ትኩረት አያደርግም፤ ባህላዊ ዳቦዎችና ዳቦ፣ የባልቲና ውጤቶች፣ ደረቅ ምግቦችና በድሬዳዋ ኬተሪንግን ይሸፍናል። ዋጋና በአንድ ጥቅል ገቢ ግምቶች ከተሰጡት 45 የባልቲና ዋጋዎችና ከህዝብ ጥናት የተወሰዱ መሆናቸው ተሰይመዋል። ጅምር ከፈረም 2027 (B1)። የመጠን መላምቶች እየተጠበቁ ናቸው።">Establishment stage · not started. This case deliberately does NOT focus on injera: it covers cultural breads and Dabo, Baltina products, dried foods and catering in Dire Dawa. Prices and revenue per pack are labelled Estimates derived from the supplied 45-item Baltina price list and public research. Launch from February 2027 (B1). Volume assumptions pending.</p>
+        <div class="divider"></div><div class="lab" data-en="Research basis" data-am="የጥናት መሠረት">Research basis</div><ul class="list mt" data-research-for="six" data-nums="25,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"></ul>
+         <div class="callout mt"><div class="ci">i</div><div><b data-en="Dried fruit — VERIFIED research" data-am="ደረቅ ፍራፍሬ — የተረጋገጠ ጥናት">Dried fruit — VERIFIED research</b> <span id="driedFruitNote">—</span></div></div>
+         <div class="note mt" id="driedFruitInference">—</div>
+      </div>
+      <div class="card navy"><div class="card-head"><div><h2 data-en="3 · Peanut" data-am="3 · ለውዝ">3 · Peanut</h2><p data-en="Strategic · after 2 years · separate tab" data-am="ስትራቴጂያዊ · ከ2 ዓመት በኋላ · ልዩ ትርፍ">Strategic · after 2 years · separate tab</p></div><span class="badge info" data-en="Scope" data-am="ወሰን">Scope</span></div>
+        <div class="ph" style="border-color:rgba(198,183,155,.5)"><span class="ph-label" data-en="140-question scope pending" data-am="የ140 ጥያቄዎች ወሰን እየተጠበቀ">140-question scope pending</span></div>
+        <div class="divider"></div><div class="lab" data-en="Research basis" data-am="የጥናት መሠረት">Research basis</div><ul class="list mt" style="color:#9fb2bb" data-research-for="peanut" data-nums=""></ul>
+      </div>
+    </div>
+    <div class="card mt"><div class="card-head"><div><h2 data-en="Catering feasibility — Dire Dawa" data-am="የኬተሪንግ አዋጭነት — ድሬዳዋ">Catering feasibility — Dire Dawa</h2><p data-en="In-house delivery within the planned timeline · population evidence cited" data-am="በታቀደው ጊዜ ውስጥ በቤት ውስጥ አቅርቦት · የሕዝብ መረጃ ጠቅሷል">In-house delivery within the planned timeline · population evidence cited</p></div><span class="chip est"><span class="d"></span><span data-en="Estimate" data-am="ግምት">Estimate</span></span></div>
+      <div class="grid g3">
+        <div class="kpi"><div class="lab" data-en="Dire Dawa city" data-am="የድሬዳዋ ከተማ">Dire Dawa city</div><div class="v" id="popCity">—</div><div class="meta" id="popCityMeta">—</div></div>
+        <div class="kpi"><div class="lab" data-en="Dire Dawa administration" data-am="የድሬዳዋ አስተዳደር">Dire Dawa administration</div><div class="v" id="popAdmin">—</div><div class="meta" id="popAdminMeta">—</div></div>
+        <div class="kpi"><div class="lab" data-en="Delivery model" data-am="የአቅርቦት ሞዴል">Delivery model</div><div class="v" style="font-size:19px" data-en="Bareeda in-house" data-am="በሬዳ በቤት ውስጥ">Bareeda in-house</div><div class="meta" data-en="Within the planned six-month timeline" data-am="በታቀደው የ6 ወር ጊዜ ውስጥ">Within the planned six-month timeline</div></div>
+      </div>
+      <div class="callout mt"><div class="ci">i</div><div><b data-en="Catering will be delivered by Bareeda." data-am="ኬተሪንግን የሚያቀርበው በሬዳ ነው።">Catering will be delivered by Bareeda.</b> <span id="cateringFeasibilityNote">—</span></div></div>
+      <div class="note mt"><span id="popSource">—</span></div>
+    </div>
+    <div class="card mt"><div class="callout"><div class="ci">i</div><div><b data-en="ECAE claim — management research, verification pending" data-am="የECAE ጥናት — የአስተዳደር ጥናት፣ ማረጋገጫ እየተጠበቀ">ECAE claim — management research, verification pending</b> <span id="econEca">34 registered injera bakers in Dire Dawa; none known to hold an ECAE product-purity certificate. Bareeda is not claimed to hold it.</span></div></div></div>
+  </section>
+
+  <!-- ============ INVESTMENT ============ -->
+  <section class="page" id="investment">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Actual computation · three priorities" data-am="እውነተኛ ስሌት · ሶስት ቅድሚያዎች">Actual computation · three priorities</span></div>
+      <h1 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h1><div class="am-title">የሚያስፈልገው ኢንቨስትመንት</div>
+      <div class="sub" data-en="The ETB 12.0M figure is withdrawn. Immediate lines are costed with quantity, unit cost, upfront timing and the saving each creates; 3% contingency is applied." data-am="የ12.0 ሚሊዮን ብር ቁጥር ተሰርዟል። ፈጣን መስመሮች በብዛት፣ በአንድ ዋጋ፣ በአስቀድሞ ጊዜና በሚያስገኙት ቁጠባ ተሰልተዋል፤ 3% ድንገተኛ ተጨምሯል።">The ETB 12.0M figure is withdrawn. Immediate lines are costed with quantity, unit cost, upfront timing and the saving each creates; 3% contingency is applied.</div></div>
+      <div class="head-tools"><span class="chip est"><span class="d"></span><span id="investmentTotalChip">—</span></span></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="card-head"><div><h2 data-en="1 · Immediate" data-am="1 · ፈጣን">1 · Immediate</h2><p data-en="Injera production only" data-am="የእንጀራ ምርት ብቻ">Injera production only</p></div><span class="badge bad" data-en="Priority 1" data-am="ቅድሚያ 1">Priority 1</span></div>
+        <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th data-en="Qty × unit" data-am="ብዛት × አንድ ዋጋ">Qty × unit</th><th class="r" data-en="Unit cost" data-am="የአንዱ ዋጋ">Unit cost</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th data-en="Timing" data-am="ጊዜ">Timing</th><th data-en="Saving / logic" data-am="ቁጠባ / ምክንያት">Saving / logic</th></tr></thead><tbody id="investImmediate"></tbody></table></div>
+        <div class="note mt"><b data-en="Bikes:" data-am="ሞተር ሳይክሎች፡">Bikes:</b> <span id="bikeSaving">—</span> <span data-en="(100 orders/day × 50–100 ETB, less 3 riders × 6,000)." data-am="(100 ትዕዛዝ/ቀን × 50–100 ብር፣ ለ3 አሽከርካሪዎች 6,000 ብር ጨምሮ)">(100 orders/day × 50–100 ETB, less 3 riders × 6,000).</span><br><b data-en="Three-wheel:" data-am="ባለሶስት ጎማ፡">Three-wheel:</b> <span id="threeWheelSaving">—</span> <span data-en="net of 20/day electricity and 8,000/month driver; payback" data-am="20/ቀን ኤሌክትሪክና 8,000/ወር አሽከርካሪ ጨምሮ፤ ዋጋ መመለሻ">net of 20/day electricity and 8,000/month driver; payback</span> <span id="threeWheelPayback">—</span>. <span id="threeWheelResale">—</span> / 10 years.<br><b data-en="Recurring monthly cash:" data-am="ወርሃዊ ተደጋጋሚ ገንዘብ፡">Recurring monthly cash:</b> <span id="recurringMonthly">—</span></div>
+      </div>
+      <div class="card gold"><div class="card-head"><div><h2 data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ">2 · After 6 months</h2><p data-en="Dabo · Baltena · breads · dried fruit" data-am="ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ">Dabo · Baltena · breads · dried fruit</p></div><span class="badge warn" data-en="Priority 2" data-am="ቅድሚያ 2">Priority 2</span></div>
+        <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th class="r" data-en="Saving" data-am="ቁጠባ">Saving</th></tr></thead><tbody>
+          <tr><td data-en="Cultural bread equipment" data-am="የባህላዊ ዳቦ መሣሪያ">Cultural bread equipment</td><td class="r">—</td><td class="r">—</td></tr>
+          <tr><td data-en="Baltena packing & labelling" data-am="የባልቲና ማሸጊያና መለያ">Baltena packing &amp; labelling</td><td class="r">—</td><td class="r">—</td></tr>
+          <tr><td data-en="Dried fruit sourcing & packing" data-am="የደረቅ ፍራፍሬ ግዥና ማሸጊያ">Dried fruit sourcing &amp; packing</td><td class="r">—</td><td class="r">—</td></tr>
+          <tr><td data-en="Working capital" data-am="የሥራ ካፒታል">Working capital</td><td class="r">—</td><td class="r">—</td></tr>
+          <tr class="total"><td data-en="Total" data-am="ጠቅላላ">Total</td><td class="r">—</td><td class="r">—</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="card navy"><div class="card-head"><div><h2 data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ">3 · Strategic</h2><p data-en="Peanut · after 2 years · own final tab" data-am="ለውዝ · ከ2 ዓመት በኋላ · የራሱ የመጨረሻ ትርፍ">Peanut · after 2 years · own final tab</p></div><span class="badge info" data-en="Priority 3" data-am="ቅድሚያ 3">Priority 3</span></div>
+        <div class="ph" style="border-color:rgba(198,183,155,.5);min-height:230px"><span class="ph-label" data-en="Full peanut investment case lives on its own tab" data-am="ሙሉ የለውዝ ኢንቨስትመንት ጉዳይ በራሱ ትርፍ ውስጥ ነው">Full peanut investment case lives on its own tab</span><div class="note" style="color:#9fb2bb" data-en="140-question scope first" data-am="መጀመሪያ 140 ጥያቄዎች">140-question scope first</div></div>
+        <button class="btn ghost mt" data-go="peanut" data-en="Open peanut tab →" data-am="የለውዝ ትርፍ ክፈት →">Open peanut tab →</button>
+      </div>
+    </div>
+    <div class="card mt"><div class="callout"><div class="ci">i</div><div><b data-en="Timing: all lines upfront for now (B12 / A7)." data-am="ጊዜ፡ ሁሉም መስመሮች አሁን አስቀድመው ይከፈላሉ (B12 / A7)።">Timing: all lines upfront for now (B12 / A7).</b> <span id="erpCapitalNote">ERP software asset is already capitalised; not new cash.</span> <span id="contingencyNote">—</span></div></div></div>
+  </section>
+
+  <!-- ============ PROJECTIONS ============ -->
+  <section class="page" id="projections">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Three categories · one combined view" data-am="ሶስት ምድቦች · አንድ የተጣመረ እይታ">Three categories · one combined view</span></div>
+      <h1 data-en="Financial projection" data-am="የፋይናንስ ትንበያ">Financial projection</h1><div class="am-title">የፋይናንስ ትንበያ</div>
+      <div class="sub" data-en="Separate cards for each category plus one combined card. Injera figures are Plan; 6-month prices are per-unit Estimates; peanut stays PENDING." data-am="ለእያንዳንዱ ምድብ የተለየ ካርዶችና አንድ የተጣመረ ካርድ። የእንጀራ ቁጥሮች እቅድ ናቸው፤ የ6 ወር ዋጋዎች በአንድ አሃድ ግምቶች ናቸው፤ ለውዝ PENDING ነው።">Separate cards for each category plus one combined card. Injera figures are Plan; 6-month prices are per-unit Estimates; peanut stays PENDING.</div></div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Deep build" data-am="ጥልቅ ግንባታ">Deep build</span></span></div>
+    </div>
+    <div class="grid g6">
+      <div class="card span4"><div class="card-head"><div><h2 data-en="Injera" data-am="እንጀራ">Injera</h2><p data-en="1,200/day current → 5,000/day 6-month Plan target (cumulative)" data-am="1,200/ቀን ዛሬ → 5,000/ቀን የ6 ወር እቅድ ዒላማ (ድምር)">1,200/day current → 5,000/day 6-month Plan target (cumulative)</p></div></div><div class="stat-line"><span data-en="Gross / day" data-am="ገቢ / ቀን">Gross / day</span><b id="injeraDaily">—</b></div><div class="stat-line"><span data-en="Gross / month" data-am="ገቢ / ወር">Gross / month</span><b id="injeraMonthly">—</b></div><div class="stat-line"><span data-en="At 5,000/day · Plan" data-am="በ5,000/ቀን · እቅድ">At 5,000/day · Plan</span><b id="injeraTarget">—</b></div><div class="stat-line"><span data-en="EBITDA / month" data-am="EBITDA / ወር">EBITDA / month</span><b id="injeraEbitda">—</b></div><div class="chart sm" data-chart="bars" data-chart-id="proj-injera"></div></div>
+      <div class="card span4 gold"><div class="card-head"><div><h2 data-en="6-month products" data-am="6-ወር ምርቶች">6-month products</h2><p data-en="Dabo · Baltena · dried fruit" data-am="ዳቦ · ባልቲና · ደረቅ ፍራፍሬ">Dabo · Baltena · dried fruit</p></div></div><div class="stat-line"><span data-en="Local avg / pack" data-am="የአማካይ ሀገር ውስጥ / ጥቅል">Local avg / pack</span><b id="sixLocalAvg">—</b></div><div class="stat-line"><span data-en="Export avg / pack" data-am="የአማካይ ወጪ / ጥቅል">Export avg / pack</span><b id="sixExportAvg">—</b></div><div class="note mt" data-en="Estimate · per-pack only; sales volumes not supplied." data-am="ግምት · በአንድ ጥቅል ብቻ፤ የሽያጭ መጠን አልተሰጠም።">Estimate · per-pack only; sales volumes not supplied.</div><div class="chart sm" data-chart="bars" data-chart-id="proj-six"></div></div>
+       <div class="card span4 navy"><div class="card-head"><div><h2 data-en="Peanut · strategic" data-am="ለውዝ · ስትራቴጂያዊ">Peanut · strategic</h2><p data-en="Estimate · 1,000 kg raw/day · separate case" data-am="ግምት · 1,000 ኪ.ግ ጥሬ/ቀን · ልዩ ጉዳይ">Estimate · 1,000 kg raw/day · separate case</p></div><span class="badge warn" data-en="Estimate" data-am="ግምት">Estimate</span></div><div class="stat-line"><span data-en="Revenue / day" data-am="ገቢ / ቀን">Revenue / day</span><b id="projPeanutRev">—</b></div><div class="stat-line"><span data-en="Gross profit / month" data-am="ጠቅላላ ትርፍ / ወር">Gross profit / month</span><b id="projPeanutProfit">—</b></div><div class="note mt" style="color:#9fb2bb" data-en="Research-based 70% shelling yield (NIFTEM). No volume invented for the operating case." data-am="በጥናት የተመሰረተ 70% የልጣጭ ምርት (NIFTEM)። ለሥራ እቅድ ምንም መጠን አልተፈለሰም።">Research-based 70% shelling yield (NIFTEM). No volume invented for the operating case.</div><div class="chart sm" data-chart="bars" data-chart-id="proj-peanut"></div></div>
+       <div class="card span12 navy"><div class="card-head"><div><h2 data-en="Combined business profitability" data-am="የተጣመረ የንግድ ትርፍ">Combined business profitability</h2><p data-en="Components shown separately · only quantified components are totalled" data-am="ክፍሎች ለየት ብለው ይታያሉ · የተለከፉ ክፍሎች ብቻ ይደመራሉ">Components shown separately · only quantified components are totalled</p></div><span class="chip frame"><span class="d"></span><span data-en="Quantified components only" data-am="የተለከፉ ክፍሎች ብቻ">Quantified components only</span></span></div>
+         <div class="grid g4">
+            <div class="kpi navy"><div class="lab" data-en="Injera current · monthly revenue" data-am="የእንጀራ ዛሬ · ወርሃዊ ገቢ">Injera current · monthly revenue</div><div class="v" id="combinedInjera">—</div><div class="meta" data-en="Plan · 1,200/day" data-am="እቅድ · 1,200/ቀን">Plan · 1,200/day</div></div>
+            <div class="kpi navy"><div class="lab" data-en="6-month injera · monthly revenue" data-am="የ6 ወር እንጀራ · ወርሃዊ ገቢ">6-month injera · monthly revenue</div><div class="v" id="combinedSix">—</div><div class="meta" data-en="Plan target · 5,000/day cumulative" data-am="የእቅድ ዒላማ · 5,000/ቀን ድምር">Plan target · 5,000/day cumulative</div></div>
+            <div class="kpi navy"><div class="lab" data-en="Peanut · monthly revenue" data-am="ለውዝ · ወርሃዊ ገቢ">Peanut · monthly revenue</div><div class="v" id="combinedPeanut">—</div><div class="meta" data-en="Estimate · separate strategic case" data-am="ግምት · ልዩ ስትራቴጂያዊ ጉዳይ">Estimate · separate strategic case</div></div>
+            <div class="kpi navy"><div class="lab" data-en="Total known revenue / month" data-am="የታወቀ ጠቅላላ ገቢ / ወር">Total known revenue / month</div><div class="v" id="combinedTotal">—</div><div class="meta" data-en="Quantified components only" data-am="የተለከፉ ክፍሎች ብቻ">Quantified components only</div></div>
+          </div>
+         <div class="grid g3 mt">
+            <div class="kpi navy"><div class="lab" data-en="Net-basis components / month" data-am="የተጣራ መሠረት ክፍሎች / ወር">Net-basis components / month</div><div class="v" id="combinedNet">—</div><div class="meta" data-en="current injera + 6-month injera, after 30% tax" data-am="ዛሬ እንጀራ + 6 ወር እንጀራ፣ ከ30% ግብር በኋላ">current injera + 6-month injera, after 30% tax</div></div>
+            <div class="kpi navy"><div class="lab" data-en="Peanut gross profit / month" data-am="የለውዝ ጠቅላላ ትርፍ / ወር">Peanut gross profit / month</div><div class="v" id="combinedPeanutProfit">—</div><div class="meta" data-en="Estimate · shown separately, not tax-netted" data-am="ግምት · ለየት ብሎ ይታያል፣ ግብር አልተቀነሰም">Estimate · shown separately, not tax-netted</div></div>
+            <div class="kpi navy"><div class="lab" data-en="Cultural / Baltina / dried / catering" data-am="ባህላዊ / ባልቲና / ደረቅ / ኬተሪንግ">Cultural / Baltina / dried / catering</div><div class="v" style="font-size:19px" data-en="PENDING volumes" data-am="መጠኖች እየተጠበቁ">PENDING volumes</div><div class="meta" data-en="Excluded from the total" data-am="ከድምሩ ውጪ">Excluded from the total</div></div>
+          </div>
+          <div class="table-wrap mt"><table><thead><tr><th data-en="Category" data-am="ምድብ">Category</th><th class="r" data-en="Monthly revenue" data-am="ወርሃዊ ገቢ">Monthly revenue</th><th class="r" data-en="Sales / volume" data-am="ሽያጭ / መጠን">Sales / volume</th><th class="r" data-en="Profitability" data-am="ትርፍነት">Profitability</th><th data-en="Label" data-am="መለያ">Label</th></tr></thead><tbody id="combinedBody"></tbody></table></div>
+          <div class="note mt" id="combinedNote">—</div>
+          <div class="chart mt" data-chart="line" data-chart-id="combined"></div>
+       </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="page" id="products">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Operating now · next 6 months" data-am="አሁን የሚሠሩ · ቀጣዩ 6 ወራት">Operating now · next 6 months</span></div>
+      <h1 data-en="Products & pipeline" data-am="ምርቶችና ቀጣይ">Products &amp; pipeline</h1><div class="am-title">ምርቶችና ቀጣይ</div>
+      <div class="sub" data-en="Category, type, HD image and price for each card. Current products and the 6-month expansion are separated." data-am="ለእያንዳንዱ ካርድ ምድብ፣ ዓይነት፣ ከፍተኛ ጥራት ያለው ፎቶና ዋጋ። አሁን ያሉና የ6 ወሩ ምርቶች ተለያይተዋል።">Category, type, HD image and price for each card. Current products and the 6-month expansion are separated.</div></div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Images pending" data-am="ፎቶዎች እየተጠበቁ">Images pending</span></span></div>
+    </div>
+    <div class="tabs">
+      <button class="on" data-tab="current" data-tab-group="prod" data-en="Operating now" data-am="አሁን የሚሠሩ">Operating now</button>
+      <button data-tab="six" data-tab-group="prod" data-en="Next 6 months · needs investment" data-am="ቀጣዩ 6 ወራት · ኢንቨስትመንት ይፈልጋል">Next 6 months · needs investment</button>
+      <button data-tab="peanutprod" data-tab-group="prod" data-en="Strategic product · peanut" data-am="ስትራቴጂያዊ ምርት · ለውዝ">Strategic product · peanut</button>
+    </div>
+    <div data-tabpanel-group="prod" data-tabpanel="current">
+      <div class="prod" id="currentGrid">
+         <div class="prod-card"><div class="ph"><span class="ph-label" data-en="HD image" data-am="ከፍተኛ ጥራት ፎቶ">HD image</span></div><div class="in"><div class="lab" data-en="Injera · white teff" data-am="እንጀራ · ነጭ ጤፍ">Injera · white teff</div><h4 data-en="Bareeda White Teff" data-am="በሬዳ ነጭ ጤፍ">Bareeda White Teff</h4><div class="am">4 pieces · 168 ETB (42/piece) · confirmed</div><div class="meta"><span class="badge ok" data-en="Operating" data-am="እየሠራ">Operating</span></div></div></div>
+        <div class="prod-card"><div class="ph"><span class="ph-label" data-en="HD image" data-am="ከፍተኛ ጥራት ፎቶ">HD image</span></div><div class="in"><div class="lab" data-en="Injera · red teff" data-am="እንጀራ · ቀይ ጤፍ">Injera · red teff</div><h4 data-en="Bareeda Red Teff" data-am="በሬዳ ቀይ ጤፍ">Bareeda Red Teff</h4><div class="am">4 pieces · 160 ETB (40/piece) · confirmed</div><div class="meta"><span class="badge ok" data-en="Operating" data-am="እየሠራ">Operating</span></div></div></div>
+        <div class="prod-card"><div class="ph"><span class="ph-label" data-en="HD image" data-am="ከፍተኛ ጥራት ፎቶ">HD image</span></div><div class="in"><div class="lab" data-en="Injera · family pack" data-am="እንጀራ · የቤተሰብ ጥቅል">Injera · family pack</div><h4 data-en="Bareeda Family" data-am="በሬዳ ቤተሰብ">Bareeda Family</h4><div class="am">12 pieces · 504 ETB (42/piece) · confirmed</div><div class="meta"><span class="badge ok" data-en="Operating" data-am="እየሠራ">Operating</span></div></div></div>
+        <div class="prod-card"><div class="ph"><span class="ph-label" data-en="HD image" data-am="ከፍተኛ ጥራት ፎቶ">HD image</span></div><div class="in"><div class="lab" data-en="Injera · HORECA" data-am="እንጀራ · ሆቴል/ምግብ ቤት">Injera · HORECA</div><h4 data-en="Bareeda HORECA" data-am="በሬዳ ሆቴል">Bareeda HORECA</h4><div class="am">50 pieces · 2,100 ETB (42/piece) · confirmed</div><div class="meta"><span class="badge ok" data-en="Operating" data-am="እየሠራ">Operating</span></div></div></div>
+      </div>
+    </div>
+    <div data-tabpanel-group="prod" data-tabpanel="six" style="display:none">
+      <h3 class="cat-head" data-en="Cultural bread products" data-am="የባህል ዳቦ ምርቶች">Cultural bread products</h3>
+      <div class="prod" id="sixMonthGrid"></div>
+      <h3 class="cat-head" data-en="Baltinas" data-am="ባልቲናዎች">Baltinas</h3>
+      <div class="card"><div class="card-head"><div><h2 data-en="Proposed Baltina Product & Price List" data-am="የባልቲና ምርቶችና ዋጋዎች">Proposed Baltina Product &amp; Price List</h2> <span class="badge info" id="baltenaCount">45 items</span><p data-en="45 supplied items · proposed price ranges shown as supplied · planning reference, not fixed quotes" data-am="45 የተሰጡ ዕቃዎች · የተገመቱ ዋጋዎች እንደተሰጡ ይታያሉ · የእቅድ ማጣቀሻ፣ የተረጋገጠ ዋጋ አይደለም">45 supplied items · proposed price ranges shown as supplied · planning reference, not fixed quotes</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th data-en="Product" data-am="ምርት">Product</th><th data-en="Pack" data-am="ጥቅል">Pack</th><th class="r" data-en="Proposed price range" data-am="የተገመተ የዋጋ ክልል">Proposed price range</th><th data-en="Group" data-am="ቡድን">Group</th></tr></thead><tbody id="baltenaBody"></tbody></table></div>
+        <div class="callout warn mt"><div class="ci">!</div><div><b data-en="Pricing caveat" data-am="የዋጋ ማስጠንቀቂያ">Pricing caveat</b> <span data-en="These are proposed planning ranges from the supplied list, not quotations. Brand, importer margin, freight, currency movement and packaging can change landed cost. Photos are placeholders. Local and export prices are shown separately on the 6-month cards." data-am="እነዚህ ከተሰጠው ዝርዝር የተወሰዱ የእቅድ ዋጋዎች እንጂ ገላጭ ዋጋዎች አይደሉም። የምርት ስም፣ የአስመጪ ትርፍ፣ ጭነት፣ የገንዘብ መለዋወጥና ማሸጊያ ዋጋውን ሊቀይሩት ይችላሉ። ፎቶዎች ቦታዎች ናቸው። የሀገር ውስጥና የወጪ ዋጋዎች በ6 ወር ካርዶች ላይ ለየት ብለው ይታያሉ።">These are proposed planning ranges from the supplied list, not quotations. Brand, importer margin, freight, currency movement and packaging can change landed cost. Photos are placeholders. Local and export prices are shown separately on the 6-month cards.</span></div></div>
+      </div>
+      <h3 class="cat-head" data-en="Dried fruits" data-am="ደረቅ ፍራፍሬዎች">Dried fruits</h3>
+      <div class="prod" id="driedGrid"></div>
+      <h3 class="cat-head" data-en="Catering" data-am="ኬተሪንግ">Catering</h3>
+      <p class="note" data-en="22 packages from the supplied list · Bareeda will deliver catering within the planned timeline. Custom-quote packages show 'Custom quote' where supplied." data-am="ከተሰጠው ዝርዝር 22 ፓኬጆች · ኬተሪንግን በሬዳ በታቀደው ጊዜ ውስጥ ያቀርባለች። ዋጋው ለሌሎች ጥያቄ መሠረት ነው።">22 packages from the supplied list · Bareeda will deliver catering within the planned timeline. Custom-quote packages show 'Custom quote' where supplied.</p>
+      <div class="prod" id="cateringGrid"></div>
+      <div class="note mt" data-en="Cultural bread local prices are ESTIMATE (planning placeholder), not market quotes. Dried-fruit prices are research ranges or quote-required; no single Ethiopia dried-fruit price is published. No volumes are invented." data-am="የባህል ዳቦ የሀገር ውስጥ ዋጋዎች ESTIMATE (የእቅድ ቦታ) ናቸው፣ የገበያ ገላጭ አይደሉም። የደረቀ ፍራፍሬ ዋጋዎች ከጥናት ክልሎች ወይም ገላጭ ይጠበቃሉ። ምንም መጠን አልተፈለሰም።">Cultural bread local prices are ESTIMATE (planning placeholder), not market quotes. Dried-fruit prices are research ranges or quote-required; no single Ethiopia dried-fruit price is published. No volumes are invented.</div>
+      <div class="card mt"><div class="card-head"><div><h2 data-en="Category-level verified export reference" data-am="የምድብ ደረጃ የተረጋገጠ የወጪ ማጣቀሻ">Category-level verified export reference</h2><p data-en="Not these SKUs · do not merge with the estimate cards" data-am="እነዚህ ዕቃዎች አይደሉም · ከግምት ካርዶች ጋር አይቀላቀሉ">Not these SKUs · do not merge with the estimate cards</p></div></div><div id="productEvidence"></div></div>
+    </div>
+    <div data-tabpanel-group="prod" data-tabpanel="peanutprod" style="display:none">
+      <h3 class="cat-head" data-en="Strategic product · peanut" data-am="ስትራቴጂያዊ ምርት · ለውዝ">Strategic product · peanut</h3>
+      <p class="note" data-en="Five SKUs · images are placeholders · prices and pack sizes pending (no figures invented). Full estimate model is on the Peanut processing tab." data-am="አምስት የምርት ዓይነቶች · ፎቶዎች ቦታዎች ናቸው · ዋጋና ጥቅል እየተጠበቁ (ምንም ቁጥር አልተፈለሰም)። ሙሉ የግምት ሞዴል በለውዝ ማቀነባበሪያ ትርፍ ላይ ነው።">Five SKUs · images are placeholders · prices and pack sizes pending (no figures invented). Full estimate model is on the Peanut processing tab.</p>
+      <div class="prod" id="peanutSkuGrid"></div>
+      <button class="btn ghost mt" data-go="peanut" data-en="Open peanut model →" data-am="የለውዝ ሞዴል ክፈት →">Open peanut model →</button>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMERS ============ -->
+  <section class="page" id="customers">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Demand by product category" data-am="ፍላጎት በምርት ምድብ">Demand by product category</span></div>
+      <h1 data-en="Customers & prospects" data-am="ደንበኞችና ተስፋዎች">Customers &amp; prospects</h1><div class="am-title">ደንበኞችና ተስፋዎች</div>
+      <div class="sub" data-en="Injera first, then Dabo/Baltena/dried food, then peanut. Verified Dire Dawa prospects stay; other lists are general until scoped." data-am="እንጀራ መጀመሪያ፣ በመቀጠል ዳቦ/ባልቲና/ደረቅ ምግብ፣ ከዚያ ለውዝ። የተረጋገጡ የድሬዳዋ ተስፋዎች ይቀራሉ፤ ሌሎች ዝርዝሮች ገና አጠቃላይ ናቸው።">Injera first, then Dabo/Baltena/dried food, then peanut. Verified Dire Dawa prospects stay; other lists are general until scoped.</div></div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Scope pending" data-am="ወሰን እየተጠበቀ">Scope pending</span></span></div>
+    </div>
+    <div class="tabs">
+      <button class="on" data-tab="injera" data-tab-group="cust" data-en="Injera" data-am="እንጀራ">Injera</button>
+      <button data-tab="bread" data-tab-group="cust" data-en="Dabo · Baltena · dried food" data-am="ዳቦ · ባልቲና · ደረቅ ምግብ">Dabo · Baltena · dried food</button>
+      <button data-tab="peanut" data-tab-group="cust" data-en="Peanut · strategic" data-am="ለውዝ · ስትራቴጂያዊ">Peanut · strategic</button>
+    </div>
+    <div data-tabpanel-group="cust" data-tabpanel="injera"><div class="grid g6">
+      <div class="card span7"><div class="card-head"><div><h2 data-en="ERP prospect register — all 191" data-am="የERP ተስፋዎች መዝገብ — ሁሉም 191">ERP prospect register — all 191</h2><p data-en="Name and location only · no phone, email or contact person · all not contacted — to be contacted" data-am="ስምና ቦታ ብቻ · ስልክ፣ ኢሜል ወይም የእውቂያ ሰው የለም · ሁሉም አልተገናኘም — መገናኘት አለበት">Name and location only · no phone, email or contact person · all not contacted — to be contacted</p></div><span class="chip frame"><span class="d"></span><span id="prospectCount">—</span></span></div>
+         <div class="table-wrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>ID</th><th data-en="Business name" data-am="የንግድ ስም">Business name</th><th data-en="Location" data-am="ቦታ">Location</th><th data-en="Status" data-am="ሁኔታ">Status</th></tr></thead><tbody id="prospectBody"></tbody></table></div>
+         <div class="note mt" data-en="Placeholder/test rows retained as supplied (count: <span id=&quot;testRowCount&quot;>—</span>)." data-am="የቦታ/ፈተና ረድፎች እንደተሰጡ ይቀራሉ (ብዛት፡ <span id=&quot;testRowCount&quot;>—</span>)">Placeholder/test rows retained as supplied (count: <span id="testRowCount">—</span>).</div></div>
+      <div class="card span5"><div class="card-head"><div><h2 data-en="Injera customer breakdown" data-am="የእንጀራ ደንበኛ ክፍፍል">Injera customer breakdown</h2><p data-en="HORECA · retail · home delivery" data-am="ሆቴል · ችርቻሮ · ወደ ቤት ማድረሻ">HORECA · retail · home delivery</p></div></div><div class="chart" data-chart="donut" data-chart-id="channels"></div></div>
+    </div></div>
+    <div data-tabpanel-group="cust" data-tabpanel="bread" style="display:none"><div class="card"><div class="card-head"><div><h2 data-en="General customer list · Dabo, Baltena, dried food" data-am="አጠቃላይ የደንበኛ ዝርዝር · ዳቦ፣ ባልቲና፣ ደረቅ ምግብ">General customer list · Dabo, Baltena, dried food</h2><p data-en="To be scoped from your answers" data-am="ከመልሶችዎ ይወሰናል">To be scoped from your answers</p></div></div><div class="ph"><span class="ph-label" data-en="Customer list pending" data-am="የደንበኛ ዝርዝር እየተጠበቀ">Customer list pending</span></div></div></div>
+    <div data-tabpanel-group="cust" data-tabpanel="peanut" style="display:none"><div class="card"><div class="card-head"><div><h2 data-en="Peanut customers · strategic" data-am="የለውዝ ደንበኞች · ስትራቴጂያዊ">Peanut customers · strategic</h2><p data-en="Separate from the operating case" data-am="ከሥራ እቅድ ልዩ">Separate from the operating case</p></div></div><div class="ph"><span class="ph-label" data-en="140-question scope pending" data-am="የ140 ጥያቄዎች ወሰን እየተጠበቀ">140-question scope pending</span></div></div></div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="page" id="team">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="People · no photos" data-am="ሰዎች · ያለ ፎቶ">People · no photos</span></div>
+      <h1 data-en="Team & employees" data-am="ቡድንና ሠራተኞች">Team &amp; employees</h1><div class="am-title">ቡድንና ሠራተኞች</div>
+      <div class="sub" data-en="ERP roles D1–D15 are listed with no photos. Names, pay, status and start dates are pending from the pop-up answers." data-am="የERP ሚናዎች D1–D15 ያለ ፎቶ ይታያሉ። ስሞች፣ ደመወዝ፣ ሁኔታና የጀመሩበት ቀን ከፖፕ-አፕ መልሶች እየተጠበቁ ናቸው።">ERP roles D1–D15 are listed with no photos. Names, pay, status and start dates are pending from the pop-up answers.</div></div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span>D1–D15 · names pending</span></div>
+    </div>
+    <div class="grid g4" id="teamGrid">
+      <div class="card"><div class="ph sm"><span class="ph-label" data-en="No photo" data-am="ምንም ፎቶ">No photo</span></div><div class="mt"><div class="lab" data-en="Role pending" data-am="ሚና እየተጠበቀ">Role pending</div><h3 data-en="Employee card" data-am="የሠራተኛ ካርድ">Employee card</h3><div class="note" data-en="Name, role, pay and status from your list" data-am="ስም፣ ሚና፣ ደመወዝና ሁኔታ ከዝርዝርዎ">Name, role, pay and status from your list</div></div></div>
+      <div class="card"><div class="ph sm"><span class="ph-label" data-en="No photo" data-am="ምንም ፎቶ">No photo</span></div><div class="mt"><div class="lab" data-en="Role pending" data-am="ሚና እየተጠበቀ">Role pending</div><h3 data-en="Employee card" data-am="የሠራተኛ ካርድ">Employee card</h3><div class="note" data-en="Name, role, pay and status from your list" data-am="ስም፣ ሚና፣ ደመወዝና ሁኔታ ከዝርዝርዎ">Name, role, pay and status from your list</div></div></div>
+      <div class="card"><div class="ph sm"><span class="ph-label" data-en="No photo" data-am="ምንም ፎቶ">No photo</span></div><div class="mt"><div class="lab" data-en="Role pending" data-am="ሚና እየተጠበቀ">Role pending</div><h3 data-en="Employee card" data-am="የሠራተኛ ካርድ">Employee card</h3><div class="note" data-en="Name, role, pay and status from your list" data-am="ስም፣ ሚና፣ ደመወዝና ሁኔታ ከዝርዝርዎ">Name, role, pay and status from your list</div></div></div>
+      <div class="card"><div class="ph sm"><span class="ph-label" data-en="No photo" data-am="ምንም ፎቶ">No photo</span></div><div class="mt"><div class="lab" data-en="Role pending" data-am="ሚና እየተጠበቀ">Role pending</div><h3 data-en="Employee card" data-am="የሠራተኛ ካርድ">Employee card</h3><div class="note" data-en="Name, role, pay and status from your list" data-am="ስም፣ ሚና፣ ደመወዝና ሁኔታ ከዝርዝርዎ">Name, role, pay and status from your list</div></div></div>
+    </div>
+    <div class="card mt"><div class="callout"><div class="ci">i</div><div data-en="ERP role assignments show two employees holding multiple roles. Names, pay, status and start dates are pending from the pop-up answers — no photos anywhere." data-am="የERP የሚና ድልድል ሁለት ሠራተኞች ብዙ ሚና እንዳላቸው ያሳያል። ስሞች፣ ደመወዝ፣ ሁኔታና የጀመሩበት ቀን ከፖፕ-አፕ መልሶች እየተጠበቁ ናቸው — ፎቶዎች በሌላ ቦታ የሉም።">ERP role assignments show two employees holding multiple roles. Names, pay, status and start dates are pending from the pop-up answers — no photos anywhere.</div></div></div>
+    <div class="card mt"><div class="card-head"><div><h2 data-en="All-employees group photo" data-am="የሁሉም ሠራተኞች የቡድን ፎቶ">All-employees group photo</h2><p data-en="Placeholder — supply one image" data-am="ቦታ — አንድ ፎቶ ይላኩ">Placeholder — supply one image</p></div></div><div class="ph"><span class="ph-label" data-en="Group photo placeholder" data-am="የቡድን ፎቶ ቦታ">Group photo placeholder</span></div></div>
+  </section>
+
+  <!-- ============ EXPORT ============ -->
+  <section class="page" id="dataentry">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow"><span class="rule"></span><span data-en="Fill in the blanks · saved in this browser" data-am="ባዶዎቹን መሙላት · በዚህ አሳሽ ውስጥ ይቀመጣል">Fill in the blanks · saved in this browser</span></div>
+        <h1 data-en="Data entry" data-am="መረጃ ማስገባት">Data entry</h1>
+        <div class="am-title">መረጃ ማስገባት</div>
+        <div class="sub" data-en="Enter the machinery details (C1–C22) and the team details (D1–D15). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team." data-am="የማሽነሪ ዝርዝሮችን (C1–C22) እና የቡድን ዝርዝሮችን (D1–D15) ያስገቡ። እሴቶች በአካባቢው ይቀመጣሉና ወደ የንብረት መዝገብ፣ የቡድን ገጽና የፋይናንስ ሁኔታ ይፈሳሉ። JSON ወደ ገንቢዎች ለመላክ Export ይጠቀሙ።">Enter the machinery details (C1–C22) and the team details (D1–D15). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team.</div>
+      </div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Local save" data-am="በአካባቢ ማስቀመጥ">Local save</span></span></div>
+    </div>
+
+    <div class="grid g4">
+      <div class="kpi"><div class="lab" data-en="Assets completed" data-am="የተሞሉ ንብረቶች">Assets completed</div><div class="v" id="progressAssets">0 / 22</div><div class="meta" data-en="Of C1–C22" data-am="ከ C1–C22">Of C1–C22</div></div>
+      <div class="kpi"><div class="lab" data-en="Team completed" data-am="የተሞሉ ሠራተኞች">Team completed</div><div class="v" id="progressTeam">0 / 15</div><div class="meta" data-en="Of D1–D15" data-am="ከ D1–D15">Of D1–D15</div></div>
+      <div class="kpi"><div class="lab" data-en="Asset value entered" data-am="የገባው የንብረት ዋጋ">Asset value entered</div><div class="v" id="progressValue">—</div><div class="meta" data-en="Sum of current values" data-am="የወቅታዊ ዋጋዎች ድምር">Sum of current values</div></div>
+      <div class="kpi"><div class="lab" data-en="Status" data-am="ሁኔታ">Status</div><div class="v" style="font-size:19px" id="progressStatus" data-en="Not saved yet" data-am="ገና አልተቀመጠም">Not saved yet</div><div class="meta" data-en="Save to apply" data-am="ለመተግበር አስቀምጥ">Save to apply</div></div>
+    </div>
+
+    <div class="tabs mt">
+      <button class="on" data-tab="assets" data-tab-group="entry" data-en="Assets C1–C22" data-am="ንብረቶች C1–C22">Assets C1–C22</button>
+      <button data-tab="team" data-tab-group="entry" data-en="Team D1–D15" data-am="ቡድን D1–D15">Team D1–D15</button>
+      <button data-tab="transfer" data-tab-group="entry" data-en="Save / export / load" data-am="ማስቀመጥ / ማውጣት / መጫን">Save / export / load</button>
+    </div>
+
+    <div data-tabpanel-group="entry" data-tabpanel="assets">
+      <div class="card">
+        <div class="card-head"><div><h2 data-en="Machinery & asset register" data-am="የማሽነሪና የንብረት መዝገብ">Machinery &amp; asset register</h2><p data-en="One row per asset. Save applies values across the portal." data-am="ለእያንዳንዱ ንብረት አንድ ረድፍ። ማስቀመጥ እሴቶችን በፖርታሉ ውስጥ ያሰራጫል።">One row per asset. Save applies values across the portal.</p></div><span class="badge warn" data-en="Pending until saved" data-am="እስኪቀመጥ ድረስ እየተጠበቀ">Pending until saved</span></div>
+        <div class="table-wrap"><table class="entry-table"><thead><tr>
+          <th data-en="ID / asset" data-am="መለያ / ንብረት">ID / asset</th>
+          <th data-en="Year" data-am="ዓመት">Year</th>
+          <th data-en="Purchase cost" data-am="የግዢ ዋጋ">Purchase cost</th>
+          <th data-en="Current value" data-am="ወቅታዊ ዋጋ">Current value</th>
+          <th data-en="Supplier" data-am="አቅራቢ">Supplier</th>
+          <th data-en="Condition" data-am="ሁኔታ">Condition</th>
+          <th data-en="Photo" data-am="ፎቶ">Photo</th>
+        </tr></thead><tbody id="assetEntryBody"></tbody></table></div>
+        <div class="callout mt"><div class="ci">i</div><div data-en="Photos are kept in this browser only. Large images are stored as file names to avoid filling browser storage." data-am="ፎቶዎች በዚህ አሳሽ ውስጥ ብቻ ይቀመጣሉ። ትላልቅ ምስሎች የማከማቻ ቦታ እንዳይሞላ በስማቸው ብቻ ይቀመጣሉ።">Photos are kept in this browser only. Large images are stored as file names to avoid filling browser storage.</div></div>
+      </div>
+    </div>
+
+    <div data-tabpanel-group="entry" data-tabpanel="team" style="display:none">
+      <div class="card">
+        <div class="card-head"><div><h2 data-en="Team & employees" data-am="ቡድንና ሠራተኞች">Team &amp; employees</h2><p data-en="Roles come from the ERP. A person can hold several roles — enter each row." data-am="ሚናዎች ከERP ይመጣሉ። አንድ ሰው በርካታ ሚናዎች ሊኖረው ይችላል — እያንዳንዱን ረድፍ ይሙሉ።">Roles come from the ERP. A person can hold several roles — enter each row.</p></div><span class="badge warn" data-en="No photos" data-am="ያለ ፎቶ">No photos</span></div>
+        <div class="table-wrap"><table class="entry-table"><thead><tr>
+          <th data-en="ID / role" data-am="መለያ / ሚና">ID / role</th>
+          <th data-en="Full name" data-am="ሙሉ ስም">Full name</th>
+          <th data-en="Additional roles" data-am=" ተጨማሪ ሚናዎች">Additional roles</th>
+          <th data-en="Monthly pay" data-am="ወርሃዊ ደመወዝ">Monthly pay</th>
+          <th data-en="Status" data-am="ሁኔታ">Status</th>
+          <th data-en="Start date" data-am="የጀመረበት ቀን">Start date</th>
+        </tr></thead><tbody id="teamEntryBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <div data-tabpanel-group="entry" data-tabpanel="transfer" style="display:none">
+      <div class="grid g2">
+        <div class="card"><div class="card-head"><div><h2 data-en="Save & apply" data-am="አስቀምጥና ተግብር">Save &amp; apply</h2><p data-en="Writes to this browser and refreshes every connected card." data-am="በዚህ አሳሽ ውስጥ ይጽፋልና የተያያዙትን ካርዶች ያዘምናል።">Writes to this browser and refreshes every connected card.</p></div></div>
+          <button class="btn" id="entrySave" data-en="Save entries" data-am="መረጃዎችን አስቀምጥ">Save entries</button>
+          <button class="btn ghost" id="entryReset" data-en="Clear all entries" data-am="ሁሉንም መረጃዎች አጽዳ">Clear all entries</button>
+        </div>
+        <div class="card"><div class="card-head"><div><h2 data-en="Export / import" data-am="ማውጣት / ማስገባት">Export / import</h2><p data-en="Download the JSON and send it to the build team, or paste one back." data-am="JSON ን አውርደው ለገንቢዎች ይላኩ፣ ወይም አንዱን ለጥፈው ይመልሱ።">Download the JSON and send it to the build team, or paste one back.</p></div></div>
+          <button class="btn" id="entryExport" data-en="Download JSON" data-am="JSON አውርድ">Download JSON</button>
+          <button class="btn ghost" id="entryCopy" data-en="Copy JSON" data-am="JSON ቅዳ">Copy JSON</button>
+          <textarea id="entryImport" class="ph" rows="6" style="width:100%;margin-top:10px;font-family:monospace;font-size:10px;padding:10px" placeholder="Paste exported JSON here…"></textarea>
+          <button class="btn ghost mt" id="entryImportBtn" data-en="Load pasted JSON" data-am="የተለጠፈ JSON ጫን">Load pasted JSON</button>
+        </div>
+      </div>
+      <div class="card mt"><div class="card-head"><div><h2 data-en="What updates when you save" data-am="በማስቀመጥ ጊዜ የሚዘመነው">What updates when you save</h2></div></div>
+        <ul class="list check"><li data-en="Company & assets register — cost, year, value, supplier, condition, photo" data-am="የኩባንያና ንብረት መዝገብ — ዋጋ፣ ዓመት፣ እሴት፣ አቅራቢ፣ ሁኔታ፣ ፎቶ">Company &amp; assets register — cost, year, value, supplier, condition, photo</li><li data-en="Financial position — ERP asset value and depreciation basis" data-am="የፋይናንስ ሁኔታ — የERP ንብረት ዋጋና የእርጅና መሠረት">Financial position — ERP asset value and depreciation basis</li><li data-en="Team tab — names, multi-roles, pay, status, start date" data-am="የቡድን ገጽ — ስሞች፣ ብዙ ሚናዎች፣ ደመወዝ፣ ሁኔታ፣ የጀመረበት ቀን">Team tab — names, multi-roles, pay, status, start date</li><li data-en="Shareholder dashboard — ERP asset and production indicators" data-am="የአክሲዮን ዳሽቦርድ — የERP ንብረትና የምርት አመላካቾች">Shareholder dashboard — ERP asset and production indicators</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="export">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Markets · entry gaps" data-am="ገበያዎች · የመግቢያ ክፍተቶች">Markets · entry gaps</span></div>
+      <h1 data-en="Export" data-am="ወጪ ንግድ">Export</h1><div class="am-title">ወጪ ንግድ</div>
+      <div class="sub" data-en="Djibouti, Somaliland, Canada (lead — management recommendation), USA and others. Verified fragments are cited; unverifiable cells stay pending and are never charted." data-am="ጅቡቲ፣ ሶማሊላንድ፣ ካናዳ (ዋና — የአስተዳደር ምክረ ሀሳብ)፣ አሜሪካና ሌሎች። የተረጋገጡ ክፍሎች ጠቅሰዋል፤ ማረጋገጥ የማይቻሉ ሕዋሶች እየተጠበቁ ይቀራሉ እንጂ ገበታ አይሳሉም።">Djibouti, Somaliland, Canada (lead — management recommendation), USA and others. Verified fragments are cited; unverifiable cells stay pending and are never charted.</div></div>
+      <div class="head-tools"><span class="chip actual"><span class="d"></span><span data-en="Research register integrated" data-am="የጥናት ምዝገብ ገብቷል">Research register integrated</span></span></div>
+    </div>
+    <div class="grid g3" id="exportGrid">
+      <div class="card"><div class="card-head"><div><h2>Djibouti</h2><p data-en="Nearby · cold chain corridor" data-am="ቅርብ · የቀዝቃዛ ሰንሰለት መንገድ">Nearby · cold chain corridor</p></div></div>
+        <div class="stat-line"><span data-en="Ethiopia's current market share" data-am="የኢትዮጵያ ወቅታዊ ድርሻ">Ethiopia's current market share</span><b>—</b></div>
+        <div class="stat-line"><span data-en="Our entry gap" data-am="የእኛ መግቢያ ክፍተት">Our entry gap</span><b>—</b></div>
+        <div class="note mt" data-en="Research basis and citation pending from RESEARCH_REGISTER.md" data-am="የጥናት መሠረትና ማጣቀሻ ከRESEARCH_REGISTER.md እየተጠበቀ">Research basis and citation pending from RESEARCH_REGISTER.md</div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Somaliland</h2><p data-en="Regional market" data-am="ክልላዊ ገበያ">Regional market</p></div></div>
+        <div class="stat-line"><span data-en="Ethiopia's current market share" data-am="የኢትዮጵያ ወቅታዊ ድርሻ">Ethiopia's current market share</span><b>—</b></div>
+        <div class="stat-line"><span data-en="Our entry gap" data-am="የእኛ መግቢያ ክፍተት">Our entry gap</span><b>—</b></div>
+        <div class="ph sm mt"><span class="ph-label" data-en="Gap card" data-am="የክፍተት ካርድ">Gap card</span></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2>Canada</h2><p data-en="Diaspora · specialty food" data-am="ዲያስፖራ · ልዩ ምግብ">Diaspora · specialty food</p></div></div>
+        <div class="stat-line"><span data-en="Ethiopia's current market share" data-am="የኢትዮጵያ ወቅታዊ ድርሻ">Ethiopia's current market share</span><b>—</b></div>
+        <div class="stat-line"><span data-en="Our entry gap" data-am="የእኛ መግቢያ ክፍተት">Our entry gap</span><b>—</b></div>
+        <div class="ph sm mt"><span class="ph-label" data-en="Gap card" data-am="የክፍተት ካርድ">Gap card</span></div>
+      </div>
+      <div class="card gold"><div class="card-head"><div><h2>USA</h2><p data-en="Largest diaspora market" data-am="ትልቁ የዲያስፖራ ገበያ">Largest diaspora market</p></div></div>
+        <div class="stat-line"><span data-en="Ethiopia's current market share" data-am="የኢትዮጵያ ወቅታዊ ድርሻ">Ethiopia's current market share</span><b>—</b></div>
+        <div class="stat-line"><span data-en="Our entry gap" data-am="የእኛ መግቢያ ክፍተት">Our entry gap</span><b>—</b></div>
+        <div class="ph sm mt"><span class="ph-label" data-en="Gap card" data-am="የክፍተት ካርድ">Gap card</span></div>
+      </div>
+      <div class="card"><div class="card-head"><div><h2 data-en="Other markets" data-am="ሌሎች ገበያዎች">Other markets</h2><p data-en="EU / UK · Israel · Germany · Switzerland · Netherlands · Kenya · AfCFTA" data-am="EU / UK · እስራኤል · ጀርመን · ስዊዘርላንድ · ኔዘርላንድ · ኬንያ · AfCFTA">EU / UK · Israel · Germany · Switzerland · Netherlands · Kenya · AfCFTA</p></div></div><div id="otherMarkets"></div></div>
+      <div class="card navy"><div class="card-head"><div><h2 data-en="Ethiopia market share & entry gap" data-am="የኢትዮጵያ የገበድ ድርሻና የመግቢያ ክፍተት">Ethiopia market share &amp; entry gap</h2><p data-en="ITC Trade Map · FAO · UN Comtrade · customs" data-am="ITC Trade Map · FAO · UN Comtrade · ጉምሩክ">ITC Trade Map · FAO · UN Comtrade · customs</p></div></div><div class="table-wrap" style="border-color:rgba(198,183,155,.3)"><table><thead><tr><th data-en="Period" data-am="ጊዜ">Period</th><th class="r" data-en="Ethiopia share" data-am="የኢትዮጵያ ድርሻ">Ethiopia share</th><th data-en="Source" data-am="ምንጭ">Source</th></tr></thead><tbody id="exportShareBody"></tbody></table></div>
+        <div class="note mt" id="exportSourceNote">—</div></div>
+    </div>
+    <div class="card mt"><div class="card-head"><div><h2 data-en="Canada — lead market (management recommendation)" data-am="ካናዳ — ዋና ገበያ (የአስተዳደር ምክረ ሀሳብ)">Canada — lead market (management recommendation)</h2><p data-en="INFERENCE · not a study finding · VERIFIED and PARTIAL evidence shown separately" data-am="INFERENCE · የጥናት ውጤት አይደለም · VERIFIED የተባሉና PARTIAL መረጃዎች ለየት ብለው ይታያሉ">INFERENCE · not a study finding · VERIFIED and PARTIAL evidence shown separately</p></div><span class="badge warn">LEAD · INFERENCE</span></div><div id="canadaEvidence"></div></div>
+    <div class="card mt"><div class="card-head"><div><h2 data-en="Destination entry requirements & verified demand" data-am="የመዳረሻ መግቢያ መስፈርቶችና የተረጋገጠ ፍላጎት">Destination entry requirements &amp; verified demand</h2><p data-en="Each cell keeps its source label · pending stays pending" data-am="እያንዳንዱ ሕዋስ የምንጭ መለያውን ይይዛል · እየተጠበቀ ያለው እንዲሁ ይቀራል">Each cell keeps its source label · pending stays pending</p></div></div><div id="destinationEvidence"></div></div>
+  </section>
+
+  <!-- ============ PEANUT — FINAL TAB ============ -->
+  <section class="page" id="videos">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow"><span class="rule"></span><span data-en="Awareness · ERP demo · production plan" data-am="ግንዛቤ · የERP ማሳያ · የምርት እቅድ">Awareness · ERP demo · production plan</span></div>
+        <h1 data-en="Video reference & ERP demo" data-am="የቪዲዮ ማጣቀሻና የERP ማሳያ">Video reference &amp; ERP demo</h1>
+        <div class="am-title">የቪዲዮ ማጣቀሻና የERP ማሳያ</div>
+        <div class="sub" data-en="Two purposes: show shareholders similar businesses for awareness, and show how the company ERP is used. All video links and footage are pending — nothing is embedded yet." data-am="ሁለት ዓላማዎች፡ ለአክሲዮን ባለቤቶች ግንዛቤ ለመስጠት ተመሳሳይ ንግዶችን ማሳየት፣ እና የኩባንያው ERP እንዴት እንደሚሠራ ማሳየት። ሁሉም የቪዲዮ አገናኞችና ፊልሞች እየተጠበቁ ናቸው — ምንም አልተከተተም።">Two purposes: show shareholders similar businesses for awareness, and show how the company ERP is used. All video links and footage are pending — nothing is embedded yet.</div>
+      </div>
+      <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Framework · links pending" data-am="ማዕቀፍ · አገናኞች እየተጠበቁ">Framework · links pending</span></span></div>
+    </div>
+
+    <div class="grid g6">
+      <div class="card span7">
+        <div class="card-head"><div><h2 data-en="Company ERP — demo only" data-am="የኩባንያው ERP — ማሳያ ብቻ">Company ERP — demo only</h2><p data-en="A guided look at how the business is run in the ERP" data-am="ንግዱ በERP ውስጥ እንዴት እንደሚመራ የሚያሳይ መመሪያ">A guided look at how the business is run in the ERP</p></div><span class="chip est"><span class="d"></span><span data-en="Demo · sample data" data-am="ማሳያ · ናሙና መረጃ">Demo · sample data</span></span></div>
+        <div class="video-thumb navy"><span class="video-badge demo" data-en="Demo only · not live company data" data-am="ማሳያ ብቻ · የኩባንያው ቀጥተኛ መረጃ አይደለም">Demo only · not live company data</span><div class="video-play">▶</div></div>
+        <div class="video-in"><div class="lab" data-en="Video slot 01 · ERP walkthrough" data-am="የቪዲዮ ቦታ 01 · የERP መግለጫ">Video slot 01 · ERP walkthrough</div><h3 data-en="How the Bareeda ERP is used" data-am="የበሬዳ ERP እንዴት ጥቅም ላይ ይውላል">How the Bareeda ERP is used</h3><p data-en="Orders → production → fermentation → inventory → sales → finance → shareholder dashboard." data-am="ትዕዛዞች → ምርት → መፍላት → ክምችት → ሽያጭ → ፋይናንስ → የአክሲዮን ዳሽቦርድ።">Orders → production → fermentation → inventory → sales → finance → shareholder dashboard.</p>
+          <div class="meta"><span data-en="Footage: pending" data-am="ፊልም፡ እየተጠበቀ">Footage: pending</span><span data-en="Link: pending" data-am="አገናኝ፡ እየተጠበቀ">Link: pending</span><span data-en="Duration: 1 minute (planned)" data-am="ርዝመት፡ 1 ደቂቃ (ታቅዷል)">Duration: 1 minute (planned)</span></div>
+        </div>
+        <div class="callout warn mt"><div class="ci">!</div><div><b data-en="Demo label is intentional." data-am="የማሳያ መለያው ሆነ በማለት ነው።">Demo label is intentional.</b> <span data-en="The ERP screens shown are illustrative. They are not the company's live accounts and must never be presented as reviewed figures." data-am="የሚታዩት የERP ማያ ገጾች ለማሳያ ናቸው። የኩባንያው ቀጥተኛ ሂሳቦች አይደሉም፣ እንደ ተመረመሩ ቁጥሮችም ፈጽሞ አይቀርቡም።">The ERP screens shown are illustrative. They are not the company's live accounts and must never be presented as reviewed figures.</span></div></div>
+      </div>
+
+      <div class="card span5 navy">
+        <div class="card-head"><div><h2 data-en="Amharic voiceover — Addis AI" data-am="በአማርኛ ድምጽ — Addis AI">Amharic voiceover — Addis AI</h2><p data-en="Planned narration for the ERP walkthrough video" data-am="ለERP መግለጫ ቪዲዮ የታቀደ ድምጽ">Planned narration for the ERP walkthrough video</p></div><span class="badge warn" data-en="To produce" data-am="መዘጋጀት አለበት">To produce</span></div>
+        <div class="video-thumb"><span class="video-badge" data-en="Script draft" data-am="የጽሑፍ ረቂቅ">Script draft</span><div class="video-play">◉</div></div>
+        <div class="video-in" style="color:#fff"><div class="lab" style="color:var(--gold-300)" data-en="Production card" data-am="የምርት ካርድ">Production card</div>
+          <div class="stat-line" style="border-color:rgba(198,183,155,.2)"><span style="color:#9fb2bb" data-en="Narration language" data-am="የድምጽ ቋንቋ">Narration language</span><b style="color:#fff" data-en="Amharic" data-am="አማርኛ">Amharic</b></div>
+          <div class="stat-line" style="border-color:rgba(198,183,155,.2)"><span style="color:#9fb2bb" data-en="Voice" data-am="ድምጽ">Voice</span><b style="color:#fff">Addis AI</b></div>
+          <div class="stat-line" style="border-color:rgba(198,183,155,.2)"><span style="color:#9fb2bb" data-en="Script" data-am="ጽሑፍ">Script</span><b style="color:#fff" data-en="Pending approval" data-am="ማጽደቅ እየተጠበቀ">Pending approval</b></div>
+          <div class="stat-line" style="border-color:rgba(198,183,155,.2)"><span style="color:#9fb2bb" data-en="Duration" data-am="ርዝመት">Duration</span><b style="color:#fff" data-en="1 minute" data-am="1 ደቂቃ">1 minute</b></div>
+          <div class="lab mt" style="color:var(--gold-300)" data-en="Walkthrough sequence" data-am="የመግለጫ ቅደም ተከተል">Walkthrough sequence</div>
+          <ol class="list mt" style="color:#e5dccb">
+            <li data-en="Sign in and role-based access" data-am="መግባትና በሚና የተመሰረተ መዳረሻ">Sign in and role-based access</li>
+            <li data-en="Order intake and production planning" data-am="ትዕዛዝ መቀበልና የምርት እቅድ">Order intake and production planning</li>
+            <li data-en="Fermentation timer and batch record" data-am="የመፍላት ሰዓት ቆጠራና የባች መዝገብ">Fermentation timer and batch record</li>
+            <li data-en="Inventory, purchasing and cost variance" data-am="ክምችት፣ ግዥና የወጪ ልዩነት">Inventory, purchasing and cost variance</li>
+            <li data-en="Sales, invoices and cash position" data-am="ሽያጭ፣ ደረሰኞችና የጥሬ ገንዘብ ሁኔታ">Sales, invoices and cash position</li>
+            <li data-en="Shareholder dashboard and alerts" data-am="የአክሲዮን ዳሽቦርድና ማስጠንቀቂያዎች">Shareholder dashboard and alerts</li>
+          </ol>
+          <div class="note mt" style="color:#9fb2bb" data-en="Addis AI is the narrator specified by management. Voice sample, script and final video are pending." data-am="Addis AI በአስተዳደር የተገለጸው የድምጽ አቅራቢ ነው። የድምጽ ናሙና፣ ጽሑፍና የመጨረሻ ቪዲዮ እየተጠበቁ ናቸው።">Addis AI is the narrator specified by management. Voice sample, script and final video are pending.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <div class="card-head"><div><h2 data-en="Reference videos — same business model" data-am="የማጣቀሻ ቪዲዮዎች — ተመሳሳይ የንግድ ሞዴል">Reference videos — same business model</h2><p data-en="Awareness material for shareholders. Links and sources to be supplied — no affiliation or endorsement claimed." data-am="ለአክሲዮን ባለቤቶች የግንዛቤ ቁሳቁስ። አገናኞችና ምንጮች ይቀርባሉ — ግንኙነት ወይም ድጋፍ አልተገለጸም።">Awareness material for shareholders. Links and sources to be supplied — no affiliation or endorsement claimed.</p></div><span class="chip frame"><span class="d"></span><span data-en="Pending" data-am="እየተጠበቀ">Pending</span></span></div>
+      <div class="video-grid">
+        <div class="video-card"><div class="video-thumb"><div class="video-play">▶</div></div><div class="video-in"><div class="lab" data-en="Reference 01 · injera production" data-am="ማጣቀሻ 01 · የእንጀራ ምርት">Reference 01 · injera production</div><h3 data-en="How another injera line is run" data-am="ሌላ የእንጀራ መስመር እንዴት ይሠራል">How another injera line is run</h3><p data-en="Same product and process context. Video link to be supplied." data-am="ተመሳሳይ ምርትና ሂደት። የቪዲዮ አገናኝ ይቀርባል።">Same product and process context. Video link to be supplied.</p><div class="meta"><span data-en="Source: —" data-am="ምንጭ፡ —">Source: —</span><span data-en="Link: —" data-am="አገናኝ፡ —">Link: —</span></div></div></div>
+        <div class="video-card"><div class="video-thumb"><div class="video-play">▶</div></div><div class="video-in"><div class="lab" data-en="Reference 02 · teff milling" data-am="ማጣቀሻ 02 · የጤፍ መፍጫ">Reference 02 · teff milling</div><h3 data-en="Grading, sifting and milling" data-am="መደበኛ ማድረግ፣ መርገፍና መፍጨት">Grading, sifting and milling</h3><p data-en="Same input chain as Bareeda. Video link to be supplied." data-am="እንደ በሬዳ ተመሳሳይ የግብዓት ሰንሰለት። አገናኝ ይቀርባል።">Same input chain as Bareeda. Video link to be supplied.</p><div class="meta"><span data-en="Source: —" data-am="ምንጭ፡ —">Source: —</span><span data-en="Link: —" data-am="አገናኝ፡ —">Link: —</span></div></div></div>
+        <div class="video-card"><div class="video-thumb"><div class="video-play">▶</div></div><div class="video-in"><div class="lab" data-en="Reference 03 · HORECA supply" data-am="ማጣቀሻ 03 · ለሆቴልና ምግብ ቤት አቅርቦት">Reference 03 · HORECA supply</div><h3 data-en="Daily supply to hotels and restaurants" data-am="ለሆቴሎችና ምግብ ቤቶች ዕለታዊ አቅርቦት">Daily supply to hotels and restaurants</h3><p data-en="Same channel and delivery logic. Video link to be supplied." data-am="ተመሳሳይ ሰርጥና የማድረሻ ሂደት። አገናኝ ይቀርባል።">Same channel and delivery logic. Video link to be supplied.</p><div class="meta"><span data-en="Source: —" data-am="ምንጭ፡ —">Source: —</span><span data-en="Link: —" data-am="አገናኝ፡ —">Link: —</span></div></div></div>
+        <div class="video-card"><div class="video-thumb"><div class="video-play">▶</div></div><div class="video-in"><div class="lab" data-en="Reference 04 · food ERP" data-am="ማጣቀሻ 04 · የምግብ ERP">Reference 04 · food ERP</div><h3 data-en="ERP in a food factory" data-am="ERP በምግብ ፋብሪካ ውስጥ">ERP in a food factory</h3><p data-en="Same systems approach. Video link to be supplied." data-am="ተመሳሳይ የሥርዓት አካሄድ። አገናኝ ይቀርባል።">Same systems approach. Video link to be supplied.</p><div class="meta"><span data-en="Source: —" data-am="ምንጭ፡ —">Source: —</span><span data-en="Link: —" data-am="አገናኝ፡ —">Link: —</span></div></div></div>
+      </div>
+      <div class="table-wrap mt"><table><thead><tr><th data-en="Video" data-am="ቪዲዮ">Video</th><th data-en="Business model" data-am="የንግድ ሞዴል">Business model</th><th data-en="Source" data-am="ምንጭ">Source</th><th data-en="Link" data-am="አገናኝ">Link</th><th data-en="Why relevant" data-am="ለምን ጠቃሚ ነው">Why relevant</th></tr></thead><tbody>
+        <tr><td data-en="Reference 01" data-am="ማጣቀሻ 01">Reference 01</td><td data-en="Injera production" data-am="የእንጀራ ምርት">Injera production</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td data-en="Reference 02" data-am="ማጣቀሻ 02">Reference 02</td><td data-en="Teff milling" data-am="የጤፍ መፍጨት">Teff milling</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td data-en="Reference 03" data-am="ማጣቀሻ 03">Reference 03</td><td data-en="HORECA supply" data-am="ለሆቴልና ምግብ ቤት አቅርቦት">HORECA supply</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td data-en="Reference 04" data-am="ማጣቀሻ 04">Reference 04</td><td data-en="Food ERP" data-am="የምግብ ERP">Food ERP</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody></table></div>
+      <div class="video-note mt" data-en="No video is embedded until you supply a link. No competitor is named and no endorsement is implied — the cards describe only the business-model similarity." data-am="አገናኝ እስኪሰጡ ድረስ ምንም ቪዲዮ አልተከተተም። ምንም ተፎካካሪ ስም አልተገለጸም፣ ድጋፍም አልተፈጠረም — ካርዶቹ የንግድ ሞዴል መመሳሰልን ብቻ ይገልጻሉ።">No video is embedded until you supply a link. No competitor is named and no endorsement is implied — the cards describe only the business-model similarity.</div>
+    </div>
+  </section>
+
+  <section class="page" id="peanut">
+    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Strategic expansion · after 2 years · separate case" data-am="ስትራቴጂያዊ መስፋፋት · ከ2 ዓመት በኋላ · የራሱ ጉዳይ">Strategic expansion · after 2 years · separate case</span></div>
+      <h1 data-en="Peanut processing" data-am="የለውዝ ማቀነባበሪያ">Peanut processing</h1><div class="am-title">የለውዝ ማቀነባበሪያ</div>
+      <div class="sub" data-en="This tab exists so the peanut business is not erased — it is simply separated from the operating case. Scope, investment, feasibility and projection are built after the 140 questions." data-am="ይህ ትርፍ የለውዝ ንግድ እንዳይጠፋ ነው — ከሥራ እቅድ ብቻ ተለይቷል። ወሰን፣ ኢንቨስትመንት፣ አዋጭነትና ትንበያ ከ140ው ጥያቄዎች በኋላ ይሰራሉ።">This tab exists so the peanut business is not erased — it is simply separated from the operating case. Scope, investment, feasibility and projection are built after the 140 questions.</div></div>
+      <div class="head-tools"><span class="chip est"><span class="d"></span><span data-en="Out of scope for now" data-am="አሁን ከወሰን ውጪ">Out of scope for now</span></span></div>
+    </div>
+    <div class="grid g6">
+      <div class="card span7"><div class="card-head"><div><h2 data-en="140-question scoping" data-am="የ140 ጥያቄዎች ወሰን">140-question scoping</h2><p data-en="Legal · products · raw material · equipment · quality · production · packaging · market · export · financials" data-am="ሕግ · ምርቶች · ጥሬ ዕቃ · መሣሪያ · ጥራት · ምርት · ማሸጊያ · ገበያ · ወጪ · ፋይናንስ">Legal · products · raw material · equipment · quality · production · packaging · market · export · financials</p></div></div>
+        <div class="ph"><span class="ph-label" data-en="Questionnaire answers pending" data-am="የጥያቄ መልሶች እየተጠበቁ">Questionnaire answers pending</span></div>
+      </div>
+      <div class="card span5 navy"><div class="card-head"><div><h2 data-en="Keep separate" data-am="ልዩ ሆኖ ይቀመጥ">Keep separate</h2><p data-en="No peanut figures in the operating tabs" data-am="በሥራ ትርፎች ውስጥ የለውዝ ቁጥሮች የሉም">No peanut figures in the operating tabs</p></div></div>
+        <ul class="list check"><li data-en="Own investment category" data-am="የራሱ የኢንቨስትመንት ምድብ">Own investment category</li><li data-en="Own feasibility with Ethiopian studies" data-am="የራሱ አዋጭነት ከኢትዮጵያ ጥናቶች ጋር">Own feasibility with Ethiopian studies</li><li data-en="Own projection card" data-am="የራሱ የትንበያ ካርድ">Own projection card</li><li data-en="Own customer segment" data-am="የራሱ የደንበኛ ክፍል">Own customer segment</li></ul>
+        <div class="note mt" style="color:#9fb2bb" data-en="Combined headline includes it only when you allow it." data-am="የተጣመረው ዋና ገላጭ እርስዎ ከፈቀዱ ብቻ ያካትተዋል።">Combined headline includes it only when you allow it.</div>
+      </div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="Peanut consumption evidence — Harerge corridor" data-am="የለውዝ ፍጆታ ማስረጃ — የሃርጌጥ ኮሪዶር">Peanut consumption evidence — Harerge corridor</h2><p data-en="VERIFIED / PARTIAL only · quantified share with qhat is NOT PUBLICLY VERIFIABLE" data-am="VERIFIED / PARTIAL ብቻ · ከጥጋት ጋር ያለው መጠን NOT PUBLICLY VERIFIABLE ነው">VERIFIED / PARTIAL only · quantified share with qhat is NOT PUBLICLY VERIFIABLE</p></div></div><div id="peanutEvidence"></div><div class="callout warn mt"><div class="ci">!</div><div data-en="INFERENCE (management view, not a study finding): lead with roasted/salted peanut and Halawa-style confectionery for the Harerge/Dire Dawa corridor; peanut butter is a secondary SKU pending demand validation. No market-size figure is attached — none was verified." data-am="INFERENCE (የአስተዳደር አመለካከት፣ የጥናት ውጤት አይደለም)፡ ለሃርጌጥ/ድሬዳዋ ኮሪዶር በተጠበሰ/ጨው ለውዝና በሃላዋ መልክ መጀመር፤ የለውዝ ቅቤ ሁለተኛ ደረጃ ነው። ምንም የገበያ መጠን አልተገኘም።">INFERENCE (management view, not a study finding): lead with roasted/salted peanut and Halawa-style confectionery for the Harerge/Dire Dawa corridor; peanut butter is a secondary SKU pending demand validation. No market-size figure is attached — none was verified.</div></div></div>
+      <div class="card span12 gold"><div class="card-head"><div><h2 data-en="Peanut estimate · 1,000 kg raw/day" data-am="የለውዝ ግምት · 1,000 ኪ.ግ ጥሬ/ቀን">Peanut estimate · 1,000 kg raw/day</h2><p data-en="Research-based 70% shelling yield · processed roasted sales at average 700 ETB/kg" data-am="በጥናት የተመሰረተ 70% የልጣጭ ምርት · የተጠበሰ ሽያጭ በአማካይ 700 ብር/ኪ.ግ">Research-based 70% shelling yield · processed roasted sales at average 700 ETB/kg</p></div><span class="chip est"><span class="d"></span><span data-en="Estimate" data-am="ግምት">Estimate</span></span></div>
+        <div class="grid g4">
+          <div class="kpi"><div class="lab" data-en="Raw cost / day" data-am="የጥሬ ዋጋ / ቀን">Raw cost / day</div><div class="v" id="peanutRawCost">—</div><div class="meta" data-en="1,000 kg × 400 ETB (seasonal 300–500)" data-am="1,000 ኪ.ግ × 400 ብር (ወቅታዊ 300–500)">1,000 kg × 400 ETB (seasonal 300–500)</div></div>
+          <div class="kpi"><div class="lab" data-en="Kernel output / day" data-am="የልጥፍ ምርት / ቀን">Kernel output / day</div><div class="v" id="peanutKernel">—</div><div class="meta" data-en="70% of unshelled raw · NIFTEM study" data-am="70% ከማይላጥ ጥሬ · የNIFTEM ጥናት">70% of unshelled raw · NIFTEM study</div></div>
+          <div class="kpi"><div class="lab" data-en="Sales / day" data-am="ሽያጭ / ቀን">Sales / day</div><div class="v" id="peanutRevenue">—</div><div class="meta" data-en="700 kg × 700 ETB (range 600–800)" data-am="700 ኪ.ግ × 700 ብር (ክልል 600–800)">700 kg × 700 ETB (range 600–800)</div></div>
+          <div class="kpi"><div class="lab" data-en="Gross profit / month" data-am="ጠቅላላ ትርፍ / ወር">Gross profit / month</div><div class="v" id="peanutGrossMonth">—</div><div class="meta" data-en="after 20% of raw cost as production cost" data-am="20% የጥሬ ዋጋ እንደ የምርት ወጪ ከተቀነሰ በኋላ">after 20% of raw cost as production cost</div></div>
+        </div>
+        <div class="grid g4 mt">
+          <div class="stat-line"><span data-en="Production cost / day" data-am="የምርት ወጪ / ቀን">Production cost / day</span><b id="peanutProdCost">—</b></div>
+          <div class="stat-line"><span data-en="Gross profit / day" data-am="ጠቅላላ ትርፍ / ቀን">Gross profit / day</span><b id="peanutGrossDay">—</b></div>
+          <div class="stat-line"><span data-en="Gross profit / year" data-am="ጠቅላላ ትርፍ / ዓመት">Gross profit / year</span><b id="peanutGrossYear">—</b></div>
+          <div class="stat-line"><span data-en="Label" data-am="መለያ">Label</span><b data-en="Estimate · separate case" data-am="ግምት · ልዩ ጉዳይ">Estimate · separate case</b></div>
+        </div>
+        <div class="note mt" id="peanutYieldSource">—</div>
+      </div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="Peanut investment · projection · feasibility" data-am="የለውዝ ኢንቨስትመንት · ትንበያ · አዋጭነት">Peanut investment · projection · feasibility</h2><p data-en="Placeholders only — no numbers until the scope is answered" data-am="ቦታዎች ብቻ — ወሰኑ እስኪመለስ ድረስ ቁጥሮች የሉም">Placeholders only — no numbers until the scope is answered</p></div></div>
+        <div class="grid g3">
+          <div class="ph"><span class="ph-label" data-en="Investment table" data-am="የኢንቨስትመንት ሰንጠረዥ">Investment table</span></div>
+          <div class="ph"><span class="ph-label" data-en="Projection chart" data-am="የትንበያ ገበታ">Projection chart</span></div>
+          <div class="ph"><span class="ph-label" data-en="Research basis" data-am="የጥናት መሠረት">Research basis</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cta"><div><h3 data-en="Nothing here is final." data-am="እዚህ ያለው ምንም የመጨረሻ አይደለም።">Nothing here is final.</h3><p data-en="This is a UI framework. Every figure will be loaded only from your answers and referenced sources." data-am="ይህ የበይነገጽ ማዕቀፍ ነው። እያንዳንዱ ቁጥር ከመልሶችዎና ከተጠቀሱ ምንጮች ብቻ ይገባል።">This is a UI framework. Every figure will be loaded only from your answers and referenced sources.</p></div></div>
+  </section>
+
+  <div class="footer">
+    <div><b>Bareeda Injera and Foods</b> · trade name of Dire Nuts Agro Processing Trading PLC · TIN 0106296922 · Dire Dawa, Ethiopia</div>
+    <div id="footerStatus" data-en="Deep build · Actual / Plan / Estimate / Demo labelled · DEMO screens are presentation only" data-am="ጥልቅ ግንባታ · እውነተኛ / እቅድ / ግምት / ማሳያ ተሰይመዋል · DEMO ገጾች ለማሳያ ብቻ">Deep build · Actual / Plan / Estimate / Demo labelled · DEMO screens are presentation only</div>
+  </div>
+
+  </main>
+</div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
