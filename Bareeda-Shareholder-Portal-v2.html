@@ -1557,11 +1557,11 @@ window.BAREEDA_DATA = {
     "threeWheelPayback": 16.0,
     "resaleValue": 650000.0,
     "meterUpgrade": 50000,
-    "workingCapital": 0,
-    "workingCapitalNote": "PENDING — computed after B3–B20 answers; enter from ERP inputs below",
-    "immediateSubtotal": 220000,
+    "workingCapital": 2260000,
+    "workingCapitalNote": "Computed from ERP: 14 days materials (planMaterial 29.59 ETB/piece × 5000/day × 14/30 = 2,071,300) + 30 days fixed ops (labour 120k + rent 42k + utilities 15k + other 9k = 186,000) = 2,257,300 → rounded to 2,260,000 ETB (no receivables/payables credit assumed).",
+    "immediateSubtotal": 2480000,
     "immediateContingency": 6600,
-    "immediateTotal": 226600,
+    "immediateTotal": 2486600,
     "recurringMonthly": 76000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
@@ -6453,14 +6453,14 @@ window.BAREEDA_DATA = {
     if (rlCards) {
       rlCards.innerHTML = '';
       rlCards.appendChild(lcCard({
-        title: 'Working capital (recomputed)',
-        titleAm: 'የሥራ ካፒታል (እንደገና የተሰላ)',
-        cost: (I.workingCapital || 0) > 0 ? money(I.workingCapital) : (am() ? 'ይጠበቃል' : 'PENDING'),
-        necessity: 'Breaks first (Q2): cash to buy teff. Current runway ~2 weeks (Q8). Rent paid yearly from Sene 10, 2018 EC (Q9). No own vehicles; three-wheel Force deal 3,000 ETB/day (Q6).',
-        efficiency: 'Funds teff/fenugreek/packaging, payroll buffers and short cash gaps so 5,000/day ramp is possible.',
-        saving: 'Avoids stopping production when teff must be bought (now paying ~16,000 ETB/quintal vs ~12,000 from farmers).',
-        impact: 'Enables buying inputs at scale (5,000 pcs/day plan). No customers yet (Q5) — prospects only.',
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
+        title: 'Working capital (computed from ERP)',
+        titleAm: 'የሥራ ካፒታል (ከERP የተሰላ)',
+        cost: money(I.workingCapital || 0),
+        necessity: 'Breaks first (Q2): cash to buy teff. Current runway ~2 weeks (Q8). Rent paid yearly from Sene 10, 2018 EC (Q9). No own vehicles; three-wheel Force 3,000 ETB/day (Q6).',
+        efficiency: 'Formula: 14 days materials + 30 days fixed ops + safety. ERP: planMaterial 29.59 ETB/piece × 5,000/day × 14/30 = 2,071,300; fixed ops (labour 120,000 + rent 42,000 + utilities 15,000 + other 9,000) = 186,000/month → 30-day buffer 186,000. Total = 2,257,300, rounded to 2,260,000 ETB (no receivables/payables credit assumed).',
+        saving: 'Avoids production stoppage when buying teff (farmers ~12,000/quintal vs sample 16,000).',
+        impact: 'Covers input stock and operating cash buffer for ramp to 5,000/day (no customers yet, Q5).',
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'ERP-based', cls: 'info' }]
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
