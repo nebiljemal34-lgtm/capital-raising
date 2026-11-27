@@ -617,7 +617,57 @@
     setText('#testRowCount', String((D.prospects || []).filter(function(p){return p.test;}).length));
   }
 
-  function renderTeam() {
+  
+
+  function displayInvestmentImpacts() {
+    // Impact data for each line
+    var impacts = {
+      en: {
+        'Additional mitad table (new investment)': 'Enables production increase from 1,200 to 5,000 pcs/day (+380% capacity). Estimated additional monthly revenue: ' + fmt(5000 * 42) + ' ETB (at 42 ETB/piece white teff). Estimated additional monthly profit: ' + fmt(5000 * 42 * 0.30) + ' ETB (after 30% cost of goods). Cost: ' + money(I.mitadCost) + ' ETB upfront.',
+        'Delivery bikes with boxes': '3 bikes enable ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month net savings after rider pay. Current: 100 orders/day × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/day gross revenue potential.',
+        'Electric Safi cargo three-wheel': 'Avoided ' + fmt(I.rentalMonthly) + ' ETB/month rental + 20 × 30 × ' + fmt(20) + ' ETB/month electricity savings − ' + fmt(I.driverMonthly) + ' ETB/month driver cost = ' + fmt(I.threeWheelNet) + ' ETB/month net savings. Payback: ' + I.threeWheelPayback + ' months. Resale at year 10: ' + money(I.resaleValue) + ' ETB (50%).',
+        'Marketing (1 month)': '1,900 TikTok followers · qualitative reach · cash ROI pending. No direct quantifiable savings at this stage.',
+        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB upfront. Provides cash flow support for daily operations. Enables purchase of ' + fmt(I.workingCapital/10) + ' quintal teff (≈ ' + fmt(I.workingCapital/10 * 42) + ' ETB value) per month.',
+        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB upfront. Enables office administration, customer orders, and production tracking. Cash saving not quantified at this stage.',
+        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB upfront. Enables production management mobility. Cash saving not quantified at this stage.'
+      },
+      am: {
+        'Additional mitad table (new investment)': 'በ1,200 እንጀራ/ቀን ለ5,000 እንጀራ/ቀን (+380% ተለው). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 ETB የቀን ወር ዕቃ: ' + fmt(5000 * 42) + ' ETB (በ42 ETB/ጦፎ እንጀራ). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 × 0.30 ETB የቀን ወር ምርት: ' + fmt(5000 * 42 * 0.30) + ' ETB (በ30% ግብር ተግባር). ቁጥር: ' + money(I.mitadCost) + ' ETB በቀጥታ.',
+        'Delivery bikes with boxes': '3 ክርስቲያን: ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/ቀን ተደጋጋሚ ተግቢ ጨምሮ ደመወዝ በኋላ. መጀመሪያ: 100 ትዕዛዝ/ቀን × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/ቀን ገቢ ተሰርዕን.',
+        'Electric Safi cargo three-wheel': 'በ' + fmt(I.rentalMonthly) + ' ETB/ቀን ተለምለው የሚያስፈልገው የማሽነሪ ፎቶ ዋጋ ይተላለፈው + 20 × 30 × ' + fmt(20) + ' ETB/ቀን ኤሌክትሪክ ክልት ይቀጠለፈው − ' + fmt(I.driverMonthly) + ' ETB/ቀን ተሚናቸው ተለምለው = ' + fmt(I.threeWheelNet) + ' ETB/ቀን ተደጋጋሚ. ዋጋ መመለሻ: ' + I.threeWheelPayback + ' ቀናት. ተቃጠል ቀንተር ቀን: ' + money(I.resaleValue) + ' ETB (50%).',
+        'Marketing (1 month)': '1,900 TikTok ተክሊቶች · የተገለጽ ተለምለው · ልምድ ግምት አልተገናኘም። በዚህ ቀርቦ የተገለጸ ግምት አልተገናኘም።',
+        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB በቀጥታ. የተለምለው ተለምለው ተግባር ለወርቅ ተለምለው. ተለምለው ተግባር ተለምለው ' + fmt(I.workingCapital/10) + ' ቀኛዎች በተገና ዋጋ (' + fmt(I.workingCapital/10 * 42) + ' ETB ገቢ) ወርተው ወር.',
+        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB በቀጥታ. በኮሚሽር እና ተቆታይልት ተለምለው ተገቢነት ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።',
+        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB በቀጥታ. በተቀረበ ተገቢ ተገናኙ ተለምለው ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።'
+      }
+    };
+    
+    // Get current language
+    var amFlag = document.body.getAttribute('data-am-text');
+    var lang = (amFlag && amFlag.includes('አማህበር')) ? 'am' : 'en';
+    
+    // Create impact cards container
+    var container = document.createElement('div');
+    container.className = 'impact-summary';
+    container.innerHTML = '<h3 data-en="Production & financial impact" data-am="ተለይቶች ተግቢዎችና ትርፍ">Production & financial impact</h3>';
+    
+    // Add each impact as a card
+    var labels = ['Additional mitad table (new investment)', 'Delivery bikes with boxes', 'Electric Safi cargo three-wheel', 'Marketing (1 month)', 'Working capital', 'Desktop & printer for office facilities', 'Yadea electric scooter · Production Manager'];
+    
+    labels.forEach(function(label) {
+      var card = document.createElement('div');
+      card.className = 'card small-card';
+      var impact = impacts[lang][label];
+      card.innerHTML = '<div class="card-head"><h4>' + label + '</h4></div><div class="card-body"><p>' + (impact || '') + '</p></div>';
+      container.appendChild(card);
+    });
+    
+    // Insert after the investment section div in index.html
+    var invDiv = document.querySelector('#investment');
+    if (invDiv) {
+      invDiv.parentNode.appendChild(container);
+    }
+  }function renderTeam() {
     var grid = $('#teamGrid');
     if (!grid) return;
     grid.innerHTML = '';

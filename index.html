@@ -453,11 +453,11 @@
       <div class="head-tools"><span class="chip est"><span class="d"></span><span id="investmentTotalChip">—</span></span></div>
     </div>
     <div class="grid g3">
-      <div class="card"><div class="card-head"><div><h2 data-en="1 · Immediate" data-am="1 · ፈጣን">1 · Immediate</h2><p data-en="Injera production only" data-am="የእንጀራ ምርት ብቻ">Injera production only</p></div><span class="badge bad" data-en="Priority 1" data-am="ቅድሚያ 1">Priority 1</span></div>
+      <div class="card invest-card" data-section="immediate" data-en="1 · Immediate" data-am="1 · ፈጣን" onclick="navigateInvestmentDetail('immediate')"><div class="card-head"><div><h2>1 · Immediate</h2><p>Injera production only</p></div><span class="badge bad" data-en="Priority 1" data-am="ቅድሚያ 1">Priority 1</span></div>
         <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th data-en="Qty × unit" data-am="ብዛት × አንድ ዋጋ">Qty × unit</th><th class="r" data-en="Unit cost" data-am="የአንዱ ዋጋ">Unit cost</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th data-en="Timing" data-am="ጊዜ">Timing</th><th data-en="Saving / logic" data-am="ቁጠባ / ምክንያት">Saving / logic</th></tr></thead><tbody id="investImmediate"></tbody></table></div>
         <div class="note mt"><b data-en="Bikes:" data-am="ሞተር ሳይክሎች፡">Bikes:</b> <span id="bikeSaving">—</span> <span data-en="(100 orders/day × 50–100 ETB, less 3 riders × 6,000)." data-am="(100 ትዕዛዝ/ቀን × 50–100 ብር፣ ለ3 አሽከርካሪዎች 6,000 ብር ጨምሮ)">(100 orders/day × 50–100 ETB, less 3 riders × 6,000).</span><br><b data-en="Three-wheel:" data-am="ባለሶስት ጎማ፡">Three-wheel:</b> <span id="threeWheelSaving">—</span> <span data-en="net of 20/day electricity and 8,000/month driver; payback" data-am="20/ቀን ኤሌክትሪክና 8,000/ወር አሽከርካሪ ጨምሮ፤ ዋጋ መመለሻ">net of 20/day electricity and 8,000/month driver; payback</span> <span id="threeWheelPayback">—</span>. <span id="threeWheelResale">—</span> / 10 years.<br><b data-en="Recurring monthly cash:" data-am="ወርሃዊ ተደጋጋሚ ገንዘብ፡">Recurring monthly cash:</b> <span id="recurringMonthly">—</span></div>
       </div>
-      <div class="card gold"><div class="card-head"><div><h2 data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ">2 · After 6 months</h2><p data-en="Dabo · Baltena · breads · dried fruit" data-am="ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ">Dabo · Baltena · breads · dried fruit</p></div><span class="badge warn" data-en="Priority 2" data-am="ቅድሚያ 2">Priority 2</span></div>
+      <div class="card invest-card" data-section="six" data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ" onclick="navigateInvestmentDetail('six')"><div class="card-head"><div><h2>2 · After 6 months</h2><p>Dabo · Baltena · breads · dried fruit</p></div><span class="badge warn" data-en="Priority 2" data-am="ቅድሚያ 2">Priority 2</span></div>
         <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th class="r" data-en="Saving" data-am="ቁጠባ">Saving</th></tr></thead><tbody>
           <tr><td data-en="Cultural bread equipment" data-am="የባህላዊ ዳቦ መሣሪያ">Cultural bread equipment</td><td class="r">—</td><td class="r">—</td></tr>
           <tr><td data-en="Baltena packing & labelling" data-am="የባልቲና ማሸጊያና መለያ">Baltena packing &amp; labelling</td><td class="r">—</td><td class="r">—</td></tr>
@@ -466,12 +466,203 @@
           <tr class="total"><td data-en="Total" data-am="ጠቅላላ">Total</td><td class="r">—</td><td class="r">—</td></tr>
         </tbody></table></div>
       </div>
-      <div class="card navy"><div class="card-head"><div><h2 data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ">3 · Strategic</h2><p data-en="Peanut · after 2 years · own final tab" data-am="ለውዝ · ከ2 ዓመት በኋላ · የራሱ የመጨረሻ ትርፍ">Peanut · after 2 years · own final tab</p></div><span class="badge info" data-en="Priority 3" data-am="ቅድሚያ 3">Priority 3</span></div>
+      <div class="card invest-card" data-section="strategic" data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ" onclick="navigateInvestmentDetail('strategic')"><div class="card-head"><div><h2>3 · Strategic</h2><p>Peanut · after 2 years · own final tab</p></div><span class="badge info" data-en="Priority 3" data-am="ቅድሚያ 3">Priority 3</span></div>
         <div class="ph" style="border-color:rgba(198,183,155,.5);min-height:230px"><span class="ph-label" data-en="Full peanut investment case lives on its own tab" data-am="ሙሉ የለውዝ ኢንቨስትመንት ጉዳይ በራሱ ትርፍ ውስጥ ነው">Full peanut investment case lives on its own tab</span><div class="note" style="color:#9fb2bb" data-en="140-question scope first" data-am="መጀመሪያ 140 ጥያቄዎች">140-question scope first</div></div>
         <button class="btn ghost mt" data-go="peanut" data-en="Open peanut tab →" data-am="የለውዝ ትርፍ ክፈት →">Open peanut tab →</button>
       </div>
     </div>
-    <div class="card mt"><div class="callout"><div class="ci">i</div><div><b data-en="Timing: all lines upfront for now (B12 / A7)." data-am="ጊዜ፡ ሁሉም መስመሮች አሁን አስቀድመው ይከፈላሉ (B12 / A7)።">Timing: all lines upfront for now (B12 / A7).</b> <span id="erpCapitalNote">ERP software asset is already capitalised; not new cash.</span> <span id="contingencyNote">—</span></div></div></div>
+    <!-- ============ INVESTMENT DETAIL PAGES ============ -->
+<section class="page" id="investment-detail">
+  <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Investment detail by category" data-am="የሚያስፈልገው ኢንቨስትመንት ቁጥርና የተገናኘው ማስገናኘት">Investment detail by category</span></div>
+    <h1 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h1><div class="am-title">የሚያስፈልገው ኢንቨስትመንት</div></div>
+    <div class="nav-tabs">
+      <button class="on" data-nav="immediate">Immediate</button>
+      <button data-nav="six">After 6 months</button>
+      <button data-nav="strategic">Strategic</button>
+    </div>
+    <div data-panel-group>
+      <div data-panel="immediate" class="panel">
+        <div class="section-title" data-en="Immediate injera production investment"><span class="en">Immediate injera production investment</span><span class="am">የእንጀራ ገንዘብ ኢንቨስትመንት</span></div>
+        <div class="lines-list" id="immediateLines"></div>
+        <div class="question-block" id="immediateQuestions">
+  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
+  <p data-en="Answer these questions to scope the immediate investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the immediate investment</p>
+  <div class="question-list" data-en="40 questions for immediate investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
+    <ol>
+      <li data-en="What is the current daily injera production capacity?" data-am="የእንጀራ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር">What is the current daily injera production capacity?</li>
+      <li data-en="What is the target daily production capacity after investment?" data-am="በኢንቨስትመን ተለው ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር">What is the target daily production capacity after investment?</li>
+      <li data-en="How many additional mitads are needed to reach target?" data-am="በ5,000 እንጀራ/ቀን ተለው ተገትልክ ቤተሰቦች ቤተሰቦች ተለው ነበር?">How many additional mitads are needed to reach target?</li>
+      <li data-en="What is the cost per additional mitad including installation?" data-am="ተጨማሪ ቤተሰቦችን የለበላችን ቁጥር ቤተሰቦች ተገናኘው ተለምለው ቁጥር ቤተሰቦችን ተገናኘው ቁጥር">What is the cost per additional mitad including installation?</li>
+      <li data-en="What is the expected increase in daily production per additional mitad?" data-am="ተጨማሪ ቤተሰቦች በተለየ ተለምለው ተገቢ/ቀን ምልክት ቤተሰቦች ተለው ነበር?">What is the expected increase in daily production per additional mitad?</li>
+      <li data-en="What is the current per-piece revenue for white teff injera?" data-am="ነጭ ጤፍ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for white teff injera?</li>
+      <li data-en="What is the current per-piece revenue for red teff injera?" data-am="ቀይ ጤፍ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for red teff injera?</li>
+      <li data-en="What is the current per-piece revenue for family pack injera?" data-am="ቤተሰብ ጥቅሽ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for family pack injera?</li>
+      <li data-en="What is the current per-piece revenue for HORECA injera?" data-am="ሆቴል/ምግብ ቤት እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for HORECA injera?</li>
+      <li data-en="What is the current monthly revenue from 1,200 pcs/day?" data-am="1,200/ቀን የእንጀራ ተለምለው ተለምለው ተርሃት ተለምለው">What is the current monthly revenue from 1,200 pcs/day?</li>
+      <li data-en="What is the projected monthly revenue at 5,000 pcs/day?" data-am="5,000/ቀን የእንጀራ ተለምለው ተለምለው ተርሃት ተለምለው">What is the projected monthly revenue at 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly cost of teff procurement?" data-am="ተለምለው ተግቢ በሚያስፈልገው ቀርበት ቁጥር ተለምለው">What is the current monthly cost of teff procurement?</li>
+      <li data-en="What is the expected increase in teff purchase with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected increase in teff purchase with 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly labor cost for injera production?" data-am="ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly labor cost for injera production?</li>
+      <li data-en="What is the expected change in labor cost with increased production?" data-am="የተገለጸ ተለምለው ተገቢ ተለምለው ተለው ነበር?">What is the expected change in labor cost with increased production?</li>
+      <li data-en="What is the current monthly electricity/fuel cost?" data-am="ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity/fuel cost?</li>
+      <li data-en="What is the expected change in energy cost with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected change in energy cost with 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly rent/lease cost for production facility?" data-am="ተለምለው ደረቃ ተለምለው ተለው ነበር">What is the current monthly rent/lease cost for production facility?</li>
+      <li data-en="Is the production facility owned or rented? What is the cost implication?" data-am="ተለምለው ደረቃ ቤተሰቦች ተለው ነበር? ተለምለው ተገናኘው ቁጥር ቤተሰቦችን ተገናኘው ተለው ነበር?">Is the production facility owned or rented? What is the cost implication?</li>
+      <li data-en="What is the current monthly maintenance cost for mitads?" data-am="ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for mitads?</li>
+      <li data-en="What is the expected increase in maintenance cost with additional mitads?" data-am="ተጨማሪ ቤተሰቦችን ተለየ ተጨማሪ ተለምለው ተለው ነበር?">What is the expected increase in maintenance cost with additional mitads?</li>
+      <li data-en="What is the current monthly water cost for injera production?" data-am="ተለምለው የሚያደርገው ግንባታ ተለምለው ተለው ነበር">What is the current monthly water cost for injera production?</li>
+      <li data-en="What is the expected increase in water usage with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected increase in water usage with 5,000 pcs/day?</li>
+      <li data-en="What is the current broken/waste rate percentage?" data-am="ተለምለው ተለምለው ተለው ነበር">What is the current broken/waste rate percentage?</li>
+      <li data-en="What is the expected waste rate at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected waste rate at 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly packaging material cost?" data-am="ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging material cost?</li>
+      <li data-en="What packaging size will be used at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What packaging size will be used at 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly packaging cost per piece?" data-am="ተለምለው ተለምለው ተለው ቤተሰቦች ተግቢ ቁጥር ቤተሰቦች">What is the current monthly packaging cost per piece?</li>
+      <li data-en="What is the expected packaging cost increase at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ቁጥር ተገናኘው ተለው ነበር?">What is the expected packaging cost increase at 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly delivery/transport cost?" data-am="ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly delivery/transport cost?</li>
+      <li data-en="What is the expected delivery cost increase with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ተለው ነበር?">What is the expected delivery cost increase with 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly revenue from HORECA channel?" data-am="HORECA ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from HORECA channel?</li>
+      <li data-en="What is the expected HORECA revenue at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው HORECA ተርሃት ተለው ነበር?">What is the expected HORECA revenue at 5,000 pcs/day?</li>
+      <li data-en="What is the current monthly revenue from retail channel?" data-am="ርተት ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from retail channel?</li>
+      <li data-en="What is the expected retail revenue at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ርተት ተርሃት ተለው ነበር?">What is the expected retail revenue at 5,000 pcs/day?</li>
+    </ol>
+  </div>
+      </div>
+      <div data-panel="six" class="panel" style="display:none">
+        <div class="section-title" data-en="After 6 months investment"><span class="en">After 6 months investment</span><span class="am">ከ6 ወር በኋላ ቢስጥር</span></div>
+        <div class="lines-list" id="sixLines"></div>
+        <div class="question-block" id="sixQuestions">
+  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
+  <p data-en="Answer these questions to scope the 6-month investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the 6-month investment</p>
+  <div class="question-list" data-en="40 questions for 6-month investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
+    <ol>
+      <li data-en="What cultural bread products will be introduced in the 6-month plan?" data-am="ቀጣዩ 6 ወር ምርቶች ተለው ቤተሰቦች ណ�ሽክ ቤተሰቦች ណብራቢያዎች ដែល ተለው ነበር?">What cultural bread products will be introduced in the 6-month plan?</li>
+      <li data-en="What is the current daily production capacity for dabo?" data-am="ዳቦ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for dabo?</li>
+      <li data-en="What is the current daily production capacity for baltena?" data-am="ባልቲና ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for baltena?</li>
+      <li data-en="What is the current daily production capacity for dried fruit?" data-am="ደረቅ ፍራፍሬ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for dried fruit?</li>
+      <li data-en="What is the estimated cost for cultural bread equipment?" data-am="ባህላዊ ዳቦ መሣሪያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for cultural bread equipment?</li>
+      <li data-en="What is the estimated cost for baltena packing and labelling equipment?" data-am="ባልቲና ማሸጊያና መለያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for baltena packing and labelling equipment?</li>
+      <li data-en="What is the estimated cost for dried fruit sourcing and packing equipment?" data-am="ደረቅ ፍራፍሬ ግዥና ማሸጊያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for dried fruit sourcing and packing equipment?</li>
+      <li data-en="What is the current monthly revenue from cultural bread products?" data-am="ባህላዊ ዳቦች ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from cultural bread products?</li>
+      <li data-en="What is the projected monthly revenue from dabo at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው dabo ተለው ተለው ነበር?">What is the projected monthly revenue from dabo at target volume?</li>
+      <li data-en="What is the projected monthly revenue from baltena at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው baltena ተለው ተለው ነበር?">What is the projected monthly revenue from baltena at target volume?</li>
+      <li data-en="What is the projected monthly revenue from dried fruit at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ደረቅ ፍራፍሬ ተለው ተለው ነበር?">What is the projected monthly revenue from dried fruit at target volume?</li>
+      <li data-en="What is the current monthly labor cost for 6-month product production?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly labor cost for 6-month product production?</li>
+      <li data-en="What is the expected labor cost change with increased volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected labor cost change with increased volume?</li>
+      <li data-en="What is the current monthly material cost for dabo ingredients?" data-am="ተለምለው ተግቢ ተለምለው dabo ክፍል ተለምለው ተለው ነበር">What is the current monthly material cost for dabo ingredients?</li>
+      <li data-en="What is the current monthly material cost for baltena packaging?" data-am="ተለምለው ተግቢ ተለምለው ባልቲና ማሸጊያ ተለምለው ተለው ነበር">What is the current monthly material cost for baltena packaging?</li>
+      <li data-en="What is the current monthly material cost for dried fruit packaging?" data-am="ተለምለው ተግቢ ተለምለው ደረቅ ፍራፍሬ ማሸጊያ ተለምለው ተለው ነበር">What is the current monthly material cost for dried fruit packaging?</li>
+      <li data-en="What is the current monthly rent/lease cost for 6-month production facility?" data-am="ቀጣዩ 6 ወር ተለምለው ደረቃ ተለምለው ተለው ነበር">What is the current monthly rent/lease cost for 6-month production facility?</li>
+      <li data-en="Is the 6-month production facility owned or rented? What is the cost implication?" data-am="ቀጣዩ 6 ወር ተለምለው ደረቃ ቤተሰቦች ተለው ነበር? ተለምለው ተገናኘው ቁጥር ቤተሰቦችን ተገናኘው ተለው ነበር?">Is the 6-month production facility owned or rented? What is the cost implication?</li>
+      <li data-en="What is the current monthly water cost for 6-month production?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly water cost for 6-month production?</li>
+      <li data-en="What is the expected water usage increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected water usage increase with target volume?</li>
+      <li data-en="What is the current monthly electricity cost for 6-month production?" data-am="ቀጣዩ 6 ወር ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity cost for 6-month production?</li>
+      <li data-en="What is the expected electricity cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected electricity cost increase with target volume?</li>
+      <li data-en="What is the current monthly packaging cost for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging cost for 6-month products?</li>
+      <li data-en="What packaging will be used for each 6-month product?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር?">What packaging will be used for each 6-month product?</li>
+      <li data-en="What is the current monthly delivery/transport cost for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly delivery/transport cost for 6-month products?</li>
+      <li data-en="What is the expected delivery cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተቋማት ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected delivery cost increase with target volume?</li>
+      <li data-en="What is the current monthly revenue target for 6-month products?" data-am="ቀጣዩ 6 ወር ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue target for 6-month products?</li>
+      <li data-en="What is the projected monthly revenue at target volume for dabo?" data-am="ቀጣዩ ተርሃት ተለምለው dabo ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for dabo?</li>
+      <li data-en="What is the projected monthly revenue at target volume for baltena?" data-am="ቀጣዩ ተርሃት ተለምለው baltena ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for baltena?</li>
+      <li data-en="What is the projected monthly revenue at target volume for dried fruit?" data-am="ቀጣዩ ተርሃት ተለምለው ደረቅ ፍራፍሬ ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for dried fruit?</li>
+      <li data-en="What is the current broken/waste rate for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ተለምለው ተለው ነበር">What is the current broken/waste rate for 6-month products?</li>
+      <li data-en="What is the expected broken/waste rate at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected broken/waste rate at target volume?</li>
+      <li data-en="What is the current monthly maintenance cost for 6-month production equipment?" data-am="ቀጣዩ 6 ወር ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for 6-month production equipment?</li>
+      <li data-en="What is the expected maintenance cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected maintenance cost increase with target volume?</li>
+    </ol>
+  </div>
+      </div>
+      <div data-panel="strategic" class="panel" style="display:none">
+        <div class="section-title" data-en="Strategic peanut investment"><span class="en">Strategic peanut investment</span><span class="am">ለውዝ ስትራቴጂያዊ ቢስጥር</span></div>
+        <div class="lines-list" id="strategicLines"></div>
+        <div class="question-block" id="strategicQuestions">
+  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
+  <p data-en="Answer these questions to scope the strategic investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the strategic investment</p>
+  <div class="question-list" data-en="40 questions for strategic investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
+    <ol>
+      <li data-en="What peanut products will be developed in the strategic line?" data-am="ለውዝ ስትራቴጂያዊ ቢስጥር ተለው ቤተሰቦች ណብራቢያዎች ដែល ተለው ነበር?">What peanut products will be developed in the strategic line?</li>
+      <li data-en="What is the estimated cost for peanut shelling equipment (1,000 kg/day)?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut shelling equipment (1,000 kg/day)?</li>
+      <li data-en="What is the expected shelling yield percentage?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected shelling yield percentage?</li>
+      <li data-en="What is the estimated cost for peanut roasting and processing equipment?" data-am="ኦቾሎኒ ለጠቅላለት ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut roasting and processing equipment?</li>
+      <li data-en="What is the estimated cost for peanut packaging material?" data-am="ኦቾሎኒ ማሽነሪ ፎቶዎች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut packaging material?</li>
+      <li data-en="What is the estimated cost for peanut halawa production equipment?" data-am="ኦቾሎኒ ተላለፊ ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut halawa production equipment?</li>
+      <li data-en="What is the current market price for peanuts per kg?" data-am="ኦቾሎኒ ቁጥር ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the current market price for peanuts per kg?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for peanuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for peanuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for almonds?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for almonds?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for cashews?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for cashews?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for pistachios?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pistachios?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for walnuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for walnuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for mixed nuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for mixed nuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for hazelnuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for hazelnuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for pine nuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pine nuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for Brazil nuts?" data-am="1 oz ብራዚል ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for Brazil nuts?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for pecans?" data-am="1 oz ፔካን ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pecans?</li>
+      <li data-en="What is the estimated retail price per 1 oz pack for macadamia nuts?" data-am="1 oz ማክዳሚያ ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for macadamia nuts?</li>
+      <li data-en="What is the current monthly wholesale volume for peanuts?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly wholesale volume for peanuts?</li>
+      <li data-en="What is the projected monthly wholesale volume at 1,000 kg/day raw?" data-am="1,000 kg/ቀን ተለምለው ተግቢ ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly wholesale volume at 1,000 kg/day raw?</li>
+      <li data-en="What is the current monthly revenue from peanut sales?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from peanut sales?</li>
+      <li data-en="What is the projected monthly revenue at 70% yield?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at 70% yield?</li>
+      <li data-en="What is the current monthly gross profit from peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly gross profit from peanut operation?</li>
+      <li data-en="What is the projected monthly gross profit at 70% yield?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly gross profit at 70% yield?</li>
+      <li data-en="What is the current monthly shelling cost?" data-am="ኦቾሎኒ ተለምለው ተጨማሪ ተለምለው ተለው ነበር">What is the current monthly shelling cost?</li>
+      <li data-en="What is the expected shelling cost at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected shelling cost at 1,000 kg/day?</li>
+      <li data-en="What is the current monthly labor cost for peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly labor cost for peanut operation?</li>
+      <li data-en="What is the expected labor cost change with increased volume?" data-am="ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected labor cost change with increased volume?</li>
+      <li data-en="What is the current monthly electricity/fuel cost for peanut processing?" data-am="ኦቾሎኒ ተርሃት ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity/fuel cost for peanut processing?</li>
+      <li data-en="What is the expected energy cost change at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected energy cost change at 1,000 kg/day?</li>
+      <li data-en="What is the current monthly peanut procurement cost?" data-am="ኦቾሎኒ ተለምለው ተለምለው ተለው ነበር">What is the current monthly peanut procurement cost?</li>
+      <li data-en="What is the projected monthly peanut procurement cost at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly peanut procurement cost at 1,000 kg/day?</li>
+      <li data-en="What is the current monthly packaging cost for peanut products?" data-am="ኦቾሎኒ ተርሃት ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging cost for peanut products?</li>
+      <li data-en="What packaging format will be used for each peanut SKU?" data-am="ኦቾሎኒ SKU-ች ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር?">What packaging format will be used for each peanut SKU?</li>
+      <li data-en="What is the current monthly marketing cost for peanut launch?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቀርቦች ተለምለው ተለው ነበር">What is the current monthly marketing cost for peanut launch?</li>
+      <li data-en="What is the projected marketing budget for peanut launch?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቀርቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected marketing budget for peanut launch?</li>
+      <li data-en="What is the current monthly distribution/transport cost for peanuts?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly distribution/transport cost for peanuts?</li>
+      <li data-en="What is the expected distribution cost increase at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተቋማት ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected distribution cost increase at 1,000 kg/day?</li>
+      <li data-en="What is the current monthly maintenance cost for peanut processing equipment?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for peanut processing equipment?</li>
+      <li data-en="What is the expected maintenance cost increase with 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected maintenance cost increase with 1,000 kg/day?</li>
+      <li data-en="What is the current break-even point for peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current break-even point for peanut operation?</li>
+      <li data-en="What is the projected break-even point at 70% yield and 1,000 kg/day?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር">What is the projected break-even point at 70% yield and 1,000 kg/day?</li>
+    </ol>
+  </div>
+      </div>
+    </div>
+  </div>
+</section>
+  
+<script>
+function navigateInvestmentDetail(section) {
+  // Hide all panels
+  var panels = document.querySelectorAll('#investment-detail .panel');
+  panels.forEach(function(p) { p.style.display = 'none'; });
+  // Show selected panel
+  var target = document.getElementById('investment-detail').querySelector('[data-panel="' + section + '"]');
+  if (target) target.style.display = 'block';
+  
+  // Update tab buttons
+  var tabs = document.querySelectorAll('#investment-detail .nav-tabs button');
+  tabs.forEach(function(t) { t.classList.remove('on'); });
+  var active = document.querySelector('#investment-detail .nav-tabs button[data-nav="' + section + '"]');
+  if (active) active.classList.add('on');
+  
+  // Store which section is active
+  localStorage.setItem('investmentDetailSection', section);
+}
+
+// Initialize on load
+window.addEventListener('load', function() {
+  var section = localStorage.getItem('investmentDetailSection') || 'immediate';
+  navigateInvestmentDetail(section);
+  
+  // Handle tab button clicks
+  var tabs = document.querySelectorAll('#investment-detail .nav-tabs button');
+  tabs.forEach(function(t) {
+    t.addEventListener('click', function() {
+      var nav = this.getAttribute('data-nav');
+      navigateInvestmentDetail(nav);
+    });
+  });
+});
+</script>
   </section>
 
   <!-- ============ PROJECTIONS ============ -->
