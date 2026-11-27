@@ -163,6 +163,42 @@
       : 'ETB 1,500 per share · names and percentages intentionally blank');
   }
 
+  function renderMachineryGallery() {
+    var g = $('#machineryGallery');
+    if (!g) return;
+    g.innerHTML = '';
+    (D.assets || []).forEach(function (a) {
+      var card = el('div','machine-card');
+      var shot = el('div','shot');
+      if (a.photoData) {
+        var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name); shot.appendChild(img);
+      } else {
+        shot.appendChild(el('span','ph-label', am() ? 'ፎቶ እየተጠበቀ' : 'Photo pending'));
+      }
+      card.appendChild(shot);
+      var body = el('div','body');
+      body.appendChild(el('div','mid', a.id + ' · ' + (a.custom ? (am() ? 'ተጨማሪ' : 'Added') : (am() ? 'የተመዘገበ' : 'Registered'))));
+      body.appendChild(el('h4', null, tx(a.name)));
+      if (a.name && a.name.am) body.appendChild(el('div','am-name', a.name.am));
+      var facts = el('div','facts');
+      [ [am() ? 'ብዛት' : 'Qty', am() ? a.qtyAm : a.qty],
+        [am() ? 'ዓመት' : 'Year', a.year || '—'],
+        [am() ? 'ዋጋ' : 'Cost', a.cost == null ? '—' : money(a.cost)],
+        [am() ? 'ወቅታዊ ዋጋ' : 'Current value', a.value == null ? '—' : money(a.value)],
+        [am() ? 'አቅራቢ' : 'Supplier', a.supplier || '—'],
+        [am() ? 'ሁኔታ' : 'Condition', a.condition || '—']
+      ].forEach(function (f) {
+        var fact = el('div','fact');
+        fact.appendChild(el('div','k', f[0]));
+        fact.appendChild(el('div','v', f[1] || '—'));
+        facts.appendChild(fact);
+      });
+      body.appendChild(facts);
+      card.appendChild(body);
+      g.appendChild(card);
+    });
+  }
+
   function renderCompany() {
     var body = $('#assetBody');
     if (!body) return;
@@ -196,6 +232,7 @@
     setText('#sharePriceCompany', fmt(E.sharePrice) + ' ETB');
     setText('#registeredCapital', money(E.registeredCapital));
     setText('#paidInCapital', money(E.paidIn));
+    renderMachineryGallery();
   }
 
   function renderFinancials() {
@@ -807,6 +844,34 @@
     if (options) options.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; i.appendChild(op); });
     return i;
   }
+  function processPhoto(file, tr) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 900;
+        var sc = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * sc));
+        cv.height = Math.max(1, Math.round(img.height * sc));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var data = cv.toDataURL('image/jpeg', 0.72);
+        tr.setAttribute('data-photo-name', file.name);
+        tr.setAttribute('data-photo-data', data);
+        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
+        var thumb = tr.querySelector('.entry-thumb'); if (thumb) thumb.src = data;
+        storeEntries(collectEntries()); refreshAfterEntry();
+      };
+      img.onerror = function () {
+        tr.setAttribute('data-photo-name', file.name);
+        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
+        storeEntries(collectEntries()); refreshAfterEntry();
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
   function renderEntryForms() {
     var e = loadEntries();
     var ab = $('#assetEntryBody'), tb = $('#teamEntryBody');
@@ -830,17 +895,7 @@
         var c7 = el('td');
         var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
         f.setAttribute('data-id', a.id); f.setAttribute('data-field', 'photo');
-        f.addEventListener('change', function(){
-          var file = f.files && f.files[0]; if (!file) return;
-          var nm = file.files ? file.name : file.name;
-          tr.setAttribute('data-photo-name', nm);
-          if (file.size <= 250000) {
-            var rd = new FileReader();
-            rd.onload = function(){ tr.setAttribute('data-photo-data', rd.result); var im = tr.querySelector('.entry-thumb'); if (im) im.src = rd.result; };
-            rd.readAsDataURL(file);
-          }
-          var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = nm;
-        });
+        f.addEventListener('change', function(){ var file = f.files && f.files[0]; if (file) processPhoto(file, tr); });
         c7.appendChild(f);
         c7.appendChild(el('span','entry-photo-name', v.photoName || ''));
         if (v.photoData) { var im2 = el('img','entry-thumb'); im2.src = v.photoData; im2.alt = v.photoName || ''; c7.appendChild(im2); }
@@ -871,12 +926,7 @@
         if (c.condition) sel.value = c.condition; c6.appendChild(sel); tr.appendChild(c6);
         var c7 = el('td');
         var f = document.createElement('input'); f.type='file'; f.accept='image/*'; f.setAttribute('data-id', c.id); f.setAttribute('data-field','photo');
-        f.addEventListener('change', function(){
-          var file = f.files && f.files[0]; if(!file) return;
-          tr.setAttribute('data-photo-name', file.name);
-          var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
-          if (file.size <= 250000) { var rd = new FileReader(); rd.onload=function(){ tr.setAttribute('data-photo-data', rd.result); }; rd.readAsDataURL(file); }
-        });
+        f.addEventListener('change', function(){ var file = f.files && f.files[0]; if (file) processPhoto(file, tr); });
         c7.appendChild(f); c7.appendChild(el('span','entry-photo-name', c.photoName||''));
         if (c.photoData) { var im2 = el('img','entry-thumb'); im2.src = c.photoData; c7.appendChild(im2); }
         tr.appendChild(c7);

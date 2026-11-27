@@ -322,13 +322,8 @@
       <div class="card span12"><div class="card-head"><div><h2 data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</h2><p data-en="Capitalised value and one-time licence" data-am="በካፒታል የተመዘገበ ዋጋና የአንድ ጊዜ ፈቃድ"></p></div></div>
         <div class="grid g3"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="One-time licence" data-am="የአንድ ጊዜ ፈቃድ">One-time licence</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
       </div>
-      <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery photo placeholders" data-am="የማሽነሪ ፎቶ ቦታዎች">Machinery photo placeholders</h2><p data-en="Send one photo per machine; each will sit in its register row" data-am="ለእያንዳንዱ ማሽን አንድ ፎቶ ይላኩ፤ በመዝገቡ ረድፍ ውስጥ ይቀመጣል">Send one photo per machine; each will sit in its register row</p></div></div>
-        <div class="grid g4">
-          <div class="ph sm"><span class="ph-label" data-en="Teff grading machine" data-am="የጤፍ መደበኛ ማሽን">Teff grading machine</span></div>
-          <div class="ph sm"><span class="ph-label" data-en="Milling machine" data-am="መፍጫ ማሽን">Milling machine</span></div>
-          <div class="ph sm"><span class="ph-label" data-en="Fermentation room" data-am="የመፍላት ክፍል">Fermentation room</span></div>
-          <div class="ph sm"><span class="ph-label" data-en="Mitad table & pans" data-am="የሚጣድ ጠረጴዛ">Mitad table &amp; pans</span></div>
-        </div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery gallery" data-am="የማሽነሪ ማዕከለ-ስዕላት">Machinery gallery</h2><p data-en="Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage." data-am="የተሰቀሉ ፎቶዎችና የገቡ ዝርዝሮች እዚህ በራስ-ሰር ይታያሉ። ትላልቅ ፎቶዎች ለአሳሽ ማከማቻ ይጨመቃሉ።">Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from Data entry" data-am="ከመረጃ ማስገባት ቀጥታ">Live from Data entry</span></span></div>
+        <div class="machine-grid" id="machineryGallery"></div>
       </div>
     </div>
   </section>
@@ -633,7 +628,7 @@
         </tr></thead><tbody id="assetEntryBody"></tbody></table></div>
         <button class="btn ghost mt" id="assetAddRow"><span data-en="+ Add machine" data-am="+ ማሽን ጨምር">+ Add machine</span></button>
         <div class="note mt"><span data-en="New machines are named here and saved with the other entries. They appear in the asset register and charts after Save." data-am="አዲስ ማሽኖች እዚህ ተሰይመው ከሌሎች ገባዎች ጋር ይቀመጣሉ። ከማስቀመጥ በኋላ በንብረት መዝገብና ገበታዎች ይታያሉ።">New machines are named here and saved with the other entries. They appear in the asset register and charts after Save.</span></div>
-        <div class="callout mt"><div class="ci">i</div><div data-en="Photos are kept in this browser only. Large images are stored as file names to avoid filling browser storage." data-am="ፎቶዎች በዚህ አሳሽ ውስጥ ብቻ ይቀመጣሉ። ትላልቅ ምስሎች የማከማቻ ቦታ እንዳይሞላ በስማቸው ብቻ ይቀመጣሉ።">Photos are kept in this browser only. Large images are stored as file names to avoid filling browser storage.</div></div>
+        <div class="callout mt"><div class="ci">i</div><div data-en="Photos are compressed and saved in this browser immediately on upload, then shown in the Machinery gallery on Company & assets. Export JSON to hand them to the build team." data-am="ፎቶዎች ሲሰቀሉ ወዲያውኑ ተጨምቀው በዚህ አሳሽ ውስጥ ይቀመጣሉ፤ ከዚያም በኩባንያና ንብረቶች ገጽ ላይ በማሽነሪ ማዕከለ-ስዕላት ይታያሉ። ለገንቢዎች ለመላክ JSON ያውጡ።">Photos are compressed and saved in this browser immediately on upload, then shown in the Machinery gallery on Company & assets. Export JSON to hand them to the build team.</div></div>
       </div>
     </div>
 
