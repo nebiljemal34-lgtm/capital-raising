@@ -317,7 +317,7 @@ td.b{font-weight:600}
 .machine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .machine-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 14px 30px -12px rgba(11,37,55,.36),0 3px 8px rgba(11,37,55,.10);transition:transform .16s ease,box-shadow .16s ease;min-width:0}
 .machine-card:hover{transform:translateY(-4px);box-shadow:0 20px 38px -14px rgba(11,37,55,.42),0 5px 12px rgba(11,37,55,.14)}
-.machine-card .shot{height:380px;background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
+.machine-card .shot{height:520px;background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
 .machine-card .shot img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:12px;background:#f7f0e2;box-sizing:border-box}
 .machine-card .shot .ph-label{opacity:.8}
 .machine-card .body{padding:16px}
@@ -792,7 +792,7 @@ td.b{font-weight:600}
       <div class="card span12"><div class="card-head"><div><h2 data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</h2><p data-en="Capitalised value and one-time licence" data-am="በካፒታል የተመዘገበ ዋጋና የአንድ ጊዜ ፈቃድ"></p></div></div>
         <div class="grid g3"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="One-time licence" data-am="የአንድ ጊዜ ፈቃድ">One-time licence</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
       </div>
-      <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery gallery" data-am="የማሽነሪ ማዕከለ-ስዕላት">Machinery gallery</h2><p data-en="Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage." data-am="የተሰቀሉ ፎቶዎችና የገቡ ዝርዝሮች እዚህ በራስ-ሰር ይታያሉ። ትላልቅ ፎቶዎች ለአሳሽ ማከማቻ ይጨመቃሉ።">Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from Data entry" data-am="ከመረጃ ማስገባት ቀጥታ">Live from Data entry</span></span> <span class="chip plan"><span class="d"></span><span data-en="Portrait fit · 380px · v2 27 Nov" data-am="ፎቶ መገጣጠም፡ contain · v2 27 ኅዳር">Portrait fit · 380px · v2 27 Nov</span></span></div>
+      <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery gallery" data-am="የማሽነሪ ማዕከለ-ስዕላት">Machinery gallery</h2><p data-en="Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage." data-am="የተሰቀሉ ፎቶዎችና የገቡ ዝርዝሮች እዚህ በራስ-ሰር ይታያሉ። ትላልቅ ፎቶዎች ለአሳሽ ማከማቻ ይጨመቃሉ።">Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from Data entry" data-am="ከመረጃ ማስገባት ቀጥታ">Live from Data entry</span></span> <span class="chip plan"><span class="d"></span><span data-en="Portrait fit · 520px · v2 27 Nov" data-am="ፎቶ መገጣጠም፡ contain · v2 27 ኅዳር">Portrait fit · 520px · v2 27 Nov</span></span></div>
         <div id="machineryNotice"></div>
         <div class="machine-grid" id="machineryGallery"></div>
       </div>
@@ -5920,7 +5920,7 @@ window.BAREEDA_DATA = {
     (D.assets || []).forEach(function (a) {
       var card = el('div','machine-card');
       var shot = el('div','shot');
-      shot.style.cssText = 'height:380px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border);background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px)';
+      shot.style.cssText = 'height:520px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border);background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px)';
       if (a.photoData) {
         var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name);
         img.style.cssText = 'display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:12px;background:#f7f0e2;box-sizing:border-box';

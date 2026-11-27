@@ -180,7 +180,7 @@
     (D.assets || []).forEach(function (a) {
       var card = el('div','machine-card');
       var shot = el('div','shot');
-      shot.style.cssText = 'height:380px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border);background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px)';
+      shot.style.cssText = 'height:520px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border);background:repeating-linear-gradient(135deg,#eee3ce 0 10px,#f7f0e2 10px 20px)';
       if (a.photoData) {
         var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name);
         img.style.cssText = 'display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:12px;background:#f7f0e2;box-sizing:border-box';
