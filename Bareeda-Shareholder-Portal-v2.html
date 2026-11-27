@@ -1547,6 +1547,7 @@ window.BAREEDA_DATA = {
     "followers": 1900,
     "contingency": 0.03,
     "mitadCost": 60000,
+    "pansPerTable": 3,
     "additionalMitads": 6,
     "mitadCostTotal": 360000,
     "bikesCost": 120000,
@@ -6311,17 +6312,19 @@ window.BAREEDA_DATA = {
     var current = E.currentDaily || 800;
     var currentMitads = E.mitadsAvailable || 6;
     var mitadsNeeded = Math.ceil(target / pcsPerMitad);
-    var addMitads = Math.max(0, mitadsNeeded - currentMitads);
+    var addMitads = Math.max(0, mitadsNeeded - currentMitads); // additional mitad pans/units
+    var pansPerTable = I.pansPerTable || 3;
+    var addTables = Math.ceil(addMitads / pansPerTable);
     var price = E.whitePricePerPiece || 42;
     var addSalesDay = (target - current) * price;
     var addSalesMonth = addSalesDay * 30;
-    // Redline: WC + marketing + bikes + meter upgrade (meter 50k). Contingency on costed lines: bikes, marketing, meter? or on defined set.
+    // Redline: WC + marketing + bikes + meter upgrade
     var rlLines = (I.workingCapital || 0) + (I.marketingMonthly || 0) + (I.bikesCost || 0) + (I.meterUpgrade || 0);
     var rlContingency = rlLines * (I.contingency || 0.03);
     var rlTotal = rlLines + rlContingency;
-    // Second: mitads + desktop/printer + scooter + three-wheel purchase (if added later)
-    var siLines = addMitads * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
-    var siContingency = (addMitads * (I.mitadCost || 60000) + (I.bikesCost || 0) * 0) * (I.contingency || 0.03); // contingency on costed equipment lines in second? apply to mitads only for now
+    // Second: mitad tables + desktop/printer + scooter + three-wheel purchase
+    var siLines = addTables * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
+    var siContingency = (addTables * (I.mitadCost || 60000)) * (I.contingency || 0.03);
     var siTotal = siLines + siContingency + (I.threeWheelPurchase || 0); // three-wheel purchase moved to second (pending decision) but shown as PENDING cost note
     var costSavedLow = (I.bikeNetLow || 0); // bikes savings; three-wheel rental avoided not the same as purchase
     var costSavedHigh = (I.bikeNetHigh || 0);
@@ -6334,7 +6337,7 @@ window.BAREEDA_DATA = {
     var paybackRl = incNet > 0 ? rlTotal / incNet : null;
     var paybackSi = incNet > 0 ? siTotal / incNet : null;
     return { bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, target: target,
-      current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads,
+      current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads, addTables: addTables, pansPerTable: pansPerTable,
       price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth,
       rlLines: rlLines, rlContingency: rlContingency, rlTotal: rlTotal,
       siLines: siLines, siContingency: siContingency, siTotal: siTotal,
@@ -6540,11 +6543,11 @@ window.BAREEDA_DATA = {
     if (siCards) {
       siCards.innerHTML = '';
       siCards.appendChild(lcCard({
-        title: 'Additional mitad tables × ' + m.addMitads,
-        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛዎች × ' + m.addMitads,
-        cost: money(m.addMitads * (I.mitadCost || 60000)),
-        necessity: 'Second Immediate (Q1 rest): reach 5,000 pcs/day. Current 800 pcs/day with 6 mitads (two tables) per Q4.',
-        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per mitad; 1 baker per 3 mitads; day+night + overtime options in model.',
+        title: 'Additional mitad tables × ' + m.addTables + ' (adds ' + m.addMitads + ' baking pans)',
+        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛዎች × ' + m.addTables + ' (' + m.addMitads + ' ፓን ይጨምራል)',
+        cost: money(m.addTables * (I.mitadCost || 60000)),
+        necessity: 'Second Immediate: reach 5,000 pcs/day. Machine model needs ' + m.mitadsNeeded + ' pans total on 16h (day+night); you have ' + m.currentMitads + ' pans now (2 tables) — so +' + m.addMitads + ' pans = +' + m.addTables + ' tables (3 pans each, Amahara 60,000 ETB/table). Current 800/day is below machine capacity due to operations.',
+        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per pan; 1 baker per 3 pans; see 16/18/20h scenarios.',
         saving: 'Fixed cost per piece falls as volume rises (model).',
         impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece.',
         badges: [{ text: am() ? 'ሁለተኛ' : 'Second', cls: 'warn' }]
@@ -6584,7 +6587,7 @@ window.BAREEDA_DATA = {
     if (siCat) {
       siCat.innerHTML = '';
       siCat.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
-        { label: 'Mitad tables × ' + m.addMitads, cost: money(m.addMitads * (I.mitadCost || 60000)), value: m.addMitads * (I.mitadCost || 60000) }
+        { label: 'Mitad tables × ' + m.addTables + ' (+' + m.addMitads + ' pans)', cost: money(m.addTables * (I.mitadCost || 60000)), value: m.addTables * (I.mitadCost || 60000) }
       ]}));
       siCat.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
         { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter || 100000), value: I.officeDesktopPrinter || 100000 },

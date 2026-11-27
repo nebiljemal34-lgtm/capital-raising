@@ -104,6 +104,7 @@ window.BAREEDA_DATA = {
     "followers": 1900,
     "contingency": 0.03,
     "mitadCost": 60000,
+    "pansPerTable": 3,
     "additionalMitads": 6,
     "mitadCostTotal": 360000,
     "bikesCost": 120000,
