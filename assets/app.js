@@ -476,7 +476,13 @@
       if (!r[2]) return;
       var row = el('div', 'lc-row');
       row.appendChild(el('div', 'k', am() ? r[1] : r[0]));
-      row.appendChild(el('div', 't', r[2]));
+      if (Array.isArray(r[2])) {
+        var ul = el('ul', 'lc-list');
+        r[2].forEach(function (item) { ul.appendChild(el('li', null, item)); });
+        row.appendChild(ul);
+      } else {
+        row.appendChild(el('div', 't', r[2]));
+      }
       rows.appendChild(row);
     });
     card.appendChild(rows);
@@ -548,40 +554,70 @@
         title: 'Working capital (computed from ERP)',
         titleAm: 'የሥራ ካፒታል (ከERP የተሰላ)',
         cost: money(I.workingCapital || 0),
-        necessity: 'Breaks first (Q2): cash to buy teff. Current runway ~2 weeks (Q8). Rent paid yearly from Sene 10, 2018 EC (Q9). No own vehicles; three-wheel Force 3,000 ETB/day (Q6).',
-        efficiency: 'Formula: 14 days materials + 30 days fixed ops + safety. ERP: planMaterial 29.59 ETB/piece × 5,000/day × 14/30 = 2,071,300; fixed ops (labour 120,000 + rent 42,000 + utilities 15,000 + other 9,000) = 186,000/month → 30-day buffer 186,000. Total = 2,257,300, rounded to 2,260,000 ETB (no receivables/payables credit assumed).',
-        saving: 'Avoids production stoppage when buying teff (farmers ~12,000/quintal vs sample 16,000).',
-        impact: 'Covers input stock and operating cash buffer for ramp to 5,000/day (no customers yet, Q5).',
+        necessity: [
+          'Breaks first (Q2): cash to buy teff is the immediate blocker.',
+          'Current runway ~2 weeks (Q8); rent paid yearly from Sene 10, 2018 EC (Q9).',
+          'No own vehicles today; three-wheel Force deal 3,000 ETB/day (Q6).'
+        ],
+        efficiency: [
+          'Formula: 14 days materials + 30 days fixed ops buffer.',
+          'ERP: planMaterial 29.59 ETB/piece × 5,000/day × 14/30 = 2,071,300 ETB.',
+          'Fixed ops (labour 120k + rent 42k + utilities 15k + other 9k) = 186,000/month → 30-day buffer 186,000 ETB.',
+          'Total 2,257,300 ETB, rounded to 2,260,000 ETB (no receivables/payables credit assumed).'
+        ],
+        saving: [
+          'Avoids stoppage by securing teff stock ahead of cash gaps.',
+          'Enables buying from farmers ~12,000/quintal vs sample 16,000/quintal.'
+        ],
+        impact: [
+          'Covers input stock and operating cash buffer for ramp to 5,000/day.',
+          'No customers yet (Q5) — protects against delays while contacting prospects.'
+        ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'ERP-based', cls: 'info' }]
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
         titleAm: 'ግብይት (1 ወር)',
         cost: money(I.marketingMonthly || 50000),
-        necessity: 'Priority #2 (Q1): create demand and contact prospects with samples/profile/receipts.',
-        efficiency: I.followers ? (I.followers + ' TikTok followers; targeted local push.') : 'Targeted local push.',
-        saving: 'No direct cash saving.',
-        impact: 'Generates leads for the planned 5,000/day forecast (no signed contracts yet, Q7).',
+        necessity: [
+          'Priority #2 (Q1): create demand now.',
+          'Contact prospects with samples, company profile and receipts.'
+        ],
+        efficiency: [
+          I.followers ? (I.followers + ' TikTok followers; targeted local push.') : 'Targeted local push.',
+          'Focus on Dire Dawa HORECA and retail leads.'
+        ],
+        saving: ['No direct cash saving — investment to unlock sales.'],
+        impact: [
+          'Generates leads for the planned 5,000/day forecast.',
+          'No signed contracts yet (Q7); demand must be built.'
+        ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
       rlCards.appendChild(lcCard({
         title: 'Delivery bikes × 3',
         titleAm: 'የማድረሻ ሳይክሎች × 3',
         cost: money(I.bikesCost || 120000),
-        necessity: 'Priority #3 (Q1): own delivery to reach customers; no own vehicles today (Q6).',
-        efficiency: 'Three bikes cover daily routes once customers exist.',
-        saving: 'Avoids ' + money(I.bikeNetLow || 0) + '–' + money(I.bikeNetHigh || 0) + '/month after rider pay (model).',
-        impact: 'Moves product to HORECA/retail when sales start.',
+        necessity: [
+          'Priority #3 (Q1): own delivery to reach customers.',
+          'No own vehicles today (Q6); rental fallback used previously.'
+        ],
+        efficiency: ['Three bikes cover daily routes once sales begin.'],
+        saving: ['Avoids ' + money(I.bikeNetLow || 0) + '–' + money(I.bikeNetHigh || 0) + '/month after rider pay (model).'],
+        impact: ['Moves product to HORECA/retail as prospects convert.'],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
       rlCards.appendChild(lcCard({
         title: '3-phase meter upgrade: 12 kW → 24 kW',
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
         cost: money(I.meterUpgrade || 50000),
-        necessity: 'Priority #4 (Q1): required to run more mitads/load safely for scale-up (A1 estimate ~50,000 ETB).',
-        efficiency: 'Enables higher electrical capacity for production expansion.',
-        saving: 'Avoids downtime/trips and allows planned mitads to run.',
-        impact: 'Enables reaching 5,000/day alongside additional mitads.',
+        necessity: [
+          'Priority #4 (Q1): run more mitads/load safely for scale-up.',
+          'Estimate ~50,000 ETB (utility/application/wiring as applicable).'
+        ],
+        efficiency: ['Enables higher electrical capacity for production expansion.'],
+        saving: ['Reduces downtime/trips; allows planned mitads to operate.'],
+        impact: ['Required to support reaching 5,000/day with added mitads.'],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
     }
