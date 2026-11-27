@@ -181,7 +181,9 @@
       var card = el('div','machine-card');
       var shot = el('div','shot');
       if (a.photoData) {
-        var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name); shot.appendChild(img);
+        var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name);
+        img.style.cssText = 'display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:12px;background:#f7f0e2;box-sizing:border-box';
+        shot.appendChild(img);
       } else if (a.photoName) {
         shot.appendChild(el('span','name-only', (am() ? 'ዳግም ይስቀሉ፡ ' : 'Re-attach: ') + a.photoName));
       } else {
