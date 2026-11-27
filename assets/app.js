@@ -398,49 +398,62 @@
     var hours = shifts * shiftHours;
     var pcsPerMitad = pcsPerHour * hours;
     var target = E.plan5000Daily || 5000;
-    var current = E.currentDaily || 1200;
+    var current = E.currentDaily || 800;
     var currentMitads = E.mitadsAvailable || 6;
     var mitadsNeeded = Math.ceil(target / pcsPerMitad);
     var addMitads = Math.max(0, mitadsNeeded - currentMitads);
     var price = E.whitePricePerPiece || 42;
     var addSalesDay = (target - current) * price;
     var addSalesMonth = addSalesDay * 30;
-    var costSavedLow = (I.bikeNetLow || 0) + (I.threeWheelNet || 0);
-    var costSavedHigh = (I.bikeNetHigh || 0) + (I.threeWheelNet || 0);
-    var costed = addMitads * I.mitadCost + I.bikesCost + I.threeWheelCost + I.marketingMonthly;
-    var contingency = costed * (I.contingency || 0.03);
-    var subtotal = costed + I.workingCapital + I.officeDesktopPrinter + I.scooterYadea;
-    var total = subtotal + contingency;
-    var incNet = (E.planNetMonthly || 0) - (E.currentNetMonthly || 0);
-    var payback = incNet > 0 ? total / incNet : null;
+    // Redline: WC + marketing + bikes + meter upgrade (meter 50k). Contingency on costed lines: bikes, marketing, meter? or on defined set.
+    var rlLines = (I.workingCapital || 0) + (I.marketingMonthly || 0) + (I.bikesCost || 0) + (I.meterUpgrade || 0);
+    var rlContingency = rlLines * (I.contingency || 0.03);
+    var rlTotal = rlLines + rlContingency;
+    // Second: mitads + desktop/printer + scooter + three-wheel purchase (if added later)
+    var siLines = addMitads * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
+    var siContingency = (addMitads * (I.mitadCost || 60000) + (I.bikesCost || 0) * 0) * (I.contingency || 0.03); // contingency on costed equipment lines in second? apply to mitads only for now
+    var siTotal = siLines + siContingency + (I.threeWheelPurchase || 0); // three-wheel purchase moved to second (pending decision) but shown as PENDING cost note
+    var costSavedLow = (I.bikeNetLow || 0); // bikes savings; three-wheel rental avoided not the same as purchase
+    var costSavedHigh = (I.bikeNetHigh || 0);
     var scenarios = [16, 18, 20].map(function (h) {
       var pm = pcsPerHour * h;
       var need = Math.ceil(target / pm);
       return { hours: h, pcs: pm, mitads: need, add: Math.max(0, need - currentMitads) };
     });
+    var incNet = (E.planNetMonthly || 0) - (E.currentNetMonthly || 0);
+    var paybackRl = incNet > 0 ? rlTotal / incNet : null;
+    var paybackSi = incNet > 0 ? siTotal / incNet : null;
     return { bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, target: target,
       current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads,
-      price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth, costSavedLow: costSavedLow,
-      costSavedHigh: costSavedHigh, costed: costed, contingency: contingency, subtotal: subtotal,
-      total: total, incNet: incNet, payback: payback, scenarios: scenarios };
+      price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth,
+      rlLines: rlLines, rlContingency: rlContingency, rlTotal: rlTotal,
+      siLines: siLines, siContingency: siContingency, siTotal: siTotal,
+      costSavedLow: costSavedLow, costSavedHigh: costSavedHigh,
+      scenarios: scenarios, incNet: incNet, paybackRl: paybackRl, paybackSi: paybackSi };
   }
 
   function renderInvestment() {
     var m = invModel();
-    setText('#investmentTotalChip', money(m.total));
-    setText('#imAddSales', money(m.addSalesMonth));
-    setText('#imCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
-    setText('#imProdGain', '+' + fmt(m.target - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
-    setText('#imInvest', money(m.total));
-    setText('#imPayback', m.payback ? m.payback.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    var totalAll = m.rlTotal + m.siTotal;
+    setText('#investmentTotalChip', money(totalAll));
+    // Redline
+    setText('#rlAddSales', money(m.addSalesMonth));
+    setText('#rlCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
+    setText('#rlInvest', money(m.rlTotal));
+    setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    // Second
+    setText('#siAddSales', money(m.addSalesMonth));
+    setText('#siProdGain', '+' + fmt(m.target - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
+    setText('#siInvest', money(m.siTotal));
+    setText('#siPayback', m.paybackSi ? m.paybackSi.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
     setText('#sixProdGain', plannedSixCount() + (am() ? ' መስመሮች' : ' lines'));
     setText('#stProdGain', (D.peanutSkus || []).length + ' + ' + (D.nutSnacks || []).length + (am() ? ' ዓይነት' : ' SKUs'));
     setText('#erpCapitalNote', am()
       ? 'ERP ንብረት 300,000 ብር በካፒታል ተመዝግቧል፤ 50,000 ብር የአንድ ጊዜ ፈቃድ ዋጋ ነው — አዲስ የገንዘብ ፍላጎት አይደለም።'
       : 'ERP software: 300,000 ETB capitalised value; 50,000 ETB one-time licence — already an asset, not new cash required.');
     setText('#contingencyNote', am()
-      ? '3% ድንገተኛ የሚሰላው በተመዘገቡት መስመሮች ላይ ነው፤ የሥራ ካፒታል፣ ዴስክቶፕና ስኩተር በቀጥታ ይጨመራሉ።'
-      : '3% contingency is applied to the costed lines; working capital, desktop/printer and scooter are added at face value.');
+      ? '3% ድንገተኛ የሚሰላው በተመዘገቡ መስመሮች ላይ ይተገበራል።'
+      : '3% contingency applied to defined costed lines; see each tier for details.');
     renderInvestmentDetail(m);
   }
 
@@ -521,188 +534,191 @@
     t.innerHTML = html;
   }
 
-  var INV_QUESTIONS = [
-    { cat: ['Machinery', 'ማሽነሪ'], q: [
-      ['How many mitads are working today, and how many are idle?', 'ዛሬ ስንት ሚጣዶች እየሠሩ ናቸው፣ ስንቱስ ተቀምጧል?'],
-      ['What is the measured bake time per injera (minutes)?', 'አንድ እንጀራ ለመጋገር ስንት ደቂቃ ይፈጅታል?'],
-      ['What shift pattern runs now (hours/day, days/week)?', 'የሥራ ፈረቃ አሁን እንዴት ነው (ሰዓት/ቀን፣ ቀን/ሳምንት)?'],
-      ['How many bakers per 3 mitads, and how many shifts?', 'ለ3 ሚጣድ ስንት ጋጋሪ፣ ስንት ፈረቃ?'],
-      ['What is the overtime rate and maximum overtime allowed?', 'የትርፍ ሰዓት ክፍያና የተፈቀደው ጣሪያ ስንት ነው?'],
-      ['What does one additional mitad cost, including installation?', 'አንድ ተጨማሪ ሚጣድ ከመገጣጠም ጋር ስንት ያስከፍላል?'],
-      ['What is the expected life of a mitad?', 'የአንድ ሚጣድ ዕድሜ ስንት ነው?'],
-      ['What other machinery is needed for 5,000/day (mixer, fermentation, packaging)?', 'ለ5,000/ቀን ሌላ ምን ማሽነሪ ያስፈልጋል (ማደባለቂያ፣ መፍላት፣ ማሸጊያ)?']
-    ]},
-    { cat: ['Marketing', 'ግብይት'], q: [
-      ['What is the monthly marketing budget?', 'ወርሃዊ የግብይት በጀት ስንት ነው?'],
-      ['Which channels do you use (TikTok, Telegram, radio, field)?', 'የትኞቹን መንገዶች ትጠቀማላችሁ (ቲክቶክ፣ ቴሌግራም፣ ራዲዮ፣ በአካል)?'],
-      ['What is the cost per acquired customer?', 'አንድ ደንበኛ ለማግኘት ስንት ያስከፍላል?'],
-      ['What sales lift do you expect from marketing?', 'ከግብይት ምን ያህል የሽያጭ ጭማሪ ትጠብቃላችሁ?'],
-      ['Is marketing in-house or through an agency?', 'ግብይቱ በውስጥ ነው ወይስ በኤጀንሲ?'],
-      ['What is the launch spend for the 5,000/day plan?', 'ለ5,000/ቀን እቅድ የማስጀመሪያ ወጪ ስንት ነው?'],
-      ['What is the repeat-purchase / retention rate?', 'የደጋጋሚ ግዢ / የደንበኛ ማቆየት መጠን ስንት ነው?'],
-      ['What promotions are planned and what do they cost?', 'ምን ዓይነት ማስተዋወቂያዎች ታቅደዋል ወጪያቸውስ?']
-    ]},
-    { cat: ['Working capital', 'የሥራ ካፒታል'], q: [
-      ['What is the monthly payroll for all staff at 5,000/day?', 'በ5,000/ቀን ለሁሉም ሠራተኞች ወርሃዊ ደመወዝ ስንት ነው?'],
-      ['How many quintals of teff per month at 5,000/day?', 'በ5,000/ቀን በወር ስንት ኩንታል ጤፍ ያስፈልጋል?'],
-      ['What is the teff price per quintal?', 'የአንድ ኩንታል ጤፍ ዋጋ ስንት ነው?'],
-      ['How many days of teff stock should be held?', 'ስንት ቀን ጤፍ ክምችት መያዝ አለበት?'],
-      ['What is the monthly fenugreek / other input cost?', 'ወርሃዊ የሽምብራ / ሌሎች ግብዓት ወጪ ስንት ነው?'],
-      ['What is the monthly packaging material cost?', 'ወርሃዊ የማሸጊያ ቁሳቁስ ወጪ ስንት ነው?'],
-      ['What are monthly rent, electricity and water?', 'ወርሃዊ ኪራይ፣ ኤሌክትሪክና ውሃ ስንት ነው?'],
-      ['What is the cash conversion cycle (days to collect)?', 'የገንዘብ ዑደት (ለመሰብሰብ ስንት ቀን) ስንት ነው?']
-    ]},
-    { cat: ['Delivery units', 'የማድረሻ አሃዶች'], q: [
-      ['How many bikes are needed at 5,000/day?', 'በ5,000/ቀን ስንት ሞተር ሳይክል ያስፈልጋል?'],
-      ['What is the cost per bike with box?', 'አንድ ሳይክል ከሳጥን ጋር ስንት ያስከፍላል?'],
-      ['How many riders, and what is monthly pay?', 'ስንት አሽከርካሪ፣ ወርሃዊ ክፍያውስ?'],
-      ['Is a three-wheel needed, and at what cost?', 'ባለሶስት ጎማ ያስፈልጋል? ወጪውስ?'],
-      ['What is the delivery charge per order?', 'በአንድ ትዕዛዝ የማድረሻ ክፍያ ስንት ነው?'],
-      ['What is the monthly fuel / electricity for delivery?', 'ወርሃዊ የማድረሻ ነዳጅ / ኤሌክትሪክ ስንት ነው?'],
-      ['What is maintenance per bike per month?', 'በወር ለአንድ ሳይክል ጥገና ስንት ነው?'],
-      ['What is insurance / registration per vehicle?', 'ለአንድ ተሽከርካሪ የመድን / ምዝገባ ስንት ነው?']
-    ]},
-    { cat: ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች'], q: [
-      ['What office equipment is needed (desktop, printer, furniture)?', 'ምን የቢሮ መሣሪያ ያስፈልጋል (ዴስክቶፕ፣ ፕሪንተር፣ ፈርኒቸር)?'],
-      ['What is the cost of each item?', 'የእያንዳንዱ ዕቃ ዋጋ ስንት ነው?'],
-      ['What is the ERP / software licence cost?', 'የERP / ሶፍትዌር ፈቃድ ዋጋ ስንት ነው?'],
-      ['What is the monthly internet and phone cost?', 'ወርሃዊ ኢንተርኔትና ስልክ ወጪ ስንት ነው?'],
-      ['What is the stationery / consumables cost per month?', 'ወርሃዊ የጽሕፈት መሣሪያ / ተጠቃሚ ዕቃ ወጪ ስንት ነው?'],
-      ['What is the office rent (if separate)?', 'የቢሮ ኪራይ (የተለየ ከሆነ) ስንት ነው?'],
-      ['Who are the admin staff and their salaries?', 'የአስተዳደር ሠራተኞች እነማን ናቸው፣ ደመወዛቸውስ?'],
-      ['What is the annual insurance / registration cost?', 'ዓመታዊ የመድን / ምዝገባ ወጪ ስንት ነው?']
-    ]}
-  ];
 
-  function renderQuestions(sel) {
-    var host = document.getElementById(sel);
-    if (!host) return;
-    host.innerHTML = '';
-    INV_QUESTIONS.forEach(function (g) {
-      var card = el('div', 'q-group');
-      card.appendChild(el('h4', null, am() ? g.cat[1] : g.cat[0]));
-      var ol = el('ol');
-      g.q.forEach(function (pair) {
-        ol.appendChild(el('li', null, am() ? pair[1] : pair[0]));
-      });
-      card.appendChild(ol);
-      host.appendChild(card);
-    });
-  }
 
   function renderInvestmentDetail(m) {
     renderModelTable(m);
-    // ---- Immediate line cards ----
-    var im = document.getElementById('imLineCards');
-    if (im) {
-      im.innerHTML = '';
-      im.appendChild(lcCard({
-        title: 'Additional mitad table × ' + m.addMitads,
-        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛ × ' + m.addMitads,
-        cost: money(m.addMitads * I.mitadCost),
-        necessity: 'To reach 5,000 pcs/day. At ' + m.bake + ' min per injera, one mitad on two shifts (' + m.hours + ' h) makes ' + fmt(m.pcsPerMitad) + ' pcs/day. ' + m.mitadsNeeded + ' mitads are needed, so ' + m.addMitads + ' more than today\'s ' + m.currentMitads + '.',
-        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per mitad; 1 baker per 3 mitads (' + Math.ceil(m.mitadsNeeded / 3) + ' bakers/shift, ' + (Math.ceil(m.mitadsNeeded / 3) * 2) + ' over two shifts); overtime covers peak hours.',
-        saving: 'Fixed cost per piece falls from ' + dec(E.fixedPerPiece1200, 2) + ' to ' + dec(E.fixedPerPiece5000, 2) + ' ETB.',
-        impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB sales/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece (white teff).',
-        badges: [{ text: am() ? 'ተጨማሪ አቅም' : 'Capacity', cls: 'ok' }]
+    // ---- Redline Immediate ----
+    var rlCards = document.getElementById('rlLineCards');
+    if (rlCards) {
+      rlCards.innerHTML = '';
+      rlCards.appendChild(lcCard({
+        title: 'Working capital (recomputed)',
+        titleAm: 'የሥራ ካፒታል (እንደገና የተሰላ)',
+        cost: (I.workingCapital || 0) > 0 ? money(I.workingCapital) : (am() ? 'ይጠበቃል' : 'PENDING'),
+        necessity: 'Breaks first (Q2): cash to buy teff. Current runway ~2 weeks (Q8). Rent paid yearly from Sene 10, 2018 EC (Q9). No own vehicles; three-wheel Force deal 3,000 ETB/day (Q6).',
+        efficiency: 'Funds teff/fenugreek/packaging, payroll buffers and short cash gaps so 5,000/day ramp is possible.',
+        saving: 'Avoids stopping production when teff must be bought (now paying ~16,000 ETB/quintal vs ~12,000 from farmers).',
+        impact: 'Enables buying inputs at scale (5,000 pcs/day plan). No customers yet (Q5) — prospects only.',
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
-      im.appendChild(lcCard({
-        title: 'Delivery bikes with boxes × 3',
-        titleAm: 'የማድረሻ ሞተር ሳይክሎች × 3',
-        cost: money(I.bikesCost),
-        necessity: 'Deliver 100 orders/day to retail and HORECA without renting vehicles.',
-        efficiency: 'Three bikes cover the daily route; boxes keep injera warm and intact.',
-        saving: 'Avoids ' + money(I.bikeNetLow) + '–' + money(I.bikeNetHigh) + '/month after rider pay.',
-        impact: 'Carries the added ' + fmt(m.target - m.current) + ' pcs/day to customers.',
-        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
-      }));
-      im.appendChild(lcCard({
-        title: 'Electric Safi cargo three-wheel × 1',
-        titleAm: 'የኤሌክትሪክ ባለሶስት ጎማ × 1',
-        cost: money(I.threeWheelCost),
-        necessity: 'Bulk HORECA deliveries and heavy loads.',
-        efficiency: 'Electric running cost about ' + fmt(I.electricDaily) + ' ETB/day versus rented transport.',
-        saving: 'Avoids ' + money(I.rentalMonthly) + ' rental + ' + money(I.electricDaily * 30) + ' electricity − ' + money(I.driverMonthly) + ' driver = ' + money(I.threeWheelNet) + '/month.',
-        impact: 'Covers bulk orders; resale ' + money(I.resaleValue) + ' at year 10. Payback ' + I.threeWheelPayback + ' months.',
-        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
-      }));
-      im.appendChild(lcCard({
+      rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
-        titleAm: 'ግብይት (የ1 ወር)',
-        cost: money(I.marketingMonthly),
-        necessity: 'Fill the added capacity with demand.',
-        efficiency: I.followers + ' TikTok followers; targeted local push.',
+        titleAm: 'ግብይት (1 ወር)',
+        cost: money(I.marketingMonthly || 50000),
+        necessity: 'Priority #2 (Q1): create demand and contact prospects with samples/profile/receipts.',
+        efficiency: I.followers ? (I.followers + ' TikTok followers; targeted local push.') : 'Targeted local push.',
         saving: 'No direct cash saving.',
-        impact: 'Demand support for 5,000/day.',
-        badges: [{ text: am() ? 'ግብይት' : 'Marketing', cls: 'warn' }]
+        impact: 'Generates leads for the planned 5,000/day forecast (no signed contracts yet, Q7).',
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
-      im.appendChild(lcCard({
-        title: 'Working capital',
-        titleAm: 'የሥራ ካፒታል',
-        cost: money(I.workingCapital),
-        necessity: 'Fund teff, inputs, payroll and packaging before sales cash arrives.',
-        efficiency: 'Smooths day-to-day cash flow.',
-        saving: 'Avoids stock-outs and emergency buying.',
-        impact: 'Keeps the 5,000/day line running without stoppage.',
-        badges: [{ text: am() ? 'የሥራ ካፒታል' : 'Working capital', cls: 'warn' }]
+      rlCards.appendChild(lcCard({
+        title: 'Delivery bikes × 3',
+        titleAm: 'የማድረሻ ሳይክሎች × 3',
+        cost: money(I.bikesCost || 120000),
+        necessity: 'Priority #3 (Q1): own delivery to reach customers; no own vehicles today (Q6).',
+        efficiency: 'Three bikes cover daily routes once customers exist.',
+        saving: 'Avoids ' + money(I.bikeNetLow || 0) + '–' + money(I.bikeNetHigh || 0) + '/month after rider pay (model).',
+        impact: 'Moves product to HORECA/retail when sales start.',
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
-      im.appendChild(lcCard({
+      rlCards.appendChild(lcCard({
+        title: '3-phase meter upgrade: 12 kW → 24 kW',
+        titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
+        cost: money(I.meterUpgrade || 50000),
+        necessity: 'Priority #4 (Q1): required to run more mitads/load safely for scale-up (A1 estimate ~50,000 ETB).',
+        efficiency: 'Enables higher electrical capacity for production expansion.',
+        saving: 'Avoids downtime/trips and allows planned mitads to run.',
+        impact: 'Enables reaching 5,000/day alongside additional mitads.',
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
+      }));
+    }
+    var rlCat = document.getElementById('rlCategories');
+    if (rlCat) {
+      rlCat.innerHTML = '';
+      rlCat.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
+        { label: 'Working capital (to compute)', cost: (I.workingCapital || 0) > 0 ? money(I.workingCapital) : (am() ? 'ይጠበቃል' : 'PENDING'), value: I.workingCapital || 0 }
+      ]}));
+      rlCat.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
+        { label: 'Marketing (1 month)', cost: money(I.marketingMonthly || 50000), value: I.marketingMonthly || 50000 }
+      ]}));
+      rlCat.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
+        { label: 'Bikes × 3', cost: money(I.bikesCost || 120000), value: I.bikesCost || 120000 }
+      ]}));
+      rlCat.appendChild(catCard({ en: 'Utilities / meter', am: 'ኤሌክትሪክ / ሜትር', lines: [
+        { label: 'Meter 12 kW → 24 kW', cost: money(I.meterUpgrade || 50000), value: I.meterUpgrade || 50000 }
+      ]}));
+      rlCat.appendChild(catCard({ en: 'Contingency (3%)', am: 'ድንገተኛ (3%)', lines: [
+        { label: 'On WC? + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
+      ]}));
+    }
+    // Redline questions (10) based on Q1–Q10 + priorities
+    var rlQ = document.getElementById('rlQuestions');
+    if (rlQ) {
+      rlQ.innerHTML = '';
+      var rlQs = [
+        ['Confirm Redline order matches Q1: WC → Marketing → Bikes → Meter (12→24 kW) → Three-wheel only if possible?', 'የአደገኛ ቅድሚያ ቅደም ተከተል ከQ1 ጋር ይስማማል?'],
+        ['Working capital breaks first (Q2). What is the minimum cash needed this week to buy teff?', 'የሥራ ካፒታል መጀመሪያ ይበላሻል (Q2)። ዛሬ ጤፍ ለመግዛት የሚያስፈልገው ዝቅተኛ ገንዘብ ስንት ነው?'],
+        ['Teff now: buying ~1 qt for 16,000 ETB vs 12,000 from farmers. Confirm volumes and frequency at 800/day now.', 'ጤፍ፡ አሁን ~1 ኩንታል በ16,000 ከገበሬ በ12,000። በ800/ቀን መጠንና ድግግሞሽ ያረጋግጡ።'],
+        ['Marketing 50,000 ETB/month: what exactly is included (ads, materials, samples)?', 'ግብይት 50,000 ብር/ወር፡ ምን ይካትታል (ማስታወቂያ፣ ቁሳቁስ፣ ናሙና)?'],
+        ['Delivery bikes: 3×40,000 ETB + riders 6,000/month each. Confirm this is the plan now.', 'የማድረሻ ሳይክል፡ 3×40,000 + የአሽከርካሪ 6,000/ወር እያንዳንዱ። እቅዱ ይህ ነው?'],
+        ['Meter upgrade 12→24 kW: utility/application fees + any wiring? Confirm ~50,000 ETB and timeline.', 'የሜትር ማሻሻያ፡ የኃይል ክፍያ/አፕሊኬሽን + ሽቦ? ~50,000 ብርና ጊዜ ያረጋግጡ።'],
+        ['Three-wheel: not purchased now (moved to Second). Confirm rental fallback: 3,000 ETB/day deal still available?', 'ባለሶስት ጎማ፡ አሁን አይገዛም (ወደ ሁለተኛ ተዛወረ)። የኪራይ 3,000 ብር/ቀን አሁንም አለ?'],
+        ['Cash runway ~2 weeks (Q8). What is the exact cash on hand now?', 'የገንዘብ ጊዜ ~2 ሳምንት (Q8)። አሁን ያለ ገንዘብ ስንት ነው?'],
+        ['Rent paid yearly from Sene 10, 2018 EC (Q9). Any other rent/utilities arrears in next 90 days?', 'ኪራይ ከሰኔ 10 2018 ዓ.ም ጀምሮ በዓመት ተከፍሏል። ሌሎች ዕዳዎች በ90 ቀናት ውስጥ?'],
+        ['If you get only the Redline amount now, what stops production first?', 'አሁን የአደገኛ መጠን ብቻ ከተገኘ ምርት መጀመሪያ ምን ያቆመዋል?']
+      ];
+      var g = el('div', 'q-group');
+      g.appendChild(el('h4', null, am() ? 'አደገኛ ቅድሚያዎች' : 'Redline priorities'));
+      var ol = el('ol');
+      rlQs.forEach(function (pair) { ol.appendChild(el('li', null, am() ? pair[1] : pair[0])); });
+      g.appendChild(ol);
+      rlQ.appendChild(g);
+    }
+    // ---- Second Immediate ----
+    var siCards = document.getElementById('siLineCards');
+    if (siCards) {
+      siCards.innerHTML = '';
+      siCards.appendChild(lcCard({
+        title: 'Additional mitad tables × ' + m.addMitads,
+        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛዎች × ' + m.addMitads,
+        cost: money(m.addMitads * (I.mitadCost || 60000)),
+        necessity: 'Second Immediate (Q1 rest): reach 5,000 pcs/day. Current 800 pcs/day with 6 mitads (two tables) per Q4.',
+        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per mitad; 1 baker per 3 mitads; day+night + overtime options in model.',
+        saving: 'Fixed cost per piece falls as volume rises (model).',
+        impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece.',
+        badges: [{ text: am() ? 'ሁለተኛ' : 'Second', cls: 'warn' }]
+      }));
+      siCards.appendChild(lcCard({
         title: 'Desktop & printer',
         titleAm: 'ዴስክቶፕና ማተሚያ',
-        cost: money(I.officeDesktopPrinter),
-        necessity: 'Office admin, orders, invoices and production tracking.',
-        efficiency: 'Replaces manual record keeping.',
+        cost: money(I.officeDesktopPrinter || 100000),
+        necessity: 'Second Immediate: admin, orders, invoices, tracking.',
+        efficiency: 'Replaces manual records.',
         saving: 'Not quantified.',
-        impact: 'Supports order and production control.',
-        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+        impact: 'Supports scaling operations.',
+        badges: [{ text: am() ? 'ሁለተኛ' : 'Second', cls: 'frame' }]
       }));
-      im.appendChild(lcCard({
+      siCards.appendChild(lcCard({
         title: 'Yadea electric scooter · Production Manager',
         titleAm: 'የያዴአ ስኩተር · የምርት ሥራ አስኪያጅ',
-        cost: money(I.scooterYadea),
-        necessity: 'Production-manager mobility between site, suppliers and customers.',
-        efficiency: 'Low running cost, electric.',
+        cost: money(I.scooterYadea || 300000),
+        necessity: 'Second Immediate: mobility for supervision and suppliers.',
+        efficiency: 'Low running cost electric.',
         saving: 'Not quantified.',
-        impact: 'Faster supervision of the ' + m.mitadsNeeded + '-mitad line.',
-        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+        impact: 'Faster management across sites.',
+        badges: [{ text: am() ? 'ሁለተኛ' : 'Second', cls: 'frame' }]
+      }));
+      siCards.appendChild(lcCard({
+        title: 'Electric Safi cargo three-wheel (purchase) — if possible later',
+        titleAm: 'የኤሌክትሪክ ሶስት ጎማ (ግዢ) — በኋላ ቢቻል',
+        cost: money(I.threeWheelPurchase || 1300000),
+        necessity: 'Moved to Second (A2): purchase only if feasible later; now use 3,000 ETB/day rental deal (Q6).',
+        efficiency: 'Bulk delivery vs rental cost trade-off to be decided.',
+        saving: 'Model showed ~81,400 ETB/month net vs rental in old plan — re-evaluate if purchased.',
+        impact: 'Supports bulk HORECA deliveries at scale.',
+        badges: [{ text: am() ? 'ሁለተኛ / ይጠበቃል' : 'Second / pending', cls: 'warn' }]
       }));
     }
-
-    // ---- Immediate categories ----
-    var imc = document.getElementById('imCategories');
-    if (imc) {
-      imc.innerHTML = '';
-      imc.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
-        { label: 'Additional mitad × ' + m.addMitads, cost: money(m.addMitads * I.mitadCost), value: m.addMitads * I.mitadCost }
+    var siCat = document.getElementById('siCategories');
+    if (siCat) {
+      siCat.innerHTML = '';
+      siCat.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
+        { label: 'Mitad tables × ' + m.addMitads, cost: money(m.addMitads * (I.mitadCost || 60000)), value: m.addMitads * (I.mitadCost || 60000) }
       ]}));
-      imc.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
-        { label: 'Marketing (1 month)', cost: money(I.marketingMonthly), value: I.marketingMonthly }
+      siCat.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
+        { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter || 100000), value: I.officeDesktopPrinter || 100000 },
+        { label: 'Yadea scooter', cost: money(I.scooterYadea || 300000), value: I.scooterYadea || 300000 }
       ]}));
-      imc.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
-        { label: 'Working capital', cost: money(I.workingCapital), value: I.workingCapital }
+      siCat.appendChild(catCard({ en: 'Delivery (purchase, optional)', am: 'ማድረሻ (ግዢ፣ አማራጭ)', lines: [
+        { label: 'Three-wheel purchase', cost: money(I.threeWheelPurchase || 1300000), value: I.threeWheelPurchase || 1300000 }
       ]}));
-      imc.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
-        { label: 'Bikes × 3', cost: money(I.bikesCost), value: I.bikesCost },
-        { label: 'Three-wheel × 1', cost: money(I.threeWheelCost), value: I.threeWheelCost }
-      ]}));
-      imc.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
-        { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter), value: I.officeDesktopPrinter },
-        { label: 'Yadea scooter', cost: money(I.scooterYadea), value: I.scooterYadea }
-      ]}));
-      imc.appendChild(catCard({ en: 'Contingency', am: 'ድንገተኛ', lines: [
-        { label: '3% on costed lines', cost: money(m.contingency), value: m.contingency }
+      siCat.appendChild(catCard({ en: 'Contingency (3% on mitads)', am: 'ድንገተኛ (3% በሚጣዶች)', lines: [
+        { label: '3% on mitad tables', cost: money(m.siContingency || 0), value: m.siContingency || 0 }
       ]}));
     }
-
-    // ---- Six month line cards ----
+    var siQ = document.getElementById('siQuestions');
+    if (siQ) {
+      siQ.innerHTML = '';
+      var siQs = [
+        ['How many mitad tables (3 mitads each) are installed now? Confirm Q4: 6 mitads total (2 tables), 800 pcs/day.', 'አሁን ስንት የሚጣድ ጠረጴዛዎች (እያንዳንዱ 3 ሚጣድ) አሉ? Q4: 6 ሚጣድ (2 ጠረጴዛ)፣ 800/ቀን ያረጋግጡ።'],
+        ['Measured bake time per injera (minutes)? Confirm 2.3 min assumption.', 'በእንጀራ የመጋገሪያ ጊዜ (ደቂቃ)? 2.3 ደቂቃ ይስማማል?'],
+        ['Bakers: 1 per 3 mitads, how many shifts and overtime allowed?', 'ጋጋሪዎች፡ ለ3 ሚጣድ 1፣ ስንት ፈረቃና ትርፍ ሰዓት?'],
+        ['Mitad table cost from Amahara manufacturing: confirm 60,000 ETB per table (3 mitads)?', 'የሚጣድ ጠረጴዛ ዋጋ (አማሃራ): 60,000 ብር በጠረጴዛ (3 ሚጣድ) ይስማማል?'],
+        ['Desktop/printer needs: what specs and where to buy?', 'የዴስክቶፕ/ማተሚያ ፍላጎት፡ ዝርዝርና የት ይገዛል?'],
+        ['Yadea scooter: confirm model/cost 300,000 ETB and who uses it.', 'ያዴአ ስኩተር፡ 300,000 ብርና ማን ይጠቀማል ያረጋግጡ።'],
+        ['Three-wheel purchase (1.3M) vs rental 3,000 ETB/day: decision criteria and timeline?', 'የሶስት ጎማ ግዢ (1.3M) ከኪራይ (3,000/ቀን)፡ የውሳኔ መስፈርትና ጊዜ?'],
+        ['Can you run 18h or 20h shifts with overtime instead of buying all mitads now?', 'ሁሉንም ሚጣዶች አሁን ከመግዛት ይልቅ 18/20 ሰዓት ትርፍ ሰዓት መሥራት ይቻላል?'],
+        ['Target 5,000/day: is this tied to any signed orders or is it forecast only (Q7)?', '5,000/ቀን ኢላማ፡ የተፈረሙ ትዕዛዞች አሉ ወይስ ትንበያ ብቻ (Q7)?'],
+        ['What is the maximum you can invest in Second Immediate within 2 months?', 'በ2 ወራት ውስጥ በሁለተኛ ፈጣን ምን ያህል መዋዕለ ንዋይ ማድረግ ትችላለህ?']
+      ];
+      var g = el('div', 'q-group');
+      g.appendChild(el('h4', null, am() ? 'ሁለተኛ ፈጣን' : 'Second Immediate'));
+      var ol = el('ol');
+      siQs.forEach(function (pair) { ol.appendChild(el('li', null, am() ? pair[1] : pair[0])); });
+      g.appendChild(ol);
+      siQ.appendChild(g);
+    }
+    // Keep six/strategic as before (simplified: reuse existing render logic structure)
+    // ---- Six month ----
     var sx = document.getElementById('sixLineCards');
     if (sx) {
       sx.innerHTML = '';
-      [
-        ['Cultural bread equipment', 'የባህላዊ ዳቦ መሣሪያ', 'Ovens, moulds and work tables for dabo and cultural breads.', 'Batch baking alongside injera.'],
-        ['Baltena packing & labelling', 'የባልቲና ማሸጊያና መለያ', 'Sealing, labels and shelf-ready packs for 45 Baltina items.', 'Retail-ready packs extend shelf life.'],
-        ['Dried fruit sourcing & packing', 'የደረቅ ፍራፍሬ ግዥና ማሸጊያ', 'Drying, sorting and packing for 7 dried-fruit lines.', 'Longer shelf life and export potential.'],
-        ['Working capital', 'የሥራ ካፒታል', 'Funds inputs and payroll for the new lines.', 'Smooth ramp-up of the new products.']
+      [['Cultural bread equipment', 'የባህላዊ ዳቦ መሣሪያ', 'Ovens, moulds and work tables for dabo and cultural breads.', 'Batch baking alongside injera.'],
+       ['Baltena packing & labelling', 'የባልቲና ማሸጊያና መለያ', 'Sealing, labels and shelf-ready packs for 45 Baltina items.', 'Retail-ready packs extend shelf life.'],
+       ['Dried fruit sourcing & packing', 'የደረቅ ፍራፍሬ ግዥና ማሸጊያ', 'Drying, sorting and packing for 7 dried-fruit lines.', 'Longer shelf life and export potential.'],
+       ['Working capital (6-month lines)', 'የሥራ ካፒታል (6-ወር መስመሮች)', 'Funds inputs and payroll for new lines.', 'Smooth ramp-up.'],
+       ['Certifications (ECAE/EFDA/HACCP/Halal) + backup generator 20 kW (can run mitads)', 'የምስክር ወረቀቶች + የ20 kW ጀነሬተር', 'Export/cert costs and a 20 kW backup generator (can run mitads) — planned for 6-month/export phase (not Redline).', 'Supports export readiness and power resilience.']
       ].forEach(function (r) {
         sx.appendChild(lcCard({
           title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
@@ -715,52 +731,48 @@
     var sc = document.getElementById('sixCategories');
     if (sc) {
       sc.innerHTML = '';
-      [['Machineries', 'ማሽነሪዎች', 'Cultural bread equipment'],
-       ['Marketing', 'ግብይት', 'Launch marketing'],
-       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
-       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
-       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+      [['Machineries', 'ማሽነሪዎች', 'Bread equipment + 20 kW generator'], ['Marketing', 'ግብይት', 'Launch marketing'], ['Working capital', 'የሥራ ካፒታል', 'Working capital'], ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'], ['Office/certifications', 'ቢሮ/ምስክር ወረቀቶች', 'Certs + office items']].forEach(function (r) {
         sc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
       });
     }
-
-    // ---- Strategic line cards ----
+    // ---- Strategic ----
     var st = document.getElementById('stLineCards');
     if (st) {
       st.innerHTML = '';
-      [
-        ['Peanut shelling equipment', 'የለውዝ ልጣጭ መሣሪያ', 'Shelling line for 1,000 kg raw/day at ~70% yield.', 'Higher recovery and less breakage.'],
-        ['Roasting & processing', 'መጠበስና ማቀነባበር', 'Roasters, flavourers and Halawa line.', 'Consistent quality across SKUs.'],
-        ['Packaging line', 'የማሸጊያ መስመር', 'Single-serve 1 oz packs and retail pouches.', 'Retail-ready, longer shelf life.'],
-        ['Working capital', 'የሥራ ካፒታል', 'Raw peanut procurement and payroll.', 'Smooth operation of the peanut line.']
+      [['Peanut shelling equipment', 'የለውዝ ልጣጭ መሣሪያ', 'Shelling line for 1,000 kg raw/day at ~70% yield.', 'Higher recovery.'],
+       ['Roasting & processing', 'መጠበስና ማቀነባበር', 'Roasters, flavourers and Halawa line.', 'Consistent quality.'],
+       ['Packaging line', 'የማሸጊያ መስመር', 'Single-serve and retail pouches.', 'Retail-ready.'],
+       ['Working capital', 'የሥራ ካፒታል', 'Raw peanut procurement and payroll.', 'Smooth operation.']
       ].forEach(function (r) {
-        st.appendChild(lcCard({
-          title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
-          necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
-          impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
-          badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }]
-        }));
+        st.appendChild(lcCard({ title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING', necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING', impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING', badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }] }));
       });
     }
     var stc = document.getElementById('stCategories');
     if (stc) {
       stc.innerHTML = '';
-      [['Machineries', 'ማሽነሪዎች', 'Shelling + roasting'],
-       ['Marketing', 'ግብይት', 'Launch marketing'],
-       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
-       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
-       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+      [['Machineries', 'ማሽነሪዎች', 'Shelling + roasting'], ['Marketing', 'ግብይት', 'Launch marketing'], ['Working capital', 'የሥራ ካፒታል', 'Working capital'], ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'], ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
         stc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
       });
     }
-
-    renderQuestions('imQuestions');
-    renderQuestions('sixQuestions');
-    renderQuestions('stQuestions');
+    // questions for six/strategic: reuse simple sets
+    ['sixQuestions','stQuestions'].forEach(function(id){
+      var host = document.getElementById(id);
+      if(!host) return;
+      host.innerHTML='';
+      var g = el('div','q-group');
+      g.appendChild(el('h4', null, am() ? 'ጥያቄዎች' : 'Questions'));
+      var ol = el('ol');
+      [['Provide vendor quotes for all listed items.','ለሁሉም ዕቃዎች የሻጭ ዋጋ ያቅርቡ።'],
+       ['Confirm volumes and timelines.','መጠንና ጊዜ ያረጋግጡ።'],
+       ['Confirm working capital needs.','የሥራ ካፒታል ፍላጎት ያረጋግጡ።'],
+       ['Confirm staffing plan.','የሠራተኛ እቅድ ያረጋግጡ።'],
+       ['Confirm delivery/distribution plan.','የማድረሻ እቅድ ያረጋግጡ።']].forEach(function(p){ ol.appendChild(el('li',null, am()?p[1]:p[0])); });
+      g.appendChild(ol); host.appendChild(g);
+    });
   }
 
   function navigateInvestmentDetail(section) {
-    if (['immediate', 'six', 'strategic'].indexOf(section) === -1) section = 'immediate';
+    if (['immediate-redline', 'immediate-second', 'six', 'strategic'].indexOf(section) === -1) section = 'immediate-redline';
     go('investment-detail');
     $$('#investment-detail .inv-panel').forEach(function (p) {
       p.style.display = p.getAttribute('data-panel') === section ? '' : 'none';

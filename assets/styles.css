@@ -145,6 +145,7 @@ body.full-dashboard .demo-content{min-height:calc(100vh - 64px)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g6{grid-template-columns:repeat(12,minmax(0,1fr))}
 .span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}
 .span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
@@ -272,14 +273,14 @@ td.b{font-weight:600}
   .bento .bcard,.bcard.wide,.bcard.tall{grid-column:span 6;grid-row:auto;min-height:150px}
   .prod{grid-template-columns:repeat(2,minmax(0,1fr))}
   .span5,.span7,.span8,.span4,.span3,.span6{grid-column:span 12}
-  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.g4,.invest-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero .hero-in{grid-template-columns:1fr}
 }
 @media(max-width:620px){
   .content{padding:16px 14px 44px}.topbar{padding:0 14px}
   .bento .bcard,.bcard.wide,.bcard.tall{grid-column:span 12}
   .prod{grid-template-columns:1fr}
-  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g2,.g3,.g4,.invest-grid4{grid-template-columns:1fr}
   .page-head{display:block}.head-tools{justify-content:flex-start;margin-top:12px}
   .who{display:none}
 }
@@ -338,6 +339,13 @@ td.b{font-weight:600}
 .model-table tr:last-child td{border-bottom:none}
 
 .invest-summary{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;border:1px solid var(--border)}
+.invest-summary.redline{border:2px solid #c0392b;background:linear-gradient(180deg,#fff5f5 0%,#ffe8e8 100%)}
+.invest-summary.redline:hover,.invest-summary.redline:focus{border-color:#e74c3c;box-shadow:0 20px 38px -14px rgba(192,57,43,.45),0 5px 12px rgba(192,57,43,.2)}
+.invest-summary.redline .inv-open{color:#c0392b}
+.invest-summary.secondline{border:1px solid #e8a0a0;background:linear-gradient(180deg,#fffafa 0%,#fff0f0 100%);opacity:.96}
+.invest-summary.secondline:hover,.invest-summary.secondline:focus{border-color:#d66;box-shadow:0 20px 38px -14px rgba(214,102,102,.35),0 5px 12px rgba(214,102,102,.15)}
+.invest-summary.secondline .inv-open{color:#b94a4a}
+
 .invest-summary:hover,.invest-summary:focus{transform:translateY(-4px);box-shadow:0 20px 38px -14px rgba(11,37,55,.42),0 5px 12px rgba(11,37,55,.14);border-color:var(--gold)}
 .invest-summary .inv-open{margin-top:14px;font-weight:800;color:var(--gold-deep);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .inv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
@@ -523,7 +531,7 @@ td.b{font-weight:600}
   .invest-summary{transform:none!important;box-shadow:none!important;break-inside:avoid}
   .line-card,.cat-card,.q-group,.model-wrap,.model-table{break-inside:avoid;box-shadow:none!important}
   body.print-all #investment{break-before:page}
-  body.print-all #investment .grid.g3{grid-template-columns:1fr;gap:6mm;break-inside:avoid}
+  body.print-all #investment .grid.g3,body.print-all #investment .invest-grid4{grid-template-columns:1fr;gap:6mm;break-inside:avoid}
   body.print-all #investment .inv-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
   body.print-all #investment .inv-metric{border-top:none;padding-top:0}
   body.print-all #investment-detail{break-before:page}

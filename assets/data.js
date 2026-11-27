@@ -113,14 +113,17 @@ window.BAREEDA_DATA = {
     "threeWheelNet": 81400,
     "threeWheelPayback": 16.0,
     "resaleValue": 650000.0,
-    "immediateSubtotal": 2730000,
-    "immediateContingency": 54900,
-    "immediateTotal": 2784900,
+    "meterUpgrade": 50000,
+    "workingCapital": 0,
+    "workingCapitalNote": "PENDING — computed after B3–B20 answers; enter from ERP inputs below",
+    "immediateSubtotal": 220000,
+    "immediateContingency": 6600,
+    "immediateTotal": 226600,
     "recurringMonthly": 76000,
-    "workingCapital": 500000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
-    "contingencyBase": 1830000
+    "threeWheelPurchase": 1300000,
+    "contingencyBase": 220000
   },
   "assets": [
     {
