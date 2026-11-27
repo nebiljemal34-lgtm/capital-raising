@@ -760,13 +760,10 @@
   }
 
   function navigateInvestmentDetail(section) {
-    if (!section) section = 'immediate';
+    if (['immediate', 'six', 'strategic'].indexOf(section) === -1) section = 'immediate';
     go('investment-detail');
     $$('#investment-detail .inv-panel').forEach(function (p) {
       p.style.display = p.getAttribute('data-panel') === section ? '' : 'none';
-    });
-    $$('#invDetailTabs button').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-nav') === section);
     });
     try { localStorage.setItem('investmentDetailSection', section); } catch (e) { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1578,9 +1575,6 @@
       function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
       c.addEventListener('click', open);
       c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-    });
-    $$('#invDetailTabs button').forEach(function (b) {
-      b.addEventListener('click', function () { navigateInvestmentDetail(b.getAttribute('data-nav')); });
     });
     $$('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {

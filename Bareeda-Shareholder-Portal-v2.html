@@ -362,6 +362,8 @@ td.b{font-weight:600}
 .nav-tabs button{border:1px solid var(--border);background:#f7f0e2;color:var(--navy-700);border-radius:9px;padding:9px 15px;font-size:11.5px;font-weight:800;letter-spacing:.04em;cursor:pointer}
 .nav-tabs button.on{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
 
+.inv-panel-title{font-family:var(--font-ui);font-weight:800;font-size:20px;color:var(--navy-800);margin:4px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+@media(max-width:640px){.inv-panel-title{font-size:16px}}
 .inv-subhead{font-family:var(--font-display);letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--gold-deep);margin:26px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border)}
 
 .lines-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -536,7 +538,7 @@ td.b{font-weight:600}
   body.print-all #investment .inv-metric{border-top:none;padding-top:0}
   body.print-all #investment-detail{break-before:page}
   body.print-all #investment-detail .page-head{break-after:avoid}
-  body.print-all #investment-detail .nav-tabs{break-after:avoid}
+  body.print-all #investment-detail .inv-panel-title{break-after:avoid}
   body.print-all #investment-detail .inv-panel + .inv-panel{break-before:page}
   .model-wrap{overflow:visible!important}
   .model-table{min-width:0}
@@ -1043,13 +1045,8 @@ td.b{font-weight:600}
     <div class="head-tools"><button class="btn ghost" data-go="investment" data-en="← Back to investment" data-am="← ወደ ኢንቨስትመንት ተመለስ">← Back to investment</button></div>
   </div>
 
-  <div class="nav-tabs" id="invDetailTabs">
-    <button class="on" data-nav="immediate" data-en="1 · Immediate" data-am="1 · ፈጣን">1 · Immediate</button>
-    <button data-nav="six" data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ">2 · After 6 months</button>
-    <button data-nav="strategic" data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ">3 · Strategic</button>
-  </div>
-
   <div class="inv-panel" data-panel="immediate">
+    <h2 class="inv-panel-title" data-en="1 · Immediate — injera production" data-am="1 · ፈጣን — የእንጀራ ምርት">1 · Immediate — injera production</h2>
     <h3 class="inv-subhead" data-en="Production model to reach 5,000 pcs/day" data-am="5,000 በቀን ለመድረስ የምርት ሞዴል">Production model to reach 5,000 pcs/day</h3>
     <p class="note" data-en="2.3 minutes per injera; 1 baker per 3 mitads; day shift + night shift, with overtime alternatives shown." data-am="በእንጀራ 2.3 ደቂቃ፤ ለ3 ሚጣድ 1 ጋጋሪ፤ የቀንና የሌሊት ፈረቃ፣ የትርፍ ሰዓት አማራጮችም ታይተዋል።">2.3 minutes per injera; 1 baker per 3 mitads; day shift + night shift, with overtime alternatives shown.</p>
     <div class="model-wrap"><table class="model-table" id="imModelTable"></table></div>
@@ -1062,6 +1059,7 @@ td.b{font-weight:600}
   </div>
 
   <div class="inv-panel" data-panel="six" style="display:none">
+    <h2 class="inv-panel-title" data-en="2 · After 6 months — Dabo · Baltena · breads · dried fruit" data-am="2 · ከ6 ወር በኋላ — ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ">2 · After 6 months — Dabo · Baltena · breads · dried fruit</h2>
     <div class="lines-list" id="sixLineCards"></div>
     <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
     <div class="cat-grid" id="sixCategories"></div>
@@ -1070,6 +1068,7 @@ td.b{font-weight:600}
   </div>
 
   <div class="inv-panel" data-panel="strategic" style="display:none">
+    <h2 class="inv-panel-title" data-en="3 · Strategic — peanut processing" data-am="3 · ስትራቴጂያዊ — የለውዝ ማቀነባበር">3 · Strategic — peanut processing</h2>
     <div class="lines-list" id="stLineCards"></div>
     <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
     <div class="cat-grid" id="stCategories"></div>
@@ -6643,13 +6642,10 @@ window.BAREEDA_DATA = {
   }
 
   function navigateInvestmentDetail(section) {
-    if (!section) section = 'immediate';
+    if (['immediate', 'six', 'strategic'].indexOf(section) === -1) section = 'immediate';
     go('investment-detail');
     $$('#investment-detail .inv-panel').forEach(function (p) {
       p.style.display = p.getAttribute('data-panel') === section ? '' : 'none';
-    });
-    $$('#invDetailTabs button').forEach(function (b) {
-      b.classList.toggle('on', b.getAttribute('data-nav') === section);
     });
     try { localStorage.setItem('investmentDetailSection', section); } catch (e) { /* ignore */ }
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -7461,9 +7457,6 @@ window.BAREEDA_DATA = {
       function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
       c.addEventListener('click', open);
       c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-    });
-    $$('#invDetailTabs button').forEach(function (b) {
-      b.addEventListener('click', function () { navigateInvestmentDetail(b.getAttribute('data-nav')); });
     });
     $$('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
