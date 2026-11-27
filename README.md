@@ -18,7 +18,7 @@ Every figure is labelled **Actual**, **Plan**, **Estimate**, **Demo** or **PENDI
 - **Financial projection** — injera current (1,200/day), 6-month injera Plan (5,000/day cumulative), cultural/Baltina/dried/catering (volumes pending), peanut Estimate (14,700,000 ETB/month) and a combined card totalling only quantified components: **22,512,000 ETB/month**.
 - **Products & pipeline** — four operating SKUs with confirmed prices; category headings (Cultural bread products, Baltinas, Dried fruits, Catering); Amharic names inside each product card; 45 Baltina items moved into the Next 6 months tab; 7 dried-fruit SKUs; 22 catering packages from the supplied list; 5 peanut SKUs in a "Strategic product" sub-tab; image placeholders throughout.
 - **Customers & prospects** — all **191** ERP prospects retained (including placeholder/test rows), name and location only, every row marked "not contacted — to be contacted"; no phone, email or contact person.
-- **Team** — D1–D15 ERP roles, multi-role note, no photos; names/pay/status/start pending.
+- **Team** — D1–D16 ERP roles, multi-role note, no photos; names/pay/status/start pending.
 - **Export** — Djibouti, Somaliland, Canada (lead — management recommendation), USA and others; verified entry requirements and demand from the research register; Ethiopia export fragments by product kept as separate labelled data points; unverifiable market-share cells pending and not charted.
 - **Video reference** — ERP demo-only card (Demo badge, no live accounts), 1-minute Amharic Addis AI voiceover card with six-step walkthrough, four same-business-model reference cards with links pending and no competitor names.
 - **Peanut tab** — final strategic tab with Estimate: 1,000 kg raw/day at 400 ETB, research-based 70% shelling yield (NIFTEM), 700 kg kernels at 700 ETB/kg, 80,000/day production cost (20% of raw cost), gross profit 10,000/day = 300,000/month = 3,600,000/year; consumption evidence strip (Jigjiga khat, Halawa in Babile/Dire Dawa/Haramaya/Harar/Jijiga, peanut butter small/urban) with VERIFIED/PARTIAL/NOT PUBLICLY VERIFIABLE labels and no market-size number.
@@ -30,7 +30,7 @@ Every figure is labelled **Actual**, **Plan**, **Estimate**, **Demo** or **PENDI
 | `index.html` | Editable SPA source (deep build) |
 | `assets/styles.css` | ERP theme, responsive + print/A4 rules |
 | `assets/app.js` | Router, bilingual toggle, data rendering, real charts |
-| `assets/data.js` | Generated data layer: 191 prospects, 45 Baltina items, 50 research citations, C1–C22, D1–D15, estimates, computed economics |
+| `assets/data.js` | Generated data layer: 191 prospects, 45 Baltina items, 50 research citations, C1–C22, D1–D16, estimates, computed economics |
 | `assets/fonts/` | Bebas Neue, Bareeda UI / Editorial / Ethiopic, Noto Sans Ethiopic |
 | `build.py` | Inlines all assets into one portable HTML |
 | `Bareeda-Shareholder-Portal-v2.html` | Single-file deep-build portal |
@@ -50,4 +50,4 @@ google-chrome --headless --no-sandbox --virtual-time-budget=20000 \
 
 ## Still pending (do not invent)
 
-Asset purchase year/cost/current value/photos (C1–C22, except ERP values and mitad cost); team names/pay/status/start dates (pop-up answers D1–D15); the 140-question peanut scope; reviewed FY2018 statement figures; local supplier quotes for the nine cultural SKUs; exact URLs for the 13 "fully linked" 50-resource items and classification of #15/#35/#37/#39; export market-share series and entry-gap numbers; video links/footage/Addis AI voice sample; five-year export series and Canada Baltina demand.
+Asset purchase year/cost/current value/photos (C1–C22, except ERP values and mitad cost); team names/pay/status/start dates (pop-up answers D1–D16); the 140-question peanut scope; reviewed FY2018 statement figures; local supplier quotes for the nine cultural SKUs; exact URLs for the 13 "fully linked" 50-resource items and classification of #15/#35/#37/#39; export market-share series and entry-gap numbers; video links/footage/Addis AI voice sample; five-year export series and Canada Baltina demand.

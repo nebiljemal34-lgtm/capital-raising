@@ -526,8 +526,8 @@ window.BAREEDA_DATA = {
     {
       "id": "D6",
       "role": {
-        "en": "Baker",
-        "am": "ጋጣ"
+        "en": "Baker · 1 of 2",
+        "am": "ጋጣ · 1 ከ 2"
       },
       "name": "—",
       "pay": "—",
@@ -627,6 +627,17 @@ window.BAREEDA_DATA = {
       "role": {
         "en": "Other multi-role assignments",
         "am": "ሌሎች ባለብዙ-ሚና ድልድሎች"
+      },
+      "name": "—",
+      "pay": "—",
+      "status": "pending",
+      "start": "—"
+    },
+    {
+      "id": "D16",
+      "role": {
+        "en": "Baker · 2 of 2",
+        "am": "ጋጣ · 2 ከ 2"
       },
       "name": "—",
       "pay": "—",
