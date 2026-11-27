@@ -4331,6 +4331,107 @@ window.BAREEDA_DATA = {
       "price": "PENDING — quote required"
     }
   ],
+  "nutSnacks": [
+    {
+      "n": 1,
+      "name": {"en": "Almonds", "am": "አልሞንድ"},
+      "format": "Individual sealed snack pouch / snack bag",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$0.85 \u2013 $1.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 2,
+      "name": {"en": "Cashews", "am": "ካሽዩ"},
+      "format": "Individual sealed snack pouch / snack pack",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.00 \u2013 $2.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 3,
+      "name": {"en": "Pistachios", "am": "ፒስታሺዮ"},
+      "format": "Individual sealed snack bag",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.50 \u2013 $3.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 4,
+      "name": {"en": "Walnuts", "am": "ዋልነት"},
+      "format": "Individual snack pack / pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.20 \u2013 $2.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 5,
+      "name": {"en": "Peanuts", "am": "ኦቾሎኒ"},
+      "format": "Individual snack bag / pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$0.20 \u2013 $0.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 6,
+      "name": {"en": "Mixed nuts", "am": "የተደባለቀ ለውዝ"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.50 \u2013 $2.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 7,
+      "name": {"en": "Hazelnuts", "am": "ሃዘልነት"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.00 \u2013 $1.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 8,
+      "name": {"en": "Pine nuts", "am": "ፓይን ነት"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.50 \u2013 $2.50",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 9,
+      "name": {"en": "Brazil nuts", "am": "ብራዚል ነት"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.50 \u2013 $2.00",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 10,
+      "name": {"en": "Pecans", "am": "ፔካን"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$1.20 \u2013 $1.60",
+      "basis": "US retail single-serve snack benchmark"
+    },
+    {
+      "n": 11,
+      "name": {"en": "Macadamia nuts", "am": "ማክዳሚያ ነት"},
+      "format": "Individual snack pouch",
+      "pack": "1 oz",
+      "metric": "28 g",
+      "price": "$2.00 \u2013 $4.00",
+      "basis": "US retail single-serve snack benchmark"
+    }
+  ],
   "peanutModel": {
     "rawKgPerDay": 1000,
     "rawPrice": 400,

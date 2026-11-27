@@ -512,6 +512,31 @@
     });
   }
 
+  function renderNutSnacks() {
+    var grid = $('#nutSnackGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    (D.nutSnacks || []).forEach(function (p) {
+      var card = el('div','prod-card');
+      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      card.appendChild(ph);
+      var inn = el('div','in');
+      inn.appendChild(el('div','lab', String(p.n).padStart(2,'0') + ' · ' + (am() ? 'የለውዝ ዓይነት' : 'Nut species')));
+      inn.appendChild(el('h4', null, tx(p.name)));
+      if (p.name && p.name.am) inn.appendChild(el('div','am', p.name.am));
+      inn.appendChild(el('div','cat-note', tx(p.format)));
+      inn.appendChild(el('div','cat-note', p.pack + ' · ' + p.metric));
+      inn.appendChild(el('div','price', (am() ? 'የተገመተ ዋጋ (USD): ' : 'Estimated (USD): ') + p.price));
+      var meta = el('div','meta');
+      meta.appendChild(el('span','badge warn', am() ? 'ስትራቴጂያዊ' : 'Strategic'));
+      meta.appendChild(el('span','badge bad', am() ? 'ግምት' : 'Estimate'));
+      inn.appendChild(meta);
+      inn.appendChild(el('div','note', tx(p.basis)));
+      card.appendChild(inn);
+      grid.appendChild(card);
+    });
+  }
+
   function renderCustomers() {
     var body = $('#prospectBody');
     if (!body) return;
@@ -696,7 +721,7 @@
   function renderAll() {
     renderHeadline(); renderDashboard(); renderCompany(); renderFinancials();
     renderEconomics(); renderPlanEconomics(); renderFeasibility(); renderInvestment(); renderProducts();
-    renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus();
+    renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus(); renderNutSnacks();
     renderCustomers(); renderTeam(); renderProjections(); renderPeanutModel();
     renderExports(); renderFooters();
   }
