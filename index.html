@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d2d42'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23bfa377'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/overview.css">
 </head>
 <body>
 <a class="skip noprint" href="#main">Skip to content</a>
@@ -79,53 +80,777 @@
 
   <main class="content" id="main">
 
-  <!-- ============ OVERVIEW / BENTO ============ -->
-  <section class="page active" id="overview">
-    <div class="hero">
-      <div class="photo-bg"><span class="photo-note" data-en="Factory photo placeholder" data-am="የፋብሪካ ፎቶ ቦታ">Factory photo placeholder</span></div>
-      <div class="hero-in">
-        <div>
-          <div class="eyebrow"><span class="rule"></span><span data-en="Shareholder & investor portal · Dire Dawa" data-am="የአክሲዮን ባለቤቶች ፖርታል · ድሬዳዋ">Shareholder &amp; investor portal · Dire Dawa</span></div>
-          <h1><span data-en="An operating factory." data-am="የሚሠራ ፋብሪካ።">An operating factory.</span><br><em data-en="A structured plan to grow." data-am="የተደራጀ የእድገት እቅድ።">A structured plan to grow.</em></h1>
-          <div class="am-hero">በሬዳ በድሬዳዋ ከንጹህ ጤፍ ብቻ ትኩስ እንጀራ ታመርታለች።</div>
-          <p class="sub" data-en="Confirmed operating model at 1,200 pieces/day, a costed immediate investment case and a separated strategic pipeline. Every number carries an evidence label; missing inputs stay visibly pending." data-am="በ1,200 እንጀራ/ቀን የተረጋገጠ የሥራ ሞዴል፣ ዋጋ የተሰላው ፈጣን ኢንቨስትመንትና የተለየ ስትራቴጂያዊ መስመር። እያንዳንዱ ቁጥር የማስረጃ መለያ አለው፤ የሚጎዱ ግብዓቶች እየተጠበቁ በግልጽ ይታያሉ።">Confirmed operating model at 1,200 pieces/day, a costed immediate investment case and a separated strategic pipeline. Every number carries an evidence label; missing inputs stay visibly pending.</p>
-          <span class="tag" data-en="2 tables · 3 pans each" data-am="2 ጠረጴዛዎች · 3 መጋገሪያዎች">2 tables · 3 pans each</span>
-          <span class="tag" data-en="1,200 pieces / day" data-am="1,200 እንጀራ / ቀን">1,200 pieces / day</span>
-          <span class="tag" data-en="30 operating days / month" data-am="30 የሥራ ቀናት / ወር">30 operating days / month</span>
-          <span class="tag" id="sharePriceChip">1,500 ETB / share</span>
-        </div>
-        <div class="card navy">
-          <div class="lab" data-en="Model status" data-am="የሞዴል ሁኔታ">Model status</div>
-          <div style="font-family:var(--font-display);font-size:28px;margin-top:6px" data-en="Plan built" data-am="እቅድ ተሰራ">Plan built</div>
-          <div class="note" style="margin-top:8px" data-en="ERP recipe, confirmed prices, immediate investment savings and 191 prospects are loaded. Asset values, team names and peanut scope remain pending. DEMO screens are presentation only." data-am="የERP የምጣኔ፣ የተረጋገጡ ዋጋዎች፣ ፈጣን የኢንቨስትመንት ቁጠባና 191 ተስፋዎች ገብተዋል። የንብረት ዋጋዎች፣ የሠራተኛ ስሞችና የለውዝ ወሰን እየተጠበቁ ናቸው። DEMO ገጾች ለማሳያ ብቻ ናቸው።">ERP recipe, confirmed prices, immediate investment savings and 191 prospects are loaded. Asset values, team names and peanut scope remain pending. DEMO screens are presentation only.</div>
-        </div>
-      </div>
-    </div>
+  <!-- ============ OVERVIEW / INVESTOR DECK ============ -->
+  <!-- Scroll deck: hero, company story, 11 feasibility chapters and the peanut horizon.
+       Styles: assets/overview.css · logic and computed figures: assets/overview.js.
+       Body copy is English; chapter headlines are bilingual. Figures come from
+       BAREEDA_DATA and the Investment module model so they never drift from the side modules. -->
+  <section class="page active" id="overview" data-view="investor">
+    <svg class="dk-icons" aria-hidden="true">
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+      <symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 21V6"/><path d="M12 6c-2-1-2-3 0-4 2 1 2 3 0 4z"/><path d="M12 11c-3 0-4-2-4-4 2 0 4 1 4 4z"/><path d="M12 11c3 0 4-2 4-4-2 0-4 1-4 4z"/><path d="M12 16c-3 0-4-2-4-4 2 0 4 1 4 4z"/><path d="M12 16c3 0 4-2 4-4-2 0-4 1-4 4z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"/><path d="M7 17h2M12 17h2"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.3c2.9.2 5 2.5 5 5.7"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-sieve" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="M5.5 10h13M8 6.5v7M12 3.5v13M16 6.5v7"/><path d="M9 20h.01M12 21h.01M15 20h.01"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M9 20h6M14 11l4-8"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l6 3.500-6 3.500z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 17H2z"/><path d="M12 10v4M12 17v.01"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.200"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.500"/><circle cx="18" cy="16" r="3.500"/><path d="M6 16l4-8h5l3 8M12 16l3-8"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9v11H4z"/><path d="M4 9h16M10 20v-6h4v6"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-8M16 6l3 3"/></symbol>
+      <symbol id="i-nut" viewBox="0 0 24 24"><path d="M9.500 3.500C7 4.500 6 7.200 7 10c.500 1.500-1 2.700-1 5 0 3.300 2.700 5.500 6 5.500s6-2.200 6-5.500c0-2.300-1.500-3.500-1-5 1-2.800 0-5.500-2.500-6.500-1.600-.6-3.400-.6-5 0z"/><path d="M10 9v.01M13.500 12v.01M10.500 15.500v.01"/></symbol>
+    </svg>
 
-    <div class="bento mt">
-      <div class="bcard navy wide" data-go="dashboard" tabindex="0">
-        <div><div class="bico">▤</div><h3 data-en="Shareholder dashboard" data-am="የአክሲዮን ባለቤት ዳሽቦርድ">Shareholder dashboard</h3><div class="am" data-en="KPIs · charts · ERP activity · alerts" data-am="KPI · ገበታዎች · የERP እንቅስቃሴ · ማስጠንቀቂያዎች">KPIs · charts · ERP activity · alerts</div><p data-en="Full reporting view. Ownership fields remain blank until a real cap table is supplied." data-am="ሙሉ የሪፖርት እይታ። የባለቤትነት መስኮች እውነተኛ ዝርዝር እስኪመጣ ድረስ ባዶ ይቀራሉ።">Full reporting view. Ownership fields remain blank until a real cap table is supplied.</p></div><div class="go" data-en="Open dashboard →" data-am="ዳሽቦርዱን ክፈት →">Open dashboard →</div>
+    <div class="dk-bar noprint">
+      <div class="dk-bar-where"><b id="dkWhereNo">00</b><span id="dkWhere">Overview</span></div>
+      <div class="dk-seg" role="group" aria-label="Audience view">
+        <button type="button" class="on" data-dk-view="investor">Investor view</button>
+        <button type="button" data-dk-view="shareholder">Shareholder view</button>
       </div>
-      <div class="bcard gold wide" tabindex="0">
-        <div><div class="bico">＄</div><h3 data-en="Daily revenue" data-am="ዕለታዊ ገቢ">Daily revenue</h3><div class="am" data-en="Gross, daily and monthly" data-am="ጠቅላላ፣ ዕለታዊና ወርሃዊ">Gross, daily and monthly</div></div>
-        <div class="grid g2" style="gap:10px">
-          <div><div class="lab" data-en="Gross / day" data-am="ጠቅላላ / ቀን">Gross / day</div><div class="big" id="dailyGross">—</div></div>
-          <div><div class="lab" data-en="Gross / month" data-am="ጠቅላላ / ወር">Gross / month</div><div class="big" id="monthlyGross">—</div></div>
-        </div>
-        <div class="go" data-en="Plan · 1,200 × 42 ETB white · red at 40 ETB" data-am="እቅድ · 1,200 × 42 ብር ነጭ ጤፍ · ቀይ ጤፍ 40 ብር">Plan · 1,200 × 42 ETB white · red at 40 ETB</div>
-      </div>
-      <div class="bcard" data-go="company" tabindex="0"><div><div class="bico">⌂</div><h3 data-en="Company & assets" data-am="ኩባንያና ንብረቶች">Company &amp; assets</h3><p data-en="C1–C22 registered; cost, year and photos still pending." data-am="C1–C22 ተመዝግበዋል፤ ዋጋ፣ ዓመትና ፎቶዎች እየተጠበቁ ናቸው።">C1–C22 registered; cost, year and photos still pending.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="economics" tabindex="0"><div><div class="bico">◈</div><h3 data-en="Unit economics" data-am="የክፍል ኢኮኖሚክስ">Unit economics</h3><p data-en="ERP recipe reconciled; break-even and sensitivity at 1,200/day." data-am="የERP የምጣኔ ተመጣጣኝ ሆኗል፤ በ1,200/ቀን የትርፍ ማቋረጫና ስሜታዊነት።">ERP recipe reconciled; break-even and sensitivity at 1,200/day.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="feasibility" tabindex="0"><div><div class="bico">◎</div><h3 data-en="Feasibility" data-am="አዋጭነት">Feasibility</h3><p data-en="Three businesses, each with research basis." data-am="ሶስት ንግዶች፣ እያንዳንዱ የጥናት መሠረት ያለው።">Three businesses, each with research basis.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="investment" tabindex="0"><div><div class="bico">＄</div><h3 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h3><p data-en="Immediate lines costed with savings and 3% contingency." data-am="ፈጣን መስመሮች በቁጠባና 3% ድንገተኛ ተሰልተዋል።">Immediate lines costed with savings and 3% contingency.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="products" tabindex="0"><div><div class="bico">▦</div><h3 data-en="Products" data-am="ምርቶች">Products</h3><p data-en="Operating now vs next 6 months, with Baltina and cultural items." data-am="አሁን የሚሠሩና ቀጣዩ 6 ወር፣ ባልቲናና ባህላዊ ዕቃዎች።">Operating now vs next 6 months, with Baltina and cultural items.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="projections" tabindex="0"><div><div class="bico">↗</div><h3 data-en="Projections" data-am="ትንበያዎች">Projections</h3><p data-en="Three categories plus one combined profitability card." data-am="ሶስት ምድቦችና አንድ የተጣመረ ትርፍ ካርድ።">Three categories plus one combined profitability card.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="customers" tabindex="0"><div><div class="bico">♙</div><h3 data-en="Customers" data-am="ደንበኞች">Customers</h3><p data-en="Grouped by product category and sub-category." data-am="በምርት ምድብና ንዑስ ምድብ የተከፋፈሉ።">Grouped by product category and sub-category.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="team" tabindex="0"><div><div class="bico">♧</div><h3 data-en="Team" data-am="ቡድን">Team</h3><p data-en="Employee list revised without photos." data-am="የሠራተኞች ዝርዝር ያለ ፎቶ።">Employee list revised without photos.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard gold" data-go="export" tabindex="0"><div><div class="bico">⇗</div><h3 data-en="Export" data-am="ወጪ ንግድ">Export</h3><p data-en="Djibouti · Somaliland · Canada · USA and more." data-am="ጅቡቲ · ሶማሊላንድ · ካናዳ · አሜሪካና ሌሎች።">Djibouti · Somaliland · Canada · USA and more.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard" data-go="videos" tabindex="0"><div><div class="bico">▷</div><h3 data-en="Video reference" data-am="የቪዲዮ ማጣቀሻ">Video reference</h3><p data-en="Same business model · ERP demo · Amharic walkthrough" data-am="ተመሳሳይ የንግድ ሞዴል · የERP ማሳያ · በአማርኛ መግለጫ">Same business model · ERP demo · Amharic walkthrough</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
-      <div class="bcard navy" data-go="peanut" tabindex="0"><div><div class="bico">◍</div><h3 data-en="Peanut · after 2 years" data-am="ለውዝ · ከ2 ዓመት በኋላ">Peanut · after 2 years</h3><p data-en="Separate final tab. Not part of the operating case." data-am="የመጨረሻ ልዩ ትርፍ። ከሥራ እቅድ ውጪ።">Separate final tab. Not part of the operating case.</p></div><div class="go" data-en="Open →" data-am="ክፈት →">Open →</div></div>
+      <button type="button" class="dk-btn" id="dkPresent"><svg class="dk-ic"><use href="#i-expand"/></svg><span>Present</span></button>
+      <button type="button" class="dk-btn" id="dkPdf"><svg class="dk-ic"><use href="#i-down"/></svg><span>PDF deck</span></button>
+      <div class="dk-bar-prog" id="dkProg"></div>
     </div>
+    <nav class="dk-rail noprint" id="dkRail" aria-label="Chapters"></nav>
+
+    <!-- ================= HERO ================= -->
+    <section class="dk-slide dk-dark dk-hero" id="dk-hero" data-dk-no="" data-dk-name="Opening">
+      <div class="dk-in">
+        <div>
+          <div class="dk-kicker dk-r">Shareholder &amp; investor briefing · Dire Dawa · November 2026</div>
+          <h1 class="dk-r" style="--i:1" data-en="The way injera should taste." data-am="ከንጹህ ጤፍ ብቻ።">The way injera should taste.</h1>
+          <div class="dk-hero-am dk-am dk-r" style="--i:2">ከንጹህ ጤፍ ብቻ የተዘጋጀ ትኩስ እንጀራ · ድሬዳዋ</div>
+          <p class="dk-hero-sub dk-r" style="--i:3">A licensed, receipt-issuing, 100%-teff injera factory — already built — in a city where our own survey found none. This round takes it from sample stage to <b data-dk="capNext"></b> injera a day.</p>
+          <div class="dk-row dk-r" style="--i:4;margin-top:18px"><span class="dk-stage">Stage today: sample production · pre-revenue</span></div>
+          <div class="dk-hero-stats">
+            <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Installed capacity</div><div class="dk-val"><span data-dk="capNow" data-count></span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
+            <div class="dk-card dk-r" style="--i:6"><div class="dk-lab">Next priority</div><div class="dk-val dk-accent"><span data-dk="capNext" data-count></span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
+            <div class="dk-card dk-r" style="--i:7"><div class="dk-lab">This round</div><div class="dk-val"><small>ETB</small><span data-dk="askShort"></span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span></div></div>
+            <div class="dk-card dk-r" style="--i:8"><div class="dk-lab">Share price · this round</div><div class="dk-val"><small>ETB</small><span data-dk="sharePrice" data-count></span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span></div></div>
+          </div>
+          <p class="dk-legal dk-r" style="--i:9"><b>Bareeda Injera and Foods</b> — trade name of <span data-dk="legal"></span> · Dire Dawa, Ethiopia</p>
+          <button type="button" class="dk-scroll dk-r" style="--i:10" data-dk-jump="dk-story"><i></i>Scroll the deck</button>
+        </div>
+        <div class="dk-hero-logo dk-r" style="--i:2"><img src="assets/img/deck-logo.png" alt="Bareeda logo: an injera carrying the letter B, with teff stalks"></div>
+      </div>
+    </section>
+
+    <!-- ================= 00 · STORY ================= -->
+    <section class="dk-slide" id="dk-story" data-dk-no="00" data-dk-name="Our story">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">00</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Who we are</div>
+            <h2 class="dk-title" data-en="From Dire Nuts to Bareeda" data-am="የኩባንያው ታሪክ">From Dire Nuts to Bareeda</h2>
+            <div class="dk-am">የኩባንያው ታሪክ</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-7-5">
+          <div class="dk-stack">
+            <div class="dk-name dk-r" style="--i:2">
+              <div><b>DIRE</b><span>Dire Dawa — our city</span></div>
+              <div><b>NUTS</b><span>All types of nuts — the business we were registered for</span></div>
+            </div>
+            <div class="dk-r" style="--i:3">
+              <p class="dk-p"><b data-dk="legal"></b> was registered in July 2018 to process peanuts. That project never started: <b>the project finance did not arrive.</b></p>
+              <p class="dk-p">We did not close. We refocused on a second project the same company and much of the same equipment could carry — <b>injera production and sales</b> — and modified the machines made for peanuts to clean, mill and process teff.</p>
+            </div>
+            <p class="dk-pull dk-r" style="--i:4">We struggled a lot financially. Thanks to God, we survived — and we are pushing forward.</p>
+            <div class="dk-phases dk-r" style="--i:5">
+              <div class="dk-phase on"><small>Phase 1 · now</small><b>Strategic refocus: injera</b><span>100% teff · receipts · delivery</span></div>
+              <div class="dk-phase"><small>Phase 2 · from Feb 2027</small><b>Breads, Baltina, dried fruit</b><span>Needs its own investment</span></div>
+              <div class="dk-phase"><small>Phase 3 · strategic</small><b>Peanut processing</b><span>The original mission, kept alive</span></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:6">
+              <div class="dk-grid dk-g2" style="align-items:end">
+                <div><div class="dk-lab">Registered capital</div><div class="dk-val" style="font-size:clamp(22px,2.2vw,32px)"><small>ETB</small><span data-dk="regCap"></span></div></div>
+                <div><div class="dk-lab">Paid-in capital</div><div class="dk-val dk-accent" style="font-size:clamp(22px,2.2vw,32px)"><small>ETB</small><span data-dk="paidIn"></span></div></div>
+              </div>
+              <div class="dk-cap dk-mt-s"><div class="dk-capbar"><i data-dk-width="paidPct"></i></div><div class="dk-sub" style="margin-top:2px"><b data-dk="paidPctTxt"></b> of the registered capital is paid in. The remainder has not been paid in.</div></div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual</span><button type="button" class="dk-src" data-go="company">Company &amp; assets</button><button type="button" class="dk-src" data-go="financials">Financial position</button></div>
+            </div>
+          </div>
+          <div class="dk-card dk-r" style="--i:3">
+            <div class="dk-lab" style="margin-bottom:12px">Milestones</div>
+            <ol class="dk-tl">
+              <li><time>July 2018 · Hamle 2010 E.C.</time><b>Company registered as Dire Nuts</b><span>Purpose: nut and peanut processing, Dire Dawa.</span></li>
+              <li class="dk-miss"><time>2018 – 2025</time><b>Peanut project does not start</b><span>Financing gap. The plan stays on the books.</span></li>
+              <li><time>Feb – Sep 2026 · Yekatit 2018 – Meskerem 2019 E.C.</time><b>Injera market survey</b><span>34 bakers identified, 18 sampled, hotels interviewed.</span></li>
+              <li><time>April 2026</time><b>Plant and machinery in service</b><span>Including equipment made for peanuts, modified for teff.</span></li>
+              <li><time>June 2026 · Sene 10, 2018 E.C.</time><b>Factory lease year begins</b><span>Rent is paid a year at a time.</span></li>
+              <li><time>October 2026 · Tikimt 2, 2019 E.C.</time><b>Trade name “Bareeda Injera and Foods”</b><span>One trade name under one trade-licence stream.</span></li>
+              <li class="dk-now"><time>November 2026 · Hidar 2019 E.C.</time><b>Licence renewed · sample-stage baking</b><span>Valid to 18 Nov 2027. First crew on the ERP, factory-gate sales.</span></li>
+              <li class="dk-miss"><time>Next</time><b><span data-dk="capNext" style="display:inline;color:inherit;font-size:inherit"></span> injera a day</b><span>What this round funds.</span></li>
+            </ol>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · legal docs &amp; ERP</span><span class="dk-ev dk-ev-survey">Mgmt account</span></div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>Legal name wording.</b> Certificates on file read “Dire Nuts Agro Processing Trading PLC”; management writes “…Processing <u>and</u> Trading PLC”. The deck prints the certificate wording until confirmed.</li>
+            <li><b>“PLC” on the trade name.</b> The label prints “Bareeda injera and Foods PLC”, but the registered PLC is Dire Nuts; Bareeda is its trade name.</li>
+            <li><b>Capital gap.</b> Registered ETB <span data-dk="regCap"></span> vs paid-in ETB <span data-dk="paidIn"></span> must be explained to any incoming investor before closing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01 · EXECUTIVE SUMMARY ================= -->
+    <section class="dk-slide dk-dark" id="dk-1" data-dk-no="01" data-dk-name="Executive summary">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">01</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">The whole case on one page</div>
+            <h2 class="dk-title" data-en="Executive summary" data-am="አጠቃላይ ማጠቃለያ">Executive summary</h2>
+            <div class="dk-am">አጠቃላይ ማጠቃለያ</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-5-7">
+          <div class="dk-stack">
+            <div class="dk-r" style="--i:2">
+              <p class="dk-p"><b>Bareeda bakes injera from 100% teff and sells it with a legal receipt</b> — the two things our survey could not find from any baker in Dire Dawa. The factory, licence, machines, recipe and ERP are in place.</p>
+              <p class="dk-p">What is missing is working capital and delivery. This round funds both and lifts output from <b data-dk="capNow"></b> to <b data-dk="capNext"></b> injera a day.</p>
+            </div>
+            <div class="dk-card dk-r" style="--i:3">
+              <div class="dk-lab">Where we honestly are today</div>
+              <div class="dk-facts dk-mt-s">
+                <div class="dk-fact"><span>Stage</span><b>Sample production</b></div>
+                <div class="dk-fact"><span>Sales at the factory gate</span><b>≈ 40 injera/day, irregular</b></div>
+                <div class="dk-fact"><span>Signed B2B customers</span><b>0</b></div>
+                <div class="dk-fact"><span>Prospects registered in the ERP</span><b data-dk="prospects"></b></div>
+                <div class="dk-fact"><span>Result so far</span><b>Loss · no revenue booked</b></div>
+              </div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · management &amp; ERP</span><button type="button" class="dk-src" data-go="customers">Customers</button></div>
+            </div>
+          </div>
+          <div class="dk-stack">
+            <div class="dk-card dk-hl dk-r" style="--i:2">
+              <div class="dk-lab">Total investment required</div>
+              <div class="dk-val dk-accent" style="font-size:clamp(34px,4.2vw,62px);white-space:nowrap"><small>ETB</small><span data-dk="askTotal" data-count></span></div>
+              <div class="dk-sub">Working capital plus equipment, computed line by line in the Investment module: Redline <b data-dk="rlTotal"></b> + Second <b data-dk="siTotal"></b>.</div>
+              <div class="dk-stackbar dk-mt-s" data-dk-chart="split"></div>
+              <div class="dk-keys" data-dk-chart="splitKeys"></div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span><button type="button" class="dk-src" data-go="investment">Investment required</button></div>
+            </div>
+            <div class="dk-grid dk-g3">
+              <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Annual revenue at <span data-dk="capNext"></span>/day</div><div class="dk-val"><small>ETB</small><span data-dk="revYearPlan"></span></div><div class="dk-sub"><span data-dk="revMonthPlan"></span> a month × 12, if every piece is sold at ETB <span data-dk="priceWhite"></span>.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan · run-rate</span><button type="button" class="dk-src" data-go="projections">Projection</button></div></div>
+              <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Break-even volume</div><div class="dk-val"><span data-dk="bePcs" data-count></span><small>/day</small></div><div class="dk-sub"><span data-dk="bePctCap"></span> of today's capacity. <b>Timeline: the month sales pass that line</b> — no date is promised, because no contract is signed yet.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span><button type="button" class="dk-src" data-go="economics">Unit economics</button></div></div>
+              <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Net profit margin at plan</div><div class="dk-val"><span data-dk="netMarginPlan"></span></div><div class="dk-sub">ETB <span data-dk="netMonthPlan"></span> a month after 30% profit tax, at full sell-through.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span><button type="button" class="dk-src" data-go="economics">Unit economics</button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 · PROBLEM & OPPORTUNITY ================= -->
+    <section class="dk-slide dk-alt" id="dk-2" data-dk-no="02" data-dk-name="Problem &amp; opportunity">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">02</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Two gaps nobody is filling</div>
+            <h2 class="dk-title" data-en="The problem &amp; the opportunity" data-am="ችግሩና ዕድሉ">The problem &amp; the opportunity</h2>
+            <div class="dk-am">ችግሩና ዕድሉ</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g2">
+          <div class="dk-card dk-r" style="--i:2">
+            <div class="dk-gap">
+              <div class="dk-gapnum">0<small>of 34</small></div>
+              <div><h3>injera bakers give a sales receipt</h3><p class="dk-sub">Hotels, restaurants, universities, hospitals, NGOs, government offices and caterers need a legal receipt to book what they spend. The bakers are informal, so their customers told us they simply cannot get one.</p></div>
+            </div>
+            <div class="dk-dots dk-mt-s" data-dk-dots="34" aria-hidden="true"></div>
+            <div class="dk-chips dk-mt-s"><span class="dk-chip"><svg class="dk-ic"><use href="#i-receipt"/></svg>The gap: a legal document for the yearly accounts</span></div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-survey">Mgmt survey</span><span class="dk-sub" style="margin:0">34 bakers identified through informal government-office enquiries · 5 visited · buyer interviews were oral</span></div>
+          </div>
+          <div class="dk-card dk-r" style="--i:3">
+            <div class="dk-gap">
+              <div class="dk-gapnum">0<small>of 18</small></div>
+              <div><h3>samples were 100% teff</h3><p class="dk-sub">We bought injera from 18 bakers. Every one was blended with something cheaper: <b>maize, low-grade sorghum, rice or low-grade barley.</b> The buyer is not told.</p></div>
+            </div>
+            <div class="dk-dots dk-d9 dk-mt-s" data-dk-dots="18" data-dk-dots-fill="1" aria-hidden="true"></div>
+            <div class="dk-chips dk-mt-s"><span class="dk-chip"><svg class="dk-ic"><use href="#i-eye"/></svg>Rising awareness of what is in our food</span></div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-survey">Bareeda field survey</span><span class="dk-sub" style="margin:0">18 samples · Dire Dawa · 2018 E.C. (Feb – Sep 2026) · management observation, test method not documented</span></div>
+          </div>
+        </div>
+        <div class="dk-card dk-mt dk-r" style="--i:4">
+          <div class="dk-row" style="justify-content:space-between;margin-bottom:12px"><div class="dk-lab">What published research says</div><span class="dk-ev dk-ev-cited">Cited · links open the source</span></div>
+          <div class="dk-grid dk-g4">
+            <div class="dk-quote"><p><b>Blending is real, and it is documented in Dire Dawa.</b> A survey of injera makers and mills in Addis Ababa, Dire Dawa and Nekemte found “significant mixing of teff flour with the flour of other cereals” — rice, sorghum, maize and millet.</p><cite><a class="dk-cite" href="https://cgspace.cgiar.org/server/api/core/bitstreams/e28be110-3303-4ead-918b-ff0fe758788d/content" target="_blank" rel="noopener">IFPRI / EDRI, ESSP Working Paper 96, 2016</a></cite></div>
+            <div class="dk-quote"><p><b>Pure teff is what people want.</b> “The most favored type of injera is one produced using pure teff flour. Injera blended in with other flour … is viewed as inferior.”</p><cite><a class="dk-cite" href="https://link.springer.com/article/10.1186/s40066-021-00329-2" target="_blank" rel="noopener">Tadele &amp; Hibistu, Agriculture &amp; Food Security, 2021</a></cite></div>
+            <div class="dk-quote"><p><b>Buyers pay for assurance.</b> 996 urban consumers in Addis Ababa were “willing to pay a premium for food that is certified to be safe”. A food-safety awareness campaign has run in Harar and Dire Dawa.</p><cite><a class="dk-cite" href="https://link.springer.com/article/10.1007/s12571-022-01327-3" target="_blank" rel="noopener">Jada et al., Food Security, 2022</a> · <a class="dk-cite" href="https://www.ilri.org/news/creating-greater-consumer-demand-improve-food-safety-ethiopia" target="_blank" rel="noopener">ILRI, 2022</a></cite></div>
+            <div class="dk-quote dk-balance"><p><b>What we do not claim.</b> A 572-sample study in Addis Ababa found no gypsum or sawdust in injera. Our point is narrower: undeclared cheaper cereals, and no receipt.</p><cite><a class="dk-cite" href="https://doi.org/10.1155/jfq/5774046" target="_blank" rel="noopener">EPHI, Journal of Food Quality, 2026</a></cite></div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · evidence still to firm up</div>
+          <ul class="dk-list">
+            <li><b>No written record.</b> The baker count, the receipt finding and the hotel interviews are oral. Four named hotels and restaurants were interviewed; their names are held by management and are not published here.</li>
+            <li><b>Sample testing.</b> How the 18 samples were judged (taste, appearance or laboratory) is not documented. One laboratory test of a small sample would turn this from an observation into evidence.</li>
+            <li><b>ECAE certificate claim</b> stays labelled as management research in the Feasibility module until verified.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03 · PRODUCT ================= -->
+    <section class="dk-slide dk-dark" id="dk-3" data-dk-no="03" data-dk-name="Product &amp; value">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">03</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">What we sell, and why it wins</div>
+            <h2 class="dk-title" data-en="Product &amp; value proposition" data-am="ምርትና የእሴት አቅርቦት">Product &amp; value proposition</h2>
+            <div class="dk-am">ምርትና የእሴት አቅርቦት</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-5-7">
+          <div class="dk-stack">
+            <div class="dk-label dk-r" style="--i:2"><img src="assets/img/deck-label.jpg" alt="Bareeda Injera product label: 100% teff only, white teff and red teff, made in Dire Dawa" loading="lazy"></div>
+            <div class="dk-card dk-r" style="--i:3">
+              <div class="dk-facts">
+                <div class="dk-fact"><span>One injera</span><b><span data-dk="bakedG"></span> g baked</b></div>
+                <div class="dk-fact"><span>Fermentation</span><b>68 hours · 3 days</b></div>
+                <div class="dk-fact"><span>Recipe</span><b>Teff, water, ersho starter, fenugreek</b></div>
+                <div class="dk-fact"><span>Shelf life in Dire Dawa heat</span><b>2 days</b></div>
+                <div class="dk-fact"><span>Pack</span><b>Food-grade bag, printed label</b></div>
+              </div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP recipe</span><button type="button" class="dk-src" data-go="products">Products</button></div>
+            </div>
+          </div>
+          <div class="dk-stack">
+            <div class="dk-pillars dk-r" style="--i:2">
+              <div class="dk-pillar"><svg class="dk-ic"><use href="#i-grain"/></svg><b>100% teff</b><span>No wheat, maize, sorghum, rice or barley. Ever.</span></div>
+              <div class="dk-pillar"><svg class="dk-ic"><use href="#i-receipt"/></svg><b>A legal receipt</b><span>Every sale documented for the buyer's accounts.</span></div>
+              <div class="dk-pillar"><svg class="dk-ic"><use href="#i-shield"/></svg><b>Controlled process</b><span>Filtered water, food-grade barrels, batch records in the ERP.</span></div>
+              <div class="dk-pillar"><svg class="dk-ic"><use href="#i-truck"/></svg><b>Delivered</b><span>Own bikes and a cargo three-wheeler — funded by this round.</span></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:3">
+              <table class="dk-table">
+                <thead><tr><th>Product</th><th>Pack</th><th>For</th><th class="r">White teff</th><th class="r">Red teff</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Bareeda Sup</b></td><td class="nw">4 pieces</td><td>Supermarkets, households</td><td class="r"><b data-dk="p4w"></b></td><td class="r"><b data-dk="p4r"></b></td></tr>
+                  <tr><td><b>Bareeda Family</b></td><td class="nw">12 pieces</td><td>Families</td><td class="r"><b data-dk="p12"></b></td><td class="r">—</td></tr>
+                  <tr><td><b>Bareeda HoReCa</b></td><td class="nw">50 pieces</td><td>Hotels, restaurants, caterers</td><td class="r"><b data-dk="p50"></b></td><td class="r">—</td></tr>
+                  <tr><td><b>Bareeda Aflegna</b></td><td class="nw">50 pieces</td><td>One-day (24 h) fermentation</td><td class="r" colspan="2">Price pending</td></tr>
+                  <tr><td><b>Dirqosh</b></td><td class="nw">400 g</td><td>Dried injera from safe-reject pieces</td><td class="r" colspan="2">Price pending</td></tr>
+                </tbody>
+              </table>
+              <div class="dk-sub">Per piece: ETB <b data-dk="priceWhite"></b> white teff · ETB <b data-dk="priceRed"></b> red teff. Pack names and sizes are the ERP product master; prices are owner-confirmed.</div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP products</span><span class="dk-ev dk-ev-plan">Plan · prices</span><button type="button" class="dk-src" data-go="products">Products &amp; pipeline</button></div>
+            </div>
+            <div class="dk-grid dk-g2 dk-r" style="--i:4">
+              <div class="dk-card"><div class="dk-lab">Held today</div><ul class="dk-list dk-mt-s"><li><b>Health Bureau</b> production competency</li><li><b>Trade licence</b> renewed, valid to 18 Nov 2027</li><li>TIN, trade name, tax clearance</li></ul><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual</span><button type="button" class="dk-src" data-go="company">Company</button></div></div>
+              <div class="dk-card"><div class="dk-lab">Planned · not yet held</div><ul class="dk-list dk-mt-s"><li>ECAE product certification</li><li>EFDA · HACCP · Halal</li><li>Costs and dates not yet quoted</li></ul><div class="dk-kfoot"><span class="dk-ev dk-ev-pending">Pending</span><button type="button" class="dk-src" data-go="investment">Investment</button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · fix before the next label print</div>
+          <ul class="dk-list">
+            <li><b>Ingredients.</b> The ERP recipe includes 2.44 g of fenugreek per injera; the label lists only teff flour, water and culture.</li>
+            <li><b>Nutrition panel.</b> “Salt” appears twice (8.0 g and 0.01 g), and the values are for dry teff grain, not for baked injera.</li>
+            <li><b>ERP product setup</b> is still marked Incomplete for all five packs; the cost version is a Draft.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04 · MARKET ================= -->
+    <section class="dk-slide" id="dk-4" data-dk-no="04" data-dk-name="Market &amp; customers">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">04</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Who buys, and how big</div>
+            <h2 class="dk-title" data-en="Market &amp; customer analysis" data-am="የገበያና የደንበኛ ትንተና">Market &amp; customer analysis</h2>
+            <div class="dk-am">የገበያና የደንበኛ ትንተና</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g4">
+          <div class="dk-card dk-r" style="--i:2"><div class="dk-lab">Dire Dawa population</div><div class="dk-val">566,000</div><div class="dk-sub">Ethiopian Statistical Service estimate, mid-2024.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-cited">Cited</span><a class="dk-cite" style="font-size:11px" href="https://thereporterethiopia.com/44144" target="_blank" rel="noopener">The Reporter, Mar 2025</a></div></div>
+          <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Teff eaten per urban person</div><div class="dk-val">81<small>kg/year</small></div><div class="dk-sub">More than three times the rural figure.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-cited">Cited</span><a class="dk-cite" style="font-size:11px" href="https://link.springer.com/article/10.1186/s40066-021-00329-2" target="_blank" rel="noopener">Tadele &amp; Hibistu, 2021</a></div></div>
+          <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Urban ready-made injera market</div><div class="dk-val"><small>US$</small>250M</div><div class="dk-sub">Ethiopia, 2015, employing more than 100,000 people.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-cited">Cited</span><a class="dk-cite" style="font-size:11px" href="https://cgspace.cgiar.org/server/api/core/bitstreams/e28be110-3303-4ead-918b-ff0fe758788d/content" target="_blank" rel="noopener">IFPRI WP 96, 2016</a></div></div>
+          <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Eating out, share of urban food spend</div><div class="dk-val" style="white-space:nowrap">3.8<small>%</small><small>to</small> 16<small>%</small></div><div class="dk-sub">1996 to 2011: the hotel and restaurant trade that buys injera in bulk.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-cited">Cited</span><a class="dk-cite" style="font-size:11px" href="https://cgspace.cgiar.org/server/api/core/bitstreams/e28be110-3303-4ead-918b-ff0fe758788d/content" target="_blank" rel="noopener">IFPRI WP 96, 2016</a></div></div>
+        </div>
+        <div class="dk-grid dk-g-5-7 dk-mt">
+          <div class="dk-card dk-r" style="--i:6">
+            <div class="dk-row" style="justify-content:space-between"><div class="dk-lab">Our pipeline · prospects in the ERP</div><div class="dk-val" style="margin:0;font-size:30px" data-dk="prospects"></div></div>
+            <div class="dk-hbars dk-mt-s" data-dk-chart="prospects"></div>
+            <div class="dk-sub">Every prospect is still at status “New”: registered and located, not yet contacted. <b>Year-one priority is all segments</b> — B2B for volume, households for brand.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP, 28 Nov 2026</span><button type="button" class="dk-src" data-go="customers">Customers &amp; prospects</button></div>
+          </div>
+          <div class="dk-card dk-r" style="--i:7">
+            <div class="dk-lab">What a buyer gets — us against the informal alternative</div>
+            <table class="dk-table dk-cmp dk-mt-s">
+              <thead><tr><th>What matters to the buyer</th><th>Informal baker · per our survey</th><th>Bareeda</th></tr></thead>
+              <tbody>
+                <tr><td><b>Legal sales receipt</b></td><td><span class="dk-no-x">✕</span> None of 34</td><td><span class="dk-yes">✓</span> Every sale</td></tr>
+                <tr><td><b>100% teff</b></td><td><span class="dk-no-x">✕</span> None of 18 samples</td><td><span class="dk-yes">✓</span> Guaranteed, on the label</td></tr>
+                <tr><td><b>Licensed business</b></td><td><span class="dk-no-x">✕</span> Informal</td><td><span class="dk-yes">✓</span> Trade licence, Health Bureau competency</td></tr>
+                <tr><td><b>Labelled, sealed pack</b></td><td>Not observed</td><td><span class="dk-yes">✓</span> Food-grade bag and label</td></tr>
+                <tr><td><b>Delivery to the kitchen</b></td><td>Varies</td><td>Planned · funded by this round</td></tr>
+              </tbody>
+            </table>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-survey">Mgmt survey</span><span class="dk-sub" style="margin:0">No competitor is named; no price comparison is made.</span></div>
+          </div>
+        </div>
+        <div class="dk-grid dk-g3 dk-mt dk-r" style="--i:8">
+          <div class="dk-quote"><p><b>Restaurants are the anchor customer.</b> They take 43% of the sales of larger injera makers; small makers sell 86% direct to households.</p><cite><a class="dk-cite" href="https://cgspace.cgiar.org/server/api/core/bitstreams/e28be110-3303-4ead-918b-ff0fe758788d/content" target="_blank" rel="noopener">IFPRI WP 96 · survey Dec 2015</a></cite></div>
+          <div class="dk-quote"><p><b>Dire Dawa is moving to bought injera.</b> By mill owners' estimates, injera makers' share of the city's teff-mill sales reached 30%, up 11 points in ten years.</p><cite><a class="dk-cite" href="https://cgspace.cgiar.org/server/api/core/bitstreams/e28be110-3303-4ead-918b-ff0fe758788d/content" target="_blank" rel="noopener">IFPRI WP 96 · survey Dec 2015</a></cite></div>
+          <div class="dk-quote dk-balance"><p><b>Scale check.</b> <span data-dk="capNext"></span> injera a day is one injera for every <span data-dk="perResident"></span> residents. No published Dire Dawa market size exists, so we do not print a TAM we cannot source.</p><cite>Arithmetic on the cited population · not a market share</cite></div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>Prospect count.</b> Management reports 250 registered prospects; the ERP holds <span data-dk="prospects"></span>. The ERP figure is shown until the rest are synced.</li>
+            <li><b>Segment mix.</b> The pipeline is 78% restaurants and has one institution. Universities, hospitals and NGOs — the buyers who most need receipts — are barely registered yet.</li>
+            <li><b>No demand figure of our own.</b> Pieces per day per hotel have not been collected.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 · TECHNICAL ================= -->
+    <section class="dk-slide dk-dark" id="dk-5" data-dk-no="05" data-dk-name="Production plan">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">05</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">How it is made, and how it scales</div>
+            <h2 class="dk-title" data-en="Technical &amp; production plan" data-am="የቴክኒክና የምርት እቅድ">Technical &amp; production plan</h2>
+            <div class="dk-am">የቴክኒክና የምርት እቅድ</div>
+          </div>
+        </header>
+        <div class="dk-flow dk-r" style="--i:2">
+          <div><svg class="dk-ic"><use href="#i-sieve"/></svg><b>Clean &amp; sift</b><span>Grading machine</span></div>
+          <div><svg class="dk-ic"><use href="#i-gear"/></svg><b>Mill</b><span>Own teff mill</span></div>
+          <div><svg class="dk-ic"><use href="#i-bowl"/></svg><b>Mix</b><span>Flour, filtered water, ersho</span></div>
+          <div><svg class="dk-ic"><use href="#i-clock"/></svg><b>Ferment</b><span>68 hours</span></div>
+          <div><svg class="dk-ic"><use href="#i-drop"/></svg><b>Absit</b><span>Second mix</span></div>
+          <div><svg class="dk-ic"><use href="#i-flame"/></svg><b>Bake</b><span><span data-dk="bakeMin"></span> min each</span></div>
+          <div><svg class="dk-ic"><use href="#i-box"/></svg><b>Pack</b><span>Bag and label</span></div>
+          <div><svg class="dk-ic"><use href="#i-truck"/></svg><b>Deliver</b><span>With receipt</span></div>
+        </div>
+        <div class="dk-grid dk-g-7-5 dk-mt">
+          <div class="dk-stack">
+            <div class="dk-ladder dk-r" style="--i:3">
+              <div class="dk-step"><div class="dk-lab">Sold today</div><div class="dk-val">≈ 40<small>/day</small></div><div class="dk-sub">Sample stage, factory gate.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual</span></div></div>
+              <div class="dk-step"><div class="dk-lab">Installed capacity</div><div class="dk-val"><span data-dk="capNow"></span><small>/day</small></div><div class="dk-sub"><span data-dk="pansNow"></span> baking pans on 2 mitad tables.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
+              <div class="dk-step"><div class="dk-lab">Next priority</div><div class="dk-val dk-accent"><span data-dk="capNext"></span><small>/day</small></div><div class="dk-sub"><span data-dk="pansNeed"></span> pans, two 8-hour shifts. Needs <b>+<span data-dk="addTables"></span> mitad tables</b> (ETB <span data-dk="tablesCost"></span>) and a meter upgrade from 12 to 24 kW.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span><button type="button" class="dk-src" data-go="investment">Investment</button></div></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:4">
+              <div class="dk-row" style="justify-content:space-between;margin-bottom:10px"><div class="dk-lab">Machinery on site · all owned</div><button type="button" class="dk-src" data-go="company">Asset register</button></div>
+              <div class="dk-mach" data-dk-chart="machines"></div>
+            </div>
+          </div>
+          <div class="dk-stack">
+            <div class="dk-ph dk-r" style="--i:3;min-height:170px"><svg class="dk-ic"><use href="#i-play"/></svg><b>Production film</b><span>In edit with the marketing agency. It will play here and show the full process step by step.</span></div>
+            <div class="dk-card dk-r" style="--i:4">
+              <div class="dk-lab">Utilities</div>
+              <div class="dk-facts dk-mt-s">
+                <div class="dk-fact"><span>Power</span><b>3-phase · prepaid meter</b></div>
+                <div class="dk-fact"><span>Water</span><b>RO filter · 3,000 L tank</b></div>
+                <div class="dk-fact"><span>Recipe water at <span data-dk="capNext"></span>/day</span><b>≈ <span data-dk="waterDayPlan"></span> L/day</b></div>
+                <div class="dk-fact"><span>Electricity use, kWh/day</span><b>Pending · meter logging began Nov 2026</b></div>
+                <div class="dk-fact"><span>Backup</span><b>Wood mitads · 4 spare mitads · 3 kW generator</b></div>
+              </div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span><button type="button" class="dk-src" data-go="economics">Unit economics</button></div>
+            </div>
+            <div class="dk-ph dk-r" style="--i:5;min-height:110px"><svg class="dk-ic"><use href="#i-camera"/></svg><b>Factory photographs</b><span>Awaiting real photos of the floor, the mitads and packing.</span></div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>Three capacity numbers.</b> The ERP cost version is set at 1,000/day, the portal plan at <span data-dk="capNow"></span>/day, the target at <span data-dk="capNext"></span>/day. Agree one baseline.</li>
+            <li><b>Second-shift labour and depreciation</b> for the added mitads are not yet in the <span data-dk="capNext"></span>/day profit figures.</li>
+            <li><b>Not yet supplied:</b> factory floor area, lease term, kWh per day, outage frequency, actual waste rate, quality checkpoints.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 · SUPPLY CHAIN ================= -->
+    <section class="dk-slide dk-alt" id="dk-6" data-dk-no="06" data-dk-name="Supply chain">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">06</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Teff is four-fifths of the cost</div>
+            <h2 class="dk-title" data-en="Supply chain &amp; raw materials" data-am="የአቅርቦት ሰንሰለትና ጥሬ ዕቃዎች">Supply chain &amp; raw materials</h2>
+            <div class="dk-am">የአቅርቦት ሰንሰለትና ጥሬ ዕቃዎች</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g3">
+          <div class="dk-card dk-r" style="--i:2">
+            <div class="dk-lab">What goes into one injera</div>
+            <div class="dk-hbars dk-mt-s" data-dk-chart="recipe"></div>
+            <div class="dk-sub">Bakes down to <b><span data-dk="bakedG"></span> g</b>. Nothing else is added.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP recipe</span><button type="button" class="dk-src" data-go="economics">Unit economics</button></div>
+          </div>
+          <div class="dk-card dk-r" style="--i:3">
+            <div class="dk-lab">Teff flour needed</div>
+            <div class="dk-grid dk-g2 dk-mt-s">
+              <div><div class="dk-val" style="font-size:clamp(22px,2.3vw,34px)"><span data-dk="teffDayNow"></span><small>kg/day</small></div><div class="dk-sub">at <span data-dk="capNow"></span>/day</div></div>
+              <div><div class="dk-val dk-accent" style="font-size:clamp(22px,2.3vw,34px)"><span data-dk="teffDayPlan"></span><small>kg/day</small></div><div class="dk-sub">at <span data-dk="capNext"></span>/day · ≈ <span data-dk="teffMonthPlan"></span> t a month</div></div>
+            </div>
+            <div class="dk-facts dk-mt-s">
+              <div class="dk-fact"><span>White teff flour, in store</span><b>ETB&nbsp;<span data-dk="whiteRate"></span>/kg</b></div>
+              <div class="dk-fact"><span>Red teff flour, in store</span><b>ETB&nbsp;<span data-dk="redRate"></span>/kg</b></div>
+              <div class="dk-fact"><span>Teff share of the cost of one injera</span><b data-dk="teffShare"></b></div>
+            </div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP lot cost</span><span class="dk-ev dk-ev-plan">Plan · volumes</span></div>
+          </div>
+          <div class="dk-card dk-solid dk-r" style="--i:4">
+            <div class="dk-lab">Buying strategy · ETB per quintal (100 kg)</div>
+            <div class="dk-hbars dk-mt-s" data-dk-chart="teffPrice"></div>
+            <div class="dk-sub">Buying 50 quintals at once costs <b>ETB 650,000</b> and takes about <b>19%</b> off today's price. That purchase sits inside the working-capital line.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span><button type="button" class="dk-src" data-go="investment">Investment</button></div>
+          </div>
+        </div>
+        <div class="dk-grid dk-g4 dk-mt">
+          <div class="dk-pillar dk-r" style="--i:5"><svg class="dk-ic"><use href="#i-pin"/></svg><b>Where teff comes from</b><span>Dire Dawa is supplied through Adama, from the East Shoa growing belt. Today we buy twice a month from the market; the aim is farmer-direct. <a class="dk-cite" href="https://link.springer.com/article/10.1186/s40066-021-00329-2" target="_blank" rel="noopener">Source</a></span></div>
+          <div class="dk-pillar dk-r" style="--i:6"><svg class="dk-ic"><use href="#i-box"/></svg><b>Storage on site</b><span>4 storage barrels, 5 flour barrels and 20 food-grade fermentation barrels. Flour is milled on site.</span></div>
+          <div class="dk-pillar dk-r" style="--i:7"><svg class="dk-ic"><use href="#i-clock"/></svg><b>Spoilage control</b><span>Two-day shelf life means baking to order. Waste is capped at 2% in the plan.</span></div>
+          <div class="dk-pillar dk-r" style="--i:8"><svg class="dk-ic"><use href="#i-grain"/></svg><b>Nothing thrown away</b><span>Safe-reject injera is dried and sold as Dirqosh in 400 g packs.</span></div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>No supply contract.</b> All teff is bought on the spot market; no farmer, union or wholesaler agreement exists yet.</li>
+            <li><b>Not yet supplied:</b> storage capacity in kilograms, incoming grain tests, delivery lead time, and the plan if teff rises 30%.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07 · SALES ================= -->
+    <section class="dk-slide dk-dark" id="dk-7" data-dk-no="07" data-dk-name="Sales &amp; distribution">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">07</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">From a prospect list to standing orders</div>
+            <h2 class="dk-title" data-en="Sales, marketing &amp; distribution" data-am="ሽያጭ፣ ግብይትና ስርጭት">Sales, marketing &amp; distribution</h2>
+            <div class="dk-am">ሽያጭ፣ ግብይትና ስርጭት</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g3">
+          <div class="dk-card dk-r" style="--i:2">
+            <div class="dk-lab">B2B: how a contract is won</div>
+            <div class="dk-funnel dk-mt-s">
+              <div class="dk-fun on"><span><b>Prospects registered</b>Hotels, restaurants, cafés, shops</span><strong data-dk="prospects"></strong></div>
+              <div class="dk-fun"><span><b>Sample visit</b>Injera, company profile, a specimen receipt</span><strong>0</strong></div>
+              <div class="dk-fun"><span><b>Trial order</b>One week of supply</span><strong>0</strong></div>
+              <div class="dk-fun"><span><b>Standing daily order</b></span><strong>0</strong></div>
+            </div>
+            <div class="dk-sub">The list is built. The selling has not started — it needs samples, stock and delivery, which is what the first tranche pays for.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span><button type="button" class="dk-src" data-go="customers">Prospects</button></div>
+          </div>
+          <div class="dk-card dk-r" style="--i:3">
+            <div class="dk-lab">Brand &amp; marketing</div>
+            <ul class="dk-list dk-mt-s">
+              <li><b>One promise:</b> “The way injera should taste.” 100% teff, on a printed label.</li>
+              <li><b>Digital agencies:</b> ETB <span data-dk="mktMonthly"></span> a month, all channels.</li>
+              <li><b>Audience so far:</b> <span data-dk="followers"></span> TikTok followers.</li>
+              <li><b>Production film</b> in edit; it becomes the main sales tool.</li>
+              <li><b>Retail:</b> the 4-piece Sup pack for supermarkets, the 12-piece Family pack for homes.</li>
+            </ul>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span><button type="button" class="dk-src" data-go="videos">Video</button><button type="button" class="dk-src" data-go="investment">Investment</button></div>
+          </div>
+          <div class="dk-card dk-r" style="--i:4">
+            <div class="dk-lab">Delivery · what the round buys</div>
+            <div class="dk-facts dk-mt-s">
+              <div class="dk-fact"><span><b>3 delivery bikes</b> · about <span data-dk="ordersPerDay"></span> orders a day</span><b>ETB&nbsp;<span data-dk="bikesCost"></span></b></div>
+              <div class="dk-fact"><span>Replaces paid couriers at ETB 50–100 a drop</span><b>saves ETB&nbsp;<span data-dk="bikeSave"></span> a&nbsp;month</b></div>
+              <div class="dk-fact"><span><b>Electric cargo three-wheeler</b> for bulk HoReCa loads</span><b>ETB&nbsp;<span data-dk="threeWheel"></span></b></div>
+              <div class="dk-fact"><span>Replaces rental at ETB <span data-dk="rentalDaily"></span> a day</span><b>saves ETB&nbsp;<span data-dk="threeWheelNet"></span> a&nbsp;month</b></div>
+            </div>
+            <div class="dk-sub">Today the company owns no vehicle.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span><button type="button" class="dk-src" data-go="investment">Investment</button></div>
+          </div>
+        </div>
+        <div class="dk-grid dk-g4 dk-mt">
+          <div class="dk-pillar dk-r" style="--i:5"><svg class="dk-ic"><use href="#i-factory"/></svg><b>Factory gate</b><span>Walk-in sales to the neighbourhood. Live now.</span></div>
+          <div class="dk-pillar dk-r" style="--i:6"><svg class="dk-ic"><use href="#i-key"/></svg><b>Hotels &amp; restaurants</b><span>50-piece packs on a daily route, with a receipt.</span></div>
+          <div class="dk-pillar dk-r" style="--i:7"><svg class="dk-ic"><use href="#i-store"/></svg><b>Supermarkets</b><span>Labelled 4-piece packs on the shelf.</span></div>
+          <div class="dk-pillar dk-r" style="--i:8"><svg class="dk-ic"><use href="#i-bike"/></svg><b>Home delivery</b><span>Phone and online orders, by bike.</span></div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>No sales targets or sales headcount</b> are set. Delivery routes, time windows and radius are not yet defined.</li>
+            <li><b>Marketing spend</b> is budgeted for one month only in the investment lines.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08 · ORGANISATION ================= -->
+    <section class="dk-slide" id="dk-8" data-dk-no="08" data-dk-name="Organisation">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">08</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Who runs it</div>
+            <h2 class="dk-title" data-en="Organisation &amp; management" data-am="አደረጃጀትና አመራር">Organisation &amp; management</h2>
+            <div class="dk-am">አደረጃጀትና አመራር</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-5-7">
+          <div class="dk-stack">
+            <div class="dk-card dk-solid dk-r" style="--i:2">
+              <div class="dk-founder">
+                <div class="dk-ph"><svg class="dk-ic"><use href="#i-camera"/></svg><b>Photo</b></div>
+                <div>
+                  <div class="dk-lab">Founder &amp; general manager</div>
+                  <h3 style="font-size:clamp(22px,2.2vw,30px);font-weight:900;margin-top:6px">Nebil Jemal</h3>
+                  <ul class="dk-list dk-mt-s">
+                    <li>Engineer</li>
+                    <li>Master's degree in project management and finance</li>
+                    <li>A decade delivering construction projects</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span><button type="button" class="dk-src" data-go="team">Team</button></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:3">
+              <div class="dk-lab">Today</div>
+              <p class="dk-p dk-mt-s"><b>Founder-led.</b> The founder carries management, sales, purchasing and finance himself. The ERP shows two active production staff covering several roles each.</p>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:4">
+              <div class="dk-lab">The system behind the team</div>
+              <p class="dk-p dk-mt-s">A purpose-built ERP runs order, production, fermentation, stock, sales and finance — with job descriptions, pay grades and written procedures. It is what lets a small team issue receipts and trace every batch.</p>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual</span><button type="button" class="dk-src" data-go="videos">ERP demo</button></div>
+            </div>
+          </div>
+          <div class="dk-card dk-r" style="--i:3">
+            <div class="dk-row" style="justify-content:space-between"><div class="dk-lab">Staffing plan · one shift, 1,000 injera a day</div><div><span class="dk-val" style="font-size:26px;margin:0">ETB <span data-dk="erpLabour"></span></span><span class="dk-sub" style="margin-left:6px">a month</span></div></div>
+            <div class="dk-org dk-mt">
+              <div class="dk-org-top">General manager<small>Founder</small></div>
+              <div class="dk-org-line"></div>
+              <div class="dk-org-row"><span class="k">Production manager</span><span class="k">Sales manager</span></div>
+              <div class="dk-org-line"></div>
+              <div class="dk-org-row"><span>Teff cleaner &amp; miller</span><span>Dough mix operator</span><span>Fermentation operator</span><span>Absit &amp; second ferment</span></div>
+              <div class="dk-org-row"><span>Day-shift baker</span><span>Night-shift baker</span><span>Cleaner</span><span>Guard</span></div>
+            </div>
+            <div class="dk-grid dk-g3 dk-mt">
+              <div><div class="dk-lab">Costed roles</div><div class="dk-val" style="font-size:30px">10</div></div>
+              <div><div class="dk-lab">Labour per injera</div><div class="dk-val" style="font-size:30px"><small>ETB</small><span data-dk="erpLab"></span></div></div>
+              <div><div class="dk-lab">Bakers at <span data-dk="capNext"></span>/day</div><div class="dk-val" style="font-size:30px">1<small>per 3 pans</small></div></div>
+            </div>
+            <div class="dk-sub">Roles and rates are the ERP cost version (Draft). Individual pay is kept in the Team module, not here.</div>
+            <div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan · ERP draft</span><button type="button" class="dk-src" data-go="team">Team &amp; employees</button></div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · open items</div>
+          <ul class="dk-list">
+            <li><b>Key-person risk.</b> One person holds every commercial and financial role. A named production lead and a finance or audit arrangement are not yet confirmed.</li>
+            <li><b>Labour cost differs by source.</b> The ERP draft gives ETB <span data-dk="erpLabour"></span> a month; the portal plan uses ETB <span data-dk="labourPlan"></span>.</li>
+            <li><b>Team photographs and names</b> are withheld until supplied.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09 · FINANCIALS ================= -->
+    <section class="dk-slide dk-dark" id="dk-9" data-dk-no="09" data-dk-name="Financial plan">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">09</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">The numbers, with their conditions</div>
+            <h2 class="dk-title" data-en="Financial plan &amp; projections" data-am="የፋይናንስ እቅድና ትንበያ">Financial plan &amp; projections</h2>
+            <div class="dk-am">የፋይናንስ እቅድና ትንበያ</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-5-7">
+          <div class="dk-stack">
+            <div class="dk-card dk-r" style="--i:2">
+              <div class="dk-row" style="justify-content:space-between"><div class="dk-lab">Where ETB <span data-dk="priceWhite"></span> goes · one white-teff injera</div><span class="dk-ev dk-ev-actual">ERP cost engine · draft</span></div>
+              <div class="dk-stackbar dk-mt-s" data-dk-chart="unit"></div>
+              <div class="dk-keys" data-dk-chart="unitKeys"></div>
+              <div class="dk-sub">Full cost <b>ETB <span data-dk="erpFull"></span></b> at 1,000 a day, before packaging and delivery. The portal model — with ETB 2 added for those and fixed costs spread over <span data-dk="capNow"></span> a day — gives ETB <span data-dk="modelFull"></span>.</div>
+              <div class="dk-kfoot"><button type="button" class="dk-src" data-go="economics">Unit economics</button></div>
+            </div>
+            <div class="dk-card dk-r" style="--i:3">
+              <div class="dk-lab">Monthly run-rate</div>
+              <table class="dk-table dk-mt-s">
+                <thead><tr><th>ETB a month</th><th class="r"><span data-dk="capNow"></span>/day</th><th class="r"><span data-dk="capNext"></span>/day</th></tr></thead>
+                <tbody>
+                  <tr><td>Revenue</td><td class="r"><b data-dk="revMonthNowFull"></b></td><td class="r"><b data-dk="revMonthPlanFull"></b></td></tr>
+                  <tr><td>Materials, packing, delivery</td><td class="r" data-dk="varNow"></td><td class="r" data-dk="varPlan"></td></tr>
+                  <tr><td>Labour, rent, utilities, other</td><td class="r" data-dk="fixedMonth"></td><td class="r" data-dk="fixedMonth"></td></tr>
+                  <tr><td><b>Operating profit</b></td><td class="r"><b data-dk="ebitdaNow"></b></td><td class="r"><b data-dk="ebitdaPlan"></b></td></tr>
+                  <tr><td>Profit tax, 30%</td><td class="r" data-dk="taxNow"></td><td class="r" data-dk="taxPlan"></td></tr>
+                  <tr><td><b>Net profit</b></td><td class="r"><b data-dk="netNow"></b></td><td class="r"><b data-dk="netPlan"></b></td></tr>
+                  <tr><td>Net margin</td><td class="r" data-dk="netMarginNow"></td><td class="r" data-dk="netMarginPlan"></td></tr>
+                </tbody>
+              </table>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span><button type="button" class="dk-src" data-go="projections">Financial projection</button></div>
+            </div>
+          </div>
+          <div class="dk-stack">
+            <div class="dk-card dk-r" style="--i:2">
+              <div class="dk-row" style="justify-content:space-between"><div class="dk-lab">Net profit a month, by injera sold per day</div><span class="dk-ev dk-ev-plan">Plan</span></div>
+              <div class="dk-chart dk-mt-s" data-dk-chart="volume"></div>
+              <div class="dk-sub">Everything depends on volume sold. Below about <b><span data-dk="bePcs"></span> a day</b> the factory loses money; that is where it stands today.</div>
+            </div>
+            <div class="dk-grid dk-g3">
+              <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Payback of this round</div><div class="dk-val"><span data-dk="payback"></span><small>months</small></div><div class="dk-sub">Counted from the month <span data-dk="capNext"></span> a day is actually sold — not from today.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan · conditional</span></div></div>
+              <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Cash in hand · approx.</div><div class="dk-val"><small>ETB</small>20,000</div><div class="dk-sub">Rent is prepaid for the year. Working capital is the binding constraint.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span><button type="button" class="dk-src" data-go="investment">Investment</button></div></div>
+              <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Debt</div><div class="dk-val"><small>ETB</small>50,000</div><div class="dk-sub">One interest-free shareholder loan, due July 2027. No bank debt is recorded in the ERP.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span><button type="button" class="dk-src" data-go="financials">Financial position</button></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · what these figures do not yet include</div>
+          <ul class="dk-list">
+            <li><b>No dated forecast.</b> A three-to-five-year income statement and cash flow need an agreed sales ramp; none is approved. The table above is a run-rate at two volumes, not a forecast by year.</li>
+            <li><b>The <span data-dk="capNext"></span>/day profit is overstated</b> until second-shift labour and depreciation on the new equipment are added.</li>
+            <li><b>The ERP cost version is a Draft</b> and carries electricity at a placeholder rate. Asset values C1–C22 are still unregistered, so the balance sheet cannot be restated yet.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 3 · PEANUT ================= -->
+    <section class="dk-slide dk-alt" id="dk-peanut" data-dk-no="P3" data-dk-name="Strategic horizon · peanut">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">P3</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Strategic horizon · after two years</div>
+            <h2 class="dk-title" data-en="Peanut processing: the original mission" data-am="ስትራቴጂያዊ ምዕራፍ · ለውዝ ማቀነባበር">Peanut processing: the original mission</h2>
+            <div class="dk-am">ስትራቴጂያዊ ምዕራፍ · ለውዝ ማቀነባበር</div>
+          </div>
+          <p class="dk-lede dk-r" style="--i:2">Peanut is why the company exists and it has not been dropped. It is deliberately kept out of the injera case and out of this round, so that neither is judged on the other's numbers.</p>
+        </header>
+        <div class="dk-grid dk-g4">
+          <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Raw peanut in</div><div class="dk-val"><span data-dk="pnRaw"></span><small>kg/day</small></div><div class="dk-sub">At ETB <span data-dk="pnRawPrice"></span> a kilo, seasonal 300–500.</div></div>
+          <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Kernels out</div><div class="dk-val"><span data-dk="pnKernel"></span><small>kg/day</small></div><div class="dk-sub"><span data-dk="pnYield"></span>% shelling yield, from a published processing study.</div></div>
+          <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Sales</div><div class="dk-val"><small>ETB</small><span data-dk="pnRevMonth"></span><small>/mo</small></div><div class="dk-sub">Roasted kernels at ETB <span data-dk="pnPrice"></span> a kilo.</div></div>
+          <div class="dk-card dk-hl dk-r" style="--i:6"><div class="dk-lab">Gross profit</div><div class="dk-val dk-accent"><small>ETB</small><span data-dk="pnGpMonth"></span><small>/mo</small></div><div class="dk-sub">A thin <span data-dk="pnMargin"></span> margin on these inputs — the case needs proper scoping before any money goes in.</div></div>
+        </div>
+        <div class="dk-grid dk-g3 dk-mt">
+          <div class="dk-pillar dk-r" style="--i:7"><svg class="dk-ic"><use href="#i-nut"/></svg><b>Products in view</b><span><span data-dk="pnSkus"></span> peanut lines — roasted, unroasted, peeled, flavoured, halawa — and <span data-dk="pnSnacks"></span> nut snacks.</span></div>
+          <div class="dk-pillar dk-r" style="--i:8"><svg class="dk-ic"><use href="#i-pin"/></svg><b>Why here</b><span>The Harerge corridor eats peanuts roasted, as paste and in halawa. Published evidence exists; a market size does not.</span></div>
+          <div class="dk-pillar dk-r" style="--i:9"><svg class="dk-ic"><use href="#i-doc"/></svg><b>What is still needed</b><span>Scope, equipment quotes and an investment figure. None is costed yet.</span></div>
+        </div>
+        <div class="dk-kfoot dk-r" style="--i:10"><span class="dk-ev dk-ev-est">Estimate · not in this round</span><button type="button" class="dk-src" data-go="peanut">Peanut processing</button><button type="button" class="dk-src" data-go="feasibility">Feasibility</button></div>
+      </div>
+    </section>
+
+    <!-- ================= 10 · RISK ================= -->
+    <section class="dk-slide dk-dark" id="dk-10" data-dk-no="10" data-dk-name="Risks">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">10</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">What can go wrong, and what we do about it</div>
+            <h2 class="dk-title" data-en="Risk analysis &amp; mitigation" data-am="የስጋት ትንተናና መከላከያ">Risk analysis &amp; mitigation</h2>
+            <div class="dk-am">የስጋት ትንተናና መከላከያ</div>
+          </div>
+        </header>
+        <div class="dk-risks">
+          <div class="dk-risk dk-r" style="--i:2"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-bolt"/></svg><b>Power cuts stop baking</b></div><dl><dt>In place today</dt><dd>Wood-fired backup mitads, four spare mitads, a 3 kW generator.</dd><dt>With this round</dt><dd>Meter upgrade from 12 to 24 kW. A 20 kW generator follows in Phase 2.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:3"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-cash"/></svg><b>Cash runs out before sales arrive</b></div><dl><dt>In place today</dt><dd>About ETB 20,000 in hand. Rent prepaid for the year.</dd><dt>With this round</dt><dd>ETB <span data-dk="wc"></span> of working capital: 14 days of materials and 30 days of fixed costs.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:4"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-grain"/></svg><b>Teff price jumps</b></div><dl><dt>Exposure</dt><dd>Teff is <span data-dk="teffShare"></span> of the cost of one injera.</dd><dt>Mitigation</dt><dd>Buy 50 quintals at a time, store whole grain, move to farmer-direct supply.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:5"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-target"/></svg><b>Demand is not yet proven</b></div><dl><dt>Exposure</dt><dd>No contract is signed. Sales are about 40 a day.</dd><dt>Mitigation</dt><dd><span data-dk="prospects"></span> prospects to sample; the receipt and the purity guarantee are the opening offer. Break-even needs only <span data-dk="bePcs"></span> a day.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:6"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-clock"/></svg><b>Two-day shelf life</b></div><dl><dt>Exposure</dt><dd>Dire Dawa heat. Unsold injera is lost.</dd><dt>Mitigation</dt><dd>Bake to order, deliver the same day, dry safe rejects into Dirqosh.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:7"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-people"/></svg><b>People: one founder, new crew</b></div><dl><dt>Exposure</dt><dd>The founder holds most roles. Trained bakers can leave.</dd><dt>Mitigation</dt><dd>Written procedures, job descriptions and pay grades in the ERP; hire a production and a sales manager.</dd></dl></div>
+        </div>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · risks we must disclose to any investor</div>
+          <ul class="dk-list">
+            <li><b>Formalising has a cost.</b> Issuing receipts makes all revenue visible to the tax authority while informal competitors stay invisible. That is the price of the advantage.</li>
+            <li><b>Evidence risk.</b> The two market gaps rest on an oral, undocumented survey.</li>
+            <li><b>Not yet written:</b> a food-safety incident and recall procedure, and the conditions under which the plan would be scaled back.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11 · THE ASK ================= -->
+    <section class="dk-slide" id="dk-11" data-dk-no="11" data-dk-name="The ask">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">11</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">What we are asking for</div>
+            <h2 class="dk-title" data-en="The ask &amp; use of funds" data-am="ጥያቄያችንና የገንዘብ አጠቃቀም">The ask &amp; use of funds</h2>
+            <div class="dk-am">ጥያቄያችንና የገንዘብ አጠቃቀም</div>
+          </div>
+        </header>
+        <div class="dk-grid dk-g-5-7">
+          <div class="dk-stack">
+            <div class="dk-card dk-solid dk-r" style="--i:2">
+              <div class="dk-lab">Equity sought in this round</div>
+              <div class="dk-ask-amt dk-mt-s"><small>ETB</small><span data-dk="askTotal" data-count></span></div>
+              <div class="dk-facts dk-mt">
+                <div class="dk-fact"><span>Instrument</span><b>Equity · shares in the PLC</b></div>
+                <div class="dk-fact"><span>Price per share · this round only</span><b>ETB <span data-dk="sharePrice"></span></b></div>
+                <div class="dk-fact"><span>Shares that amount buys</span><b>≈ <span data-dk="shares"></span></b></div>
+                <div class="dk-fact"><span>Shares on offer</span><b>Not capped until the priorities are funded</b></div>
+                <div class="dk-fact"><span>Debt requested</span><b>None</b></div>
+              </div>
+              <div class="dk-sub">The price reflects today's working-capital pressure. Management expects to price later rounds higher once the factory is fully operating; that is an expectation, not a commitment.</div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span><button type="button" class="dk-src" data-go="investment">Investment required</button><button type="button" class="dk-src" data-go="dashboard">Shareholder dashboard</button></div>
+            </div>
+            <div class="dk-tranches dk-r" style="--i:3">
+              <div class="dk-tranche t1"><div class="dk-lab">First · Redline</div><div class="dk-val" style="font-size:clamp(20px,2vw,28px)"><small>ETB</small><span data-dk="rlTotal"></span></div><div class="dk-sub">Working capital, marketing, bikes, meter. If only part is raised, this comes first.</div></div>
+              <div class="dk-tranche"><div class="dk-lab">Then · Second</div><div class="dk-val" style="font-size:clamp(20px,2vw,28px)"><small>ETB</small><span data-dk="siTotal"></span></div><div class="dk-sub">Mitad tables, cargo three-wheeler, office equipment, scooter.</div></div>
+            </div>
+          </div>
+          <div class="dk-stack">
+            <div class="dk-card dk-r" style="--i:2">
+              <div class="dk-row" style="justify-content:space-between;margin-bottom:8px"><div class="dk-lab">How every birr is spent</div><span class="dk-ev dk-ev-est">Estimate · from the Investment module</span></div>
+              <div class="dk-donut"><div class="dk-chart" data-dk-chart="funds"></div><div class="dk-donut-leg" data-dk-chart="fundsLegend"></div></div>
+            </div>
+            <div class="dk-grid dk-g2">
+              <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">What it unlocks</div><ul class="dk-list dk-mt-s"><li>Capacity from <b data-dk="capNow"></b> to <b data-dk="capNext"></b> a day</li><li>Revenue run-rate up to <b>ETB <span data-dk="revMonthPlan"></span> a month</b>, if sold</li><li>Own delivery, bulk teff, a selling budget</li></ul></div>
+              <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Terms still to be set</div><ul class="dk-list dk-x dk-mt-s"><li>Dividend policy</li><li>Minimum ticket and closing date</li><li>Current shareholders and percentages</li></ul><div class="dk-kfoot"><span class="dk-ev dk-ev-pending">Pending</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="dk-grid dk-g-7-5 dk-mt dk-r" style="--i:5;align-items:center">
+          <p class="dk-close">The factory is built. The gap in the market is open. <em>What is missing is the capital to bake at scale.</em></p>
+          <div class="dk-chips" style="justify-content:flex-end"><span class="dk-chip"><svg class="dk-ic"><use href="#i-pin"/></svg>Dire Dawa, Ethiopia</span><span class="dk-chip">+251 940 434 748</span><span class="dk-chip">+251 970 880 000</span><span class="dk-chip">www.bareeda-injera.com</span></div>
+        </div>
+        <p class="dk-disc dk-mt dk-r" style="--i:6">This briefing contains plans and estimates as well as facts; each figure is labelled Actual, Plan, Estimate, Mgmt survey, Cited or Pending. Plan and Estimate figures are forward-looking, depend on sales that have not yet been made, and are not a guarantee of results. Nothing here is an offer of securities; any investment will be made only under a signed agreement.</p>
+        <div class="dk-sh dk-mt dk-r">
+          <div class="dk-sh-tag">Shareholder view · decide before this goes to investors</div>
+          <ul class="dk-list">
+            <li><b>Ownership offered.</b> The share count is computed, but the percentage it represents cannot be shown until the total shares in issue are confirmed.</li>
+            <li><b>Half-raise plan.</b> The Redline tranche is the stated priority; what is cut from the Second tranche is not yet decided.</li>
+            <li><b>Sign-off.</b> No approver or release date for this deck is recorded.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- ============ SHAREHOLDER DASHBOARD ============ -->
@@ -457,7 +1182,7 @@
     <div class="card invest-summary redline" data-section="immediate-redline" tabindex="0" role="button">
       <div class="card-head"><div><h2 data-en="1a · Redline Immediate" data-am="1ሀ · አደገኛ ፈጣን">1a · Redline Immediate</h2><p data-en="Survival: stop loss now" data-am="መትረፍ፡ ኪሳራን አሁን አቁም">Survival: stop loss now</p></div><span class="badge bad" data-en="⚠ Danger" data-am="⚠ አደገኛ">⚠ Danger</span></div>
       <div class="inv-metrics">
-        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="800 → 5,000 pcs/day" data-am="800 → 5,000 በቀን">800 → 5,000 pcs/day</div></div>
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="800 → 2,400 pcs/day (target)" data-am="800 → 2,400 በቀን (ኢላማ)">800 → 2,400 pcs/day (target)</div></div>
         <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v" id="rlCostSaved">—</div><div class="n" data-en="delivery &amp; meter enablers" data-am="የማድረሻና የሜትር አቅም">delivery &amp; meter enablers</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="rlInvest">—</div><div class="n" data-en="WC, marketing, bikes, meter" data-am="የሥራ ካፒታል፣ ግብይት፣ ሳይክል፣ ሜትር">WC, marketing, bikes, meter</div></div>
         <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
@@ -467,7 +1192,7 @@
     <div class="card invest-summary secondline" data-section="immediate-second" tabindex="0" role="button">
       <div class="card-head"><div><h2 data-en="1b · Second Immediate" data-am="1ለ · ሁለተኛ ፈጣን">1b · Second Immediate</h2><p data-en="After survival is secured" data-am="መትረፍ ከተጠናቀቀ በኋላ">After survival is secured</p></div><span class="badge warn" data-en="⚠ Priority 2" data-am="⚠ ቅድሚያ 2">⚠ Priority 2</span></div>
       <div class="inv-metrics">
-        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="siAddSales">—</div><div class="n" data-en="enabled by mitads" data-am="በሚጣዶች የሚኖር">enabled by mitads</div></div>
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="siAddSales">—</div><div class="n" data-en="800 → 5,000 pcs/day (with mitads)" data-am="800 → 5,000 በቀን (በሚጣዶች)">800 → 5,000 pcs/day (with mitads)</div></div>
         <div class="inv-metric"><div class="k" data-en="Products gained / day" data-am="የተጨመሩ ምርቶች / ቀን">Products gained / day</div><div class="v" id="siProdGain">—</div><div class="n" data-en="from extra mitads" data-am="ከተጨማሪ ሚጣዶች">from extra mitads</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="siInvest">—</div><div class="n" data-en="mitads, office, scooter, three-wheel?" data-am="ሚጣዶች፣ ቢሮ፣ ስኩተር፣ ሶስት ጎማ?">mitads, office, scooter, three-wheel?</div></div>
         <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="siPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
@@ -890,5 +1615,6 @@
 </div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/overview.js"></script>
 </body>
 </html>

@@ -103,6 +103,8 @@
     closeMenu();
   }
   window.go = go;
+  /* The overview deck (overview.js) reads its investment totals from the same model. */
+  window.BAREEDA_INV = function () { return invModel(); };
 
   function applyLang(lang) {
     var isAm = lang === 'am';
@@ -397,55 +399,61 @@
     var shiftHours = E.shiftHours || 8;
     var hours = shifts * shiftHours;
     var pcsPerMitad = pcsPerHour * hours;
-    var target = E.plan5000Daily || 5000;
     var current = E.currentDaily || 800;
     var currentMitads = E.mitadsAvailable || 6;
-    var mitadsNeeded = Math.ceil(target / pcsPerMitad);
-    var addMitads = Math.max(0, mitadsNeeded - currentMitads); // additional mitad pans/units
     var pansPerTable = I.pansPerTable || 3;
-    var addTables = Math.ceil(addMitads / pansPerTable);
     var price = E.whitePricePerPiece || 42;
-    var addSalesDay = (target - current) * price;
-    var addSalesMonth = addSalesDay * 30;
-    // Redline: WC + marketing + bikes + meter upgrade
+    // 1a Redline: target 2400/day
+    var targetRl = 2400;
+    var addSalesDayRl = (targetRl - current) * price;
+    var addSalesMonthRl = addSalesDayRl * 30;
+    var mitadsNeededRl = Math.ceil(targetRl / pcsPerMitad);
+    var addMitadsRl = Math.max(0, mitadsNeededRl - currentMitads);
+    var addTablesRl = Math.ceil(addMitadsRl / pansPerTable);
+    // 1b Second: target 5000/day (separately from current available)
+    var targetSi = 5000;
+    var addSalesDaySi = (targetSi - current) * price;
+    var addSalesMonthSi = addSalesDaySi * 30;
+    var mitadsNeededSi = Math.ceil(targetSi / pcsPerMitad);
+    var addMitadsSi = Math.max(0, mitadsNeededSi - currentMitads);
+    var addTablesSi = Math.ceil(addMitadsSi / pansPerTable);
+    // Redline costs
     var rlLines = (I.workingCapital || 0) + (I.marketingMonthly || 0) + (I.bikesCost || 0) + (I.meterUpgrade || 0);
     var rlContingency = rlLines * (I.contingency || 0.03);
     var rlTotal = rlLines + rlContingency;
-    // Second: mitad tables + desktop/printer + scooter + three-wheel purchase
-    var siLines = addTables * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
-    var siContingency = (addTables * (I.mitadCost || 60000)) * (I.contingency || 0.03);
-    var siTotal = siLines + siContingency + (I.threeWheelPurchase || 0); // three-wheel purchase moved to second (pending decision) but shown as PENDING cost note
-    var costSavedLow = (I.bikeNetLow || 0); // bikes savings; three-wheel rental avoided not the same as purchase
+    // Second costs (for 5000 target)
+    var siLines = addTablesSi * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
+    var siContingency = (addTablesSi * (I.mitadCost || 60000)) * (I.contingency || 0.03);
+    var siTotal = siLines + siContingency + (I.threeWheelPurchase || 0);
+    var costSavedLow = (I.bikeNetLow || 0);
     var costSavedHigh = (I.bikeNetHigh || 0);
-    var scenarios = [16, 18, 20].map(function (h) {
-      var pm = pcsPerHour * h;
-      var need = Math.ceil(target / pm);
-      return { hours: h, pcs: pm, mitads: need, add: Math.max(0, need - currentMitads) };
-    });
+    var scenariosSi = [16,18,20].map(function(h){ var pm=pcsPerHour*h; var need=Math.ceil(targetSi/pm); return {hours:h,pcs:pm,mitads:need,add:Math.max(0,need-currentMitads)}; });
     var incNet = (E.planNetMonthly || 0) - (E.currentNetMonthly || 0);
     var paybackRl = incNet > 0 ? rlTotal / incNet : null;
     var paybackSi = incNet > 0 ? siTotal / incNet : null;
-    return { bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, target: target,
-      current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads, addTables: addTables, pansPerTable: pansPerTable,
-      price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth,
+    return {
+      bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, current: current, currentMitads: currentMitads, pansPerTable: pansPerTable, price: price,
+      targetRl: targetRl, addSalesDayRl: addSalesDayRl, addSalesMonthRl: addSalesMonthRl, mitadsNeededRl: mitadsNeededRl, addMitadsRl: addMitadsRl, addTablesRl: addTablesRl,
+      targetSi: targetSi, addSalesDaySi: addSalesDaySi, addSalesMonthSi: addSalesMonthSi, mitadsNeededSi: mitadsNeededSi, addMitadsSi: addMitadsSi, addTablesSi: addTablesSi, scenariosSi: scenariosSi,
       rlLines: rlLines, rlContingency: rlContingency, rlTotal: rlTotal,
       siLines: siLines, siContingency: siContingency, siTotal: siTotal,
       costSavedLow: costSavedLow, costSavedHigh: costSavedHigh,
-      scenarios: scenarios, incNet: incNet, paybackRl: paybackRl, paybackSi: paybackSi };
+      paybackRl: paybackRl, paybackSi: paybackSi
+    };
   }
 
   function renderInvestment() {
     var m = invModel();
     var totalAll = m.rlTotal + m.siTotal;
     setText('#investmentTotalChip', money(totalAll));
-    // Redline
-    setText('#rlAddSales', money(m.addSalesMonth));
+    // Redline (target 2400)
+    setText('#rlAddSales', money(m.addSalesMonthRl));
     setText('#rlCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
     setText('#rlInvest', money(m.rlTotal));
     setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
-    // Second
-    setText('#siAddSales', money(m.addSalesMonth));
-    setText('#siProdGain', '+' + fmt(m.target - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
+    // Second (target 5000)
+    setText('#siAddSales', money(m.addSalesMonthSi));
+    setText('#siProdGain', '+' + fmt(m.targetSi - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
     setText('#siInvest', money(m.siTotal));
     setText('#siPayback', m.paybackSi ? m.paybackSi.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
     setText('#sixProdGain', plannedSixCount() + (am() ? ' መስመሮች' : ' lines'));
@@ -519,9 +527,9 @@
     var heads = am()
       ? ['አሠራር', 'ሰዓት/ቀን', 'እንጀራ/ሚጣድ/ቀን', 'የሚያስፈልጉ ሚጣዶች', 'ተጨማሪ ሚጣዶች', 'ጋጋሪዎች/ፈረቃ']
       : ['Pattern', 'Hours/day', 'Injera per mitad/day', 'Mitads needed', 'Additional mitads', 'Bakers per shift'];
-    var rows = m.scenarios.map(function (sc, i) {
-      var mitads = Math.ceil(m.target / sc.pcs);
-      var add = Math.max(0, mitads - m.currentMitads);
+    var rows = (m.scenariosSi || []).map(function (sc, i) {
+      var mitads = sc.mitads;
+      var add = sc.add;
       var bakers = Math.ceil(mitads / 3);
       var label = i === 0 ? (am() ? 'ቀን + ሌሊት (መሠረታዊ)' : 'Day + night (base)')
         : (am() ? 'ቀን + ሌሊት + ' + (sc.hours - 16) + 'ሰ ትርፍ ሰዓት' : 'Day + night + ' + (sc.hours - 16) + 'h overtime');
@@ -644,13 +652,13 @@
     if (siCards) {
       siCards.innerHTML = '';
       siCards.appendChild(lcCard({
-        title: 'Additional mitad tables × ' + m.addTables + ' (adds ' + m.addMitads + ' baking pans)',
-        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛዎች × ' + m.addTables + ' (' + m.addMitads + ' ፓን ይጨምራል)',
-        cost: money(m.addTables * (I.mitadCost || 60000)),
-        necessity: 'Second Immediate: reach 5,000 pcs/day. Machine model needs ' + m.mitadsNeeded + ' pans total on 16h (day+night); you have ' + m.currentMitads + ' pans now (2 tables) — so +' + m.addMitads + ' pans = +' + m.addTables + ' tables (3 pans each, Amahara 60,000 ETB/table). Current 800/day is below machine capacity due to operations.',
-        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per pan; 1 baker per 3 pans; see 16/18/20h scenarios.',
+        title: 'Additional mitad tables × ' + m.addTablesSi + ' (adds ' + m.addMitadsSi + ' baking pans)',
+        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛዎች × ' + m.addTablesSi + ' (' + m.addMitadsSi + ' ፓን ይጨምራል)',
+        cost: money(m.addTablesSi * (I.mitadCost || 60000)),
+        necessity: 'Second Immediate: reach 5,000 pcs/day (from 800/day). Model needs ' + m.mitadsNeededSi + ' pans total on 16h (day+night); have ' + m.currentMitads + ' pans now — +' + m.addMitadsSi + ' pans = +' + m.addTablesSi + ' tables (3 pans each, 60,000 ETB/table).',
+        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per pan; 1 baker per 3 pans; see 16/18/20h scenarios for 5,000/day.',
         saving: 'Fixed cost per piece falls as volume rises (model).',
-        impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece.',
+        impact: '+' + fmt(m.targetSi - m.current) + ' pcs/day → +' + fmt(m.addSalesDaySi) + ' ETB/day → +' + fmt(m.addSalesMonthSi) + ' ETB/month at ' + m.price + ' ETB/piece.',
         badges: [{ text: am() ? 'ሁለተኛ' : 'Second', cls: 'warn' }]
       }));
       siCards.appendChild(lcCard({
@@ -688,7 +696,7 @@
     if (siCat) {
       siCat.innerHTML = '';
       siCat.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
-        { label: 'Mitad tables × ' + m.addTables + ' (+' + m.addMitads + ' pans)', cost: money(m.addTables * (I.mitadCost || 60000)), value: m.addTables * (I.mitadCost || 60000) }
+        { label: 'Mitad tables × ' + m.addTablesSi + ' (+' + m.addMitadsSi + ' pans)', cost: money(m.addTablesSi * (I.mitadCost || 60000)), value: m.addTablesSi * (I.mitadCost || 60000) }
       ]}));
       siCat.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
         { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter || 100000), value: I.officeDesktopPrinter || 100000 },

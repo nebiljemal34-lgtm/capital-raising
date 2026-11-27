@@ -29,6 +29,9 @@ def data_uri(path):
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 css = open(os.path.join(ROOT, 'assets', 'styles.css'), encoding='utf-8').read()
+# The overview investor deck ships as its own stylesheet and script.
+css += '\n' + open(os.path.join(ROOT, 'assets', 'overview.css'), encoding='utf-8').read()
+html = html.replace('\n<link rel="stylesheet" href="assets/overview.css">', '')
 for folder in ('fonts', 'img'):
     d = os.path.join(ROOT, 'assets', folder)
     if not os.path.isdir(d):
@@ -46,6 +49,8 @@ for name in ('data.js', 'app.js'):
     js += open(os.path.join(ROOT, 'assets', name), encoding='utf-8').read() + '\n'
 html = html.replace('<script src="assets/data.js"></script>\n<script src="assets/app.js"></script>',
                     '<script>\n%s\n</script>' % js)
+deck_js = open(os.path.join(ROOT, 'assets', 'overview.js'), encoding='utf-8').read()
+html = html.replace('<script src="assets/overview.js"></script>', '<script>\n%s\n</script>' % deck_js)
 
 for rel in set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html)):
     p = os.path.join(ROOT, rel.replace('/', os.sep))

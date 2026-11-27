@@ -81,7 +81,7 @@ window.BAREEDA_DATA = {
     "bakersPerMitadGroup": 3,
     "shiftsPerDay": 2,
     "shiftHours": 8,
-    "currentDaily": 1200,
+    "currentDaily": 800,
     "whitePricePerPiece": 42,
     "redPricePerPiece": 40
   },
