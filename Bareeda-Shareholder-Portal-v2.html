@@ -337,6 +337,63 @@ td.b{font-weight:600}
 .machine-upload input{display:none}
 .machine-card .shot .name-only{font-family:var(--font-display);letter-spacing:.08em;font-size:10px;color:var(--danger);background:var(--danger-soft);border-radius:6px;padding:5px 8px;margin:8px;text-align:center}
 
+
+/* ---------- investment summary + detail ---------- */
+.model-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--card);margin-bottom:16px}
+.model-table{width:100%;border-collapse:collapse;min-width:560px}
+.model-table th,.model-table td{padding:9px 12px;text-align:right;font-size:11.5px;border-bottom:1px solid var(--border);white-space:nowrap}
+.model-table th{font-family:var(--font-display);letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;color:var(--muted);background:#f7f0e2}
+.model-table th:first-child,.model-table td:first-child{text-align:left;font-weight:800;color:var(--navy-800)}
+.model-table tr.base td{background:rgba(186,144,37,.09);font-weight:800}
+.model-table tr:last-child td{border-bottom:none}
+
+.invest-summary{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;border:1px solid var(--border)}
+.invest-summary:hover,.invest-summary:focus{transform:translateY(-4px);box-shadow:0 20px 38px -14px rgba(11,37,55,.42),0 5px 12px rgba(11,37,55,.14);border-color:var(--gold)}
+.invest-summary .inv-open{margin-top:14px;font-weight:800;color:var(--gold-deep);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.inv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.inv-metric{border-top:1px solid var(--border);padding-top:9px;min-width:0}
+.inv-metric .k{font-family:var(--font-display);letter-spacing:.09em;font-size:9px;text-transform:uppercase;color:var(--muted)}
+.inv-metric .v{font-size:17px;font-weight:800;color:var(--navy-800);margin-top:3px;line-height:1.15;overflow-wrap:anywhere}
+.inv-metric .v.pending{font-size:12px;color:var(--danger);font-weight:800}
+.inv-metric .n{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.inv-metric:first-child,.inv-metric:nth-child(2){border-top:none;padding-top:0}
+
+.nav-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.nav-tabs button{border:1px solid var(--border);background:#f7f0e2;color:var(--navy-700);border-radius:9px;padding:9px 15px;font-size:11.5px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+.nav-tabs button.on{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
+
+.inv-subhead{font-family:var(--font-display);letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--gold-deep);margin:26px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+
+.lines-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.lines-list{grid-template-columns:1fr}}
+.line-card{border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:0 12px 26px -14px rgba(11,37,55,.34),0 3px 8px rgba(11,37,55,.08);padding:16px;min-width:0}
+.line-card .lc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.line-card h4{font-family:var(--font-ui);font-weight:800;font-size:15.5px;color:var(--navy-800);margin:0;line-height:1.25}
+.line-card .lc-cost{font-weight:800;color:var(--gold-deep);font-size:14px;white-space:nowrap}
+.line-card .lc-am{font-family:var(--font-am);font-size:11.5px;color:var(--gold-700);margin-top:2px}
+.line-card .lc-rows{margin-top:12px;display:grid;gap:9px}
+.line-card .lc-row{border-top:1px solid var(--border);padding-top:8px}
+.line-card .lc-row .k{font-family:var(--font-display);letter-spacing:.1em;font-size:9px;text-transform:uppercase;color:var(--muted)}
+.line-card .lc-row .t{font-size:12px;color:var(--navy-800);margin-top:3px;line-height:1.42}
+.line-card .lc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.cat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cat-grid{grid-template-columns:1fr}}
+.cat-card{border:1px solid var(--border);border-radius:14px;background:#fbf7ee;padding:15px;min-width:0}
+.cat-card h4{font-family:var(--font-ui);font-weight:800;font-size:14px;color:var(--navy-800);margin:0 0 3px}
+.cat-card .cat-am{font-family:var(--font-am);font-size:11px;color:var(--gold-700);margin-bottom:9px}
+.cat-card .cat-line{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--navy-800);border-top:1px solid var(--border);padding:6px 0}
+.cat-card .cat-line b{white-space:nowrap}
+.cat-card .cat-total{display:flex;justify-content:space-between;font-weight:800;color:var(--gold-deep);border-top:2px solid var(--gold);margin-top:4px;padding-top:7px;font-size:12px}
+
+.q-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.q-groups{grid-template-columns:1fr}}
+.q-group{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:15px}
+.q-group h4{font-family:var(--font-display);letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--gold-deep);margin:0 0 8px}
+.q-group ol{margin:0;padding-left:18px}
+.q-group li{font-size:11.5px;color:var(--navy-800);line-height:1.45;margin-bottom:6px}
+
 /* ---------- video reference & ERP demo cards ---------- */
 .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .video-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow);min-width:0}
@@ -470,6 +527,19 @@ td.b{font-weight:600}
   body.print-all .demo-app{min-height:0}
   body.print-all .table-wrap,body.print-all .demo-table-wrap{max-height:none!important;height:auto!important;overflow:visible!important}
   body.print-all .tabs{display:none!important}
+  body.print-all .inv-panel{display:block!important}
+  .invest-summary{transform:none!important;box-shadow:none!important;break-inside:avoid}
+  .line-card,.cat-card,.q-group,.model-wrap,.model-table{break-inside:avoid;box-shadow:none!important}
+  body.print-all #investment{break-before:page}
+  body.print-all #investment .grid.g3{grid-template-columns:1fr;gap:6mm;break-inside:avoid}
+  body.print-all #investment .inv-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body.print-all #investment .inv-metric{border-top:none;padding-top:0}
+  body.print-all #investment-detail{break-before:page}
+  body.print-all #investment-detail .page-head{break-after:avoid}
+  body.print-all #investment-detail .nav-tabs{break-after:avoid}
+  body.print-all #investment-detail .inv-panel + .inv-panel{break-before:page}
+  .model-wrap{overflow:visible!important}
+  .model-table{min-width:0}
   .card,.kpi,.bcard,.prod-card,.machine-card{break-inside:avoid;box-shadow:none!important}
   .machine-card .shot{height:32mm!important}
   table{font-size:8pt;min-width:0}
@@ -916,226 +986,99 @@ td.b{font-weight:600}
   </section>
 
   <!-- ============ INVESTMENT ============ -->
-  <section class="page" id="investment">
-    <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Actual computation · three priorities" data-am="እውነተኛ ስሌት · ሶስት ቅድሚያዎች">Actual computation · three priorities</span></div>
-      <h1 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h1><div class="am-title">የሚያስፈልገው ኢንቨስትመንት</div>
-      <div class="sub" data-en="The ETB 12.0M figure is withdrawn. Immediate lines are costed with quantity, unit cost, upfront timing and the saving each creates; 3% contingency is applied." data-am="የ12.0 ሚሊዮን ብር ቁጥር ተሰርዟል። ፈጣን መስመሮች በብዛት፣ በአንድ ዋጋ፣ በአስቀድሞ ጊዜና በሚያስገኙት ቁጠባ ተሰልተዋል፤ 3% ድንገተኛ ተጨምሯል።">The ETB 12.0M figure is withdrawn. Immediate lines are costed with quantity, unit cost, upfront timing and the saving each creates; 3% contingency is applied.</div></div>
-      <div class="head-tools"><span class="chip est"><span class="d"></span><span id="investmentTotalChip">—</span></span></div>
+<section class="page" id="investment">
+  <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Actual computation · three priorities" data-am="እውነተኛ ስሌት · ሶስት ቅድሚያዎች">Actual computation · three priorities</span></div>
+    <h1 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h1><div class="am-title">የሚያስፈልገው ኢንቨስትመንት</div>
+    <div class="sub" data-en="Each card shows the payoff of investing: additional sales, cost saved, products gained, investment and payback. Open a card for line-by-line detail and the 40-question scope." data-am="እያንዳንዱ ካርድ የኢንቨስትመንቱን ጥቅም ያሳያል፦ ተጨማሪ ሽያጭ፣ የተቀጠረ ወጪ፣ የተጨመሩ ምርቶች፣ ኢንቨስትመንትና የወጪ መመለሻ። ዝርዝሩንና 40 ጥያቄዎችን ለማየት ካርዱን ይክፈቱ።">Each card shows the payoff of investing: additional sales, cost saved, products gained, investment and payback. Open a card for line-by-line detail and the 40-question scope.</div></div>
+    <div class="head-tools"><span class="chip est"><span class="d"></span><span id="investmentTotalChip">—</span></span></div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card invest-summary" data-section="immediate" tabindex="0" role="button">
+      <div class="card-head"><div><h2 data-en="1 · Immediate" data-am="1 · ፈጣን">1 · Immediate</h2><p data-en="Injera production only" data-am="የእንጀራ ምርት ብቻ">Injera production only</p></div><span class="badge bad" data-en="Priority 1" data-am="ቅድሚያ 1">Priority 1</span></div>
+      <div class="inv-metrics">
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="imAddSales">—</div><div class="n" data-en="1,200 → 5,000 pcs/day" data-am="1,200 → 5,000 በቀን">1,200 → 5,000 pcs/day</div></div>
+        <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v" id="imCostSaved">—</div><div class="n" data-en="logistics avoided; fixed cost/piece 5.17 → 1.24" data-am="የማድረሻ ወጪ ቁጠባ፤ ቋሚ ወጪ/እንጀራ 5.17 → 1.24">logistics avoided; fixed cost/piece 5.17 → 1.24</div></div>
+        <div class="inv-metric"><div class="k" data-en="Products gained / day" data-am="የተጨመሩ ምርቶች / ቀን">Products gained / day</div><div class="v" id="imProdGain">—</div><div class="n" data-en="incremental injera pieces" data-am="ተጨማሪ እንጀራ ቁራጮች">incremental injera pieces</div></div>
+        <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="imInvest">—</div><div class="n" data-en="6 additional mitads included" data-am="6 ተጨማሪ ሚጣዶች ተካተዋል">6 additional mitads included</div></div>
+        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="imPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
+      </div>
+      <div class="inv-open" data-en="Open detail →" data-am="ዝርዝር ክፈት →">Open detail →</div>
     </div>
-    <div class="grid g3">
-      <div class="card invest-card" data-section="immediate" data-en="1 · Immediate" data-am="1 · ፈጣን" onclick="navigateInvestmentDetail('immediate')"><div class="card-head"><div><h2>1 · Immediate</h2><p>Injera production only</p></div><span class="badge bad" data-en="Priority 1" data-am="ቅድሚያ 1">Priority 1</span></div>
-        <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th data-en="Qty × unit" data-am="ብዛት × አንድ ዋጋ">Qty × unit</th><th class="r" data-en="Unit cost" data-am="የአንዱ ዋጋ">Unit cost</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th data-en="Timing" data-am="ጊዜ">Timing</th><th data-en="Saving / logic" data-am="ቁጠባ / ምክንያት">Saving / logic</th></tr></thead><tbody id="investImmediate"></tbody></table></div>
-        <div class="note mt"><b data-en="Bikes:" data-am="ሞተር ሳይክሎች፡">Bikes:</b> <span id="bikeSaving">—</span> <span data-en="(100 orders/day × 50–100 ETB, less 3 riders × 6,000)." data-am="(100 ትዕዛዝ/ቀን × 50–100 ብር፣ ለ3 አሽከርካሪዎች 6,000 ብር ጨምሮ)">(100 orders/day × 50–100 ETB, less 3 riders × 6,000).</span><br><b data-en="Three-wheel:" data-am="ባለሶስት ጎማ፡">Three-wheel:</b> <span id="threeWheelSaving">—</span> <span data-en="net of 20/day electricity and 8,000/month driver; payback" data-am="20/ቀን ኤሌክትሪክና 8,000/ወር አሽከርካሪ ጨምሮ፤ ዋጋ መመለሻ">net of 20/day electricity and 8,000/month driver; payback</span> <span id="threeWheelPayback">—</span>. <span id="threeWheelResale">—</span> / 10 years.<br><b data-en="Recurring monthly cash:" data-am="ወርሃዊ ተደጋጋሚ ገንዘብ፡">Recurring monthly cash:</b> <span id="recurringMonthly">—</span></div>
+
+    <div class="card invest-summary" data-section="six" tabindex="0" role="button">
+      <div class="card-head"><div><h2 data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ">2 · After 6 months</h2><p data-en="Dabo · Baltena · breads · dried fruit" data-am="ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ">Dabo · Baltena · breads · dried fruit</p></div><span class="badge warn" data-en="Priority 2" data-am="ቅድሚያ 2">Priority 2</span></div>
+      <div class="inv-metrics">
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="no volumes supplied yet" data-am="መጠን አልተሰጠም">no volumes supplied yet</div></div>
+        <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="equipment & packing not quoted" data-am="መሣሪያና ማሸጊያ ያልተጠቀሰ">equipment &amp; packing not quoted</div></div>
+        <div class="inv-metric"><div class="k" data-en="Products gained" data-am="የተጨመሩ ምርቶች">Products gained</div><div class="v" id="sixProdGain">—</div><div class="n" data-en="planned product lines" data-am="የታቀዱ የምርት መስመሮች">planned product lines</div></div>
+        <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="line costs not supplied" data-am="የመስመር ወጪ አልተሰጠም">line costs not supplied</div></div>
+        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v pending" data-en="—" data-am="—">—</div><div class="n" data-en="after quotes" data-am="ከዋጋ በኋላ">after quotes</div></div>
       </div>
-      <div class="card invest-card" data-section="six" data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ" onclick="navigateInvestmentDetail('six')"><div class="card-head"><div><h2>2 · After 6 months</h2><p>Dabo · Baltena · breads · dried fruit</p></div><span class="badge warn" data-en="Priority 2" data-am="ቅድሚያ 2">Priority 2</span></div>
-        <div class="table-wrap"><table><thead><tr><th data-en="Line" data-am="መስመር">Line</th><th class="r" data-en="Cost" data-am="ዋጋ">Cost</th><th class="r" data-en="Saving" data-am="ቁጠባ">Saving</th></tr></thead><tbody>
-          <tr><td data-en="Cultural bread equipment" data-am="የባህላዊ ዳቦ መሣሪያ">Cultural bread equipment</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr><td data-en="Baltena packing & labelling" data-am="የባልቲና ማሸጊያና መለያ">Baltena packing &amp; labelling</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr><td data-en="Dried fruit sourcing & packing" data-am="የደረቅ ፍራፍሬ ግዥና ማሸጊያ">Dried fruit sourcing &amp; packing</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr><td data-en="Working capital" data-am="የሥራ ካፒታል">Working capital</td><td class="r">—</td><td class="r">—</td></tr>
-          <tr class="total"><td data-en="Total" data-am="ጠቅላላ">Total</td><td class="r">—</td><td class="r">—</td></tr>
-        </tbody></table></div>
-      </div>
-      <div class="card invest-card" data-section="strategic" data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ" onclick="navigateInvestmentDetail('strategic')"><div class="card-head"><div><h2>3 · Strategic</h2><p>Peanut · after 2 years · own final tab</p></div><span class="badge info" data-en="Priority 3" data-am="ቅድሚያ 3">Priority 3</span></div>
-        <div class="ph" style="border-color:rgba(198,183,155,.5);min-height:230px"><span class="ph-label" data-en="Full peanut investment case lives on its own tab" data-am="ሙሉ የለውዝ ኢንቨስትመንት ጉዳይ በራሱ ትርፍ ውስጥ ነው">Full peanut investment case lives on its own tab</span><div class="note" style="color:#9fb2bb" data-en="140-question scope first" data-am="መጀመሪያ 140 ጥያቄዎች">140-question scope first</div></div>
-        <button class="btn ghost mt" data-go="peanut" data-en="Open peanut tab →" data-am="የለውዝ ትርፍ ክፈት →">Open peanut tab →</button>
-      </div>
+      <div class="inv-open" data-en="Open detail →" data-am="ዝርዝር ክፈት →">Open detail →</div>
     </div>
-    <!-- ============ INVESTMENT DETAIL PAGES ============ -->
+
+    <div class="card invest-summary" data-section="strategic" tabindex="0" role="button">
+      <div class="card-head"><div><h2 data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ">3 · Strategic</h2><p data-en="Peanut · after 2 years · own final tab" data-am="ለውዝ · ከ2 ዓመት በኋላ · የራሱ የመጨረሻ ትርፍ">Peanut · after 2 years · own final tab</p></div><span class="badge info" data-en="Priority 3" data-am="ቅድሚያ 3">Priority 3</span></div>
+      <div class="inv-metrics">
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="estimate model on Peanut tab" data-am="የግምት ሞዴል በለውዝ ትርፍ">estimate model on Peanut tab</div></div>
+        <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="equipment not quoted" data-am="መሣሪያ ያልተጠቀሰ">equipment not quoted</div></div>
+        <div class="inv-metric"><div class="k" data-en="Products gained" data-am="የተጨመሩ ምርቶች">Products gained</div><div class="v" id="stProdGain">—</div><div class="n" data-en="5 peanut SKUs + 11 nut snacks" data-am="5 የለውዝ SKU + 11 የለውዝ መክሰስ">5 peanut SKUs + 11 nut snacks</div></div>
+        <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v pending" data-en="PENDING — quote required" data-am="ይጠበቃል — ዋጋ ያስፈልጋል">PENDING — quote required</div><div class="n" data-en="140-question scope first" data-am="መጀመሪያ 140 ጥያቄዎች">140-question scope first</div></div>
+        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v pending" data-en="—" data-am="—">—</div><div class="n" data-en="after quotes" data-am="ከዋጋ በኋላ">after quotes</div></div>
+      </div>
+      <div class="inv-open" data-en="Open detail →" data-am="ዝርዝር ክፈት →">Open detail →</div>
+    </div>
+  </div>
+
+  <div class="card mt"><div class="callout"><div class="ci">i</div><div><b data-en="Timing: all lines upfront for now (B12 / A7)." data-am="ጊዜ፡ ሁሉም መስመሮች አሁን አስቀድመው ይከፈላሉ (B12 / A7)።">Timing: all lines upfront for now (B12 / A7).</b> <span id="erpCapitalNote" data-en="ERP software asset is already capitalised; not new cash." data-am="የERP ሶፍትዌር ንብረት በካፒታል ተመዝግቧል፤ አዲስ ገንዘብ አይደለም።">ERP software asset is already capitalised; not new cash.</span> <span id="contingencyNote">—</span></div></div></div>
+</section>
+
+<!-- ============ INVESTMENT DETAIL ============ -->
 <section class="page" id="investment-detail">
-  <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Investment detail by category" data-am="የሚያስፈልገው ኢንቨስትመንት ቁጥርና የተገናኘው ማስገናኘት">Investment detail by category</span></div>
-    <h1 data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</h1><div class="am-title">የሚያስፈልገው ኢንቨስትመንት</div></div>
-    <div class="nav-tabs">
-      <button class="on" data-nav="immediate">Immediate</button>
-      <button data-nav="six">After 6 months</button>
-      <button data-nav="strategic">Strategic</button>
-    </div>
-    <div data-panel-group>
-      <div data-panel="immediate" class="panel">
-        <div class="section-title" data-en="Immediate injera production investment"><span class="en">Immediate injera production investment</span><span class="am">የእንጀራ ገንዘብ ኢንቨስትመንት</span></div>
-        <div class="lines-list" id="immediateLines"></div>
-        <div class="question-block" id="immediateQuestions">
-  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
-  <p data-en="Answer these questions to scope the immediate investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the immediate investment</p>
-  <div class="question-list" data-en="40 questions for immediate investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
-    <ol>
-      <li data-en="What is the current daily injera production capacity?" data-am="የእንጀራ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር">What is the current daily injera production capacity?</li>
-      <li data-en="What is the target daily production capacity after investment?" data-am="በኢንቨስትመን ተለው ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር">What is the target daily production capacity after investment?</li>
-      <li data-en="How many additional mitads are needed to reach target?" data-am="በ5,000 እንጀራ/ቀን ተለው ተገትልክ ቤተሰቦች ቤተሰቦች ተለው ነበር?">How many additional mitads are needed to reach target?</li>
-      <li data-en="What is the cost per additional mitad including installation?" data-am="ተጨማሪ ቤተሰቦችን የለበላችን ቁጥር ቤተሰቦች ተገናኘው ተለምለው ቁጥር ቤተሰቦችን ተገናኘው ቁጥር">What is the cost per additional mitad including installation?</li>
-      <li data-en="What is the expected increase in daily production per additional mitad?" data-am="ተጨማሪ ቤተሰቦች በተለየ ተለምለው ተገቢ/ቀን ምልክት ቤተሰቦች ተለው ነበር?">What is the expected increase in daily production per additional mitad?</li>
-      <li data-en="What is the current per-piece revenue for white teff injera?" data-am="ነጭ ጤፍ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for white teff injera?</li>
-      <li data-en="What is the current per-piece revenue for red teff injera?" data-am="ቀይ ጤፍ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for red teff injera?</li>
-      <li data-en="What is the current per-piece revenue for family pack injera?" data-am="ቤተሰብ ጥቅሽ እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for family pack injera?</li>
-      <li data-en="What is the current per-piece revenue for HORECA injera?" data-am="ሆቴል/ምግብ ቤት እንጀራ የጦፎ ዋጋ ቤተሰቦች">What is the current per-piece revenue for HORECA injera?</li>
-      <li data-en="What is the current monthly revenue from 1,200 pcs/day?" data-am="1,200/ቀን የእንጀራ ተለምለው ተለምለው ተርሃት ተለምለው">What is the current monthly revenue from 1,200 pcs/day?</li>
-      <li data-en="What is the projected monthly revenue at 5,000 pcs/day?" data-am="5,000/ቀን የእንጀራ ተለምለው ተለምለው ተርሃት ተለምለው">What is the projected monthly revenue at 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly cost of teff procurement?" data-am="ተለምለው ተግቢ በሚያስፈልገው ቀርበት ቁጥር ተለምለው">What is the current monthly cost of teff procurement?</li>
-      <li data-en="What is the expected increase in teff purchase with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected increase in teff purchase with 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly labor cost for injera production?" data-am="ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly labor cost for injera production?</li>
-      <li data-en="What is the expected change in labor cost with increased production?" data-am="የተገለጸ ተለምለው ተገቢ ተለምለው ተለው ነበር?">What is the expected change in labor cost with increased production?</li>
-      <li data-en="What is the current monthly electricity/fuel cost?" data-am="ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity/fuel cost?</li>
-      <li data-en="What is the expected change in energy cost with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected change in energy cost with 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly rent/lease cost for production facility?" data-am="ተለምለው ደረቃ ተለምለው ተለው ነበር">What is the current monthly rent/lease cost for production facility?</li>
-      <li data-en="Is the production facility owned or rented? What is the cost implication?" data-am="ተለምለው ደረቃ ቤተሰቦች ተለው ነበር? ተለምለው ተገናኘው ቁጥር ቤተሰቦችን ተገናኘው ተለው ነበር?">Is the production facility owned or rented? What is the cost implication?</li>
-      <li data-en="What is the current monthly maintenance cost for mitads?" data-am="ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for mitads?</li>
-      <li data-en="What is the expected increase in maintenance cost with additional mitads?" data-am="ተጨማሪ ቤተሰቦችን ተለየ ተጨማሪ ተለምለው ተለው ነበር?">What is the expected increase in maintenance cost with additional mitads?</li>
-      <li data-en="What is the current monthly water cost for injera production?" data-am="ተለምለው የሚያደርገው ግንባታ ተለምለው ተለው ነበር">What is the current monthly water cost for injera production?</li>
-      <li data-en="What is the expected increase in water usage with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected increase in water usage with 5,000 pcs/day?</li>
-      <li data-en="What is the current broken/waste rate percentage?" data-am="ተለምለው ተለምለው ተለው ነበር">What is the current broken/waste rate percentage?</li>
-      <li data-en="What is the expected waste rate at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ነበር?">What is the expected waste rate at 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly packaging material cost?" data-am="ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging material cost?</li>
-      <li data-en="What packaging size will be used at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What packaging size will be used at 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly packaging cost per piece?" data-am="ተለምለው ተለምለው ተለው ቤተሰቦች ተግቢ ቁጥር ቤተሰቦች">What is the current monthly packaging cost per piece?</li>
-      <li data-en="What is the expected packaging cost increase at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ቁጥር ተገናኘው ተለው ነበር?">What is the expected packaging cost increase at 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly delivery/transport cost?" data-am="ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly delivery/transport cost?</li>
-      <li data-en="What is the expected delivery cost increase with 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ተለው ነበር?">What is the expected delivery cost increase with 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly revenue from HORECA channel?" data-am="HORECA ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from HORECA channel?</li>
-      <li data-en="What is the expected HORECA revenue at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው HORECA ተርሃት ተለው ነበር?">What is the expected HORECA revenue at 5,000 pcs/day?</li>
-      <li data-en="What is the current monthly revenue from retail channel?" data-am="ርተት ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from retail channel?</li>
-      <li data-en="What is the expected retail revenue at 5,000 pcs/day?" data-am="5,000/ቀን ተለምለው ተግቢ ተለምለው ርተት ተርሃት ተለው ነበር?">What is the expected retail revenue at 5,000 pcs/day?</li>
-    </ol>
+  <div class="page-head">
+    <div><div class="eyebrow"><span class="rule"></span><span data-en="Investment detail · line by line" data-am="የኢንቨስትመንት ዝርዝር · በመስመር">Investment detail · line by line</span></div>
+      <h1 data-en="Investment detail" data-am="የኢንቨስትመንት ዝርዝር">Investment detail</h1><div class="am-title">የኢንቨስትመንት ዝርዝር</div>
+      <div class="sub" data-en="Every investment line is a card: necessity, efficiency, cost saving and production impact. Figures are computed from system data." data-am="እያንዳንዱ የኢንቨስትመንት መስመር ካርድ ነው፦ አስፈላጊነት፣ ቅልጥፍና፣ ወጪ ቁጠባና የምርት ተጽእኖ። ቁጥሮቹ ከስርዓቱ መረጃ የተሰሉ ናቸው።">Every investment line is a card: necessity, efficiency, cost saving and production impact. Figures are computed from system data.</div></div>
+    <div class="head-tools"><button class="btn ghost" data-go="investment" data-en="← Back to investment" data-am="← ወደ ኢንቨስትመንት ተመለስ">← Back to investment</button></div>
   </div>
-      </div>
-      <div data-panel="six" class="panel" style="display:none">
-        <div class="section-title" data-en="After 6 months investment"><span class="en">After 6 months investment</span><span class="am">ከ6 ወር በኋላ ቢስጥር</span></div>
-        <div class="lines-list" id="sixLines"></div>
-        <div class="question-block" id="sixQuestions">
-  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
-  <p data-en="Answer these questions to scope the 6-month investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the 6-month investment</p>
-  <div class="question-list" data-en="40 questions for 6-month investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
-    <ol>
-      <li data-en="What cultural bread products will be introduced in the 6-month plan?" data-am="ቀጣዩ 6 ወር ምርቶች ተለው ቤተሰቦች ណ�ሽክ ቤተሰቦች ណብራቢያዎች ដែល ተለው ነበር?">What cultural bread products will be introduced in the 6-month plan?</li>
-      <li data-en="What is the current daily production capacity for dabo?" data-am="ዳቦ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for dabo?</li>
-      <li data-en="What is the current daily production capacity for baltena?" data-am="ባልቲና ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for baltena?</li>
-      <li data-en="What is the current daily production capacity for dried fruit?" data-am="ደረቅ ፍራፍሬ ተለምለው ተገቢ/ቀን የሚያስፈልገው ቁጥር ቤተሰቦች">What is the current daily production capacity for dried fruit?</li>
-      <li data-en="What is the estimated cost for cultural bread equipment?" data-am="ባህላዊ ዳቦ መሣሪያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for cultural bread equipment?</li>
-      <li data-en="What is the estimated cost for baltena packing and labelling equipment?" data-am="ባልቲና ማሸጊያና መለያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for baltena packing and labelling equipment?</li>
-      <li data-en="What is the estimated cost for dried fruit sourcing and packing equipment?" data-am="ደረቅ ፍራፍሬ ግዥና ማሸጊያ ተለው ቁጥር ቤተሰቦች">What is the estimated cost for dried fruit sourcing and packing equipment?</li>
-      <li data-en="What is the current monthly revenue from cultural bread products?" data-am="ባህላዊ ዳቦች ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from cultural bread products?</li>
-      <li data-en="What is the projected monthly revenue from dabo at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው dabo ተለው ተለው ነበር?">What is the projected monthly revenue from dabo at target volume?</li>
-      <li data-en="What is the projected monthly revenue from baltena at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው baltena ተለው ተለው ነበር?">What is the projected monthly revenue from baltena at target volume?</li>
-      <li data-en="What is the projected monthly revenue from dried fruit at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ደረቅ ፍራፍሬ ተለው ተለው ነበር?">What is the projected monthly revenue from dried fruit at target volume?</li>
-      <li data-en="What is the current monthly labor cost for 6-month product production?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly labor cost for 6-month product production?</li>
-      <li data-en="What is the expected labor cost change with increased volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected labor cost change with increased volume?</li>
-      <li data-en="What is the current monthly material cost for dabo ingredients?" data-am="ተለምለው ተግቢ ተለምለው dabo ክፍል ተለምለው ተለው ነበር">What is the current monthly material cost for dabo ingredients?</li>
-      <li data-en="What is the current monthly material cost for baltena packaging?" data-am="ተለምለው ተግቢ ተለምለው ባልቲና ማሸጊያ ተለምለው ተለው ነበር">What is the current monthly material cost for baltena packaging?</li>
-      <li data-en="What is the current monthly material cost for dried fruit packaging?" data-am="ተለምለው ተግቢ ተለምለው ደረቅ ፍራፍሬ ማሸጊያ ተለምለው ተለው ነበር">What is the current monthly material cost for dried fruit packaging?</li>
-      <li data-en="What is the current monthly rent/lease cost for 6-month production facility?" data-am="ቀጣዩ 6 ወር ተለምለው ደረቃ ተለምለው ተለው ነበር">What is the current monthly rent/lease cost for 6-month production facility?</li>
-      <li data-en="Is the 6-month production facility owned or rented? What is the cost implication?" data-am="ቀጣዩ 6 ወር ተለምለው ደረቃ ቤተሰቦች ተለው ነበር? ተለምለው ተገናኘው ቁጥር ቤተሰቦችን ተገናኘው ተለው ነበር?">Is the 6-month production facility owned or rented? What is the cost implication?</li>
-      <li data-en="What is the current monthly water cost for 6-month production?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ነበር">What is the current monthly water cost for 6-month production?</li>
-      <li data-en="What is the expected water usage increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected water usage increase with target volume?</li>
-      <li data-en="What is the current monthly electricity cost for 6-month production?" data-am="ቀጣዩ 6 ወር ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity cost for 6-month production?</li>
-      <li data-en="What is the expected electricity cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected electricity cost increase with target volume?</li>
-      <li data-en="What is the current monthly packaging cost for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging cost for 6-month products?</li>
-      <li data-en="What packaging will be used for each 6-month product?" data-am="ቀጣዩ 6 ወር ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር?">What packaging will be used for each 6-month product?</li>
-      <li data-en="What is the current monthly delivery/transport cost for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly delivery/transport cost for 6-month products?</li>
-      <li data-en="What is the expected delivery cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተቋማት ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected delivery cost increase with target volume?</li>
-      <li data-en="What is the current monthly revenue target for 6-month products?" data-am="ቀጣዩ 6 ወር ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue target for 6-month products?</li>
-      <li data-en="What is the projected monthly revenue at target volume for dabo?" data-am="ቀጣዩ ተርሃት ተለምለው dabo ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for dabo?</li>
-      <li data-en="What is the projected monthly revenue at target volume for baltena?" data-am="ቀጣዩ ተርሃት ተለምለው baltena ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for baltena?</li>
-      <li data-en="What is the projected monthly revenue at target volume for dried fruit?" data-am="ቀጣዩ ተርሃት ተለምለው ደረቅ ፍራፍሬ ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at target volume for dried fruit?</li>
-      <li data-en="What is the current broken/waste rate for 6-month products?" data-am="ቀጣዩ 6 ወር ተለምለው ተለምለው ተለው ነበር">What is the current broken/waste rate for 6-month products?</li>
-      <li data-en="What is the expected broken/waste rate at target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected broken/waste rate at target volume?</li>
-      <li data-en="What is the current monthly maintenance cost for 6-month production equipment?" data-am="ቀጣዩ 6 ወር ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for 6-month production equipment?</li>
-      <li data-en="What is the expected maintenance cost increase with target volume?" data-am="ቀጣዩ ተርሃት ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected maintenance cost increase with target volume?</li>
-    </ol>
+
+  <div class="nav-tabs" id="invDetailTabs">
+    <button class="on" data-nav="immediate" data-en="1 · Immediate" data-am="1 · ፈጣን">1 · Immediate</button>
+    <button data-nav="six" data-en="2 · After 6 months" data-am="2 · ከ6 ወር በኋላ">2 · After 6 months</button>
+    <button data-nav="strategic" data-en="3 · Strategic" data-am="3 · ስትራቴጂያዊ">3 · Strategic</button>
   </div>
-      </div>
-      <div data-panel="strategic" class="panel" style="display:none">
-        <div class="section-title" data-en="Strategic peanut investment"><span class="en">Strategic peanut investment</span><span class="am">ለውዝ ስትራቴጂያዊ ቢስጥር</span></div>
-        <div class="lines-list" id="strategicLines"></div>
-        <div class="question-block" id="strategicQuestions">
-  <h3 data-en="Scope questions" data-am="የተለያዩ ሰጥተኞች">Scope questions</h3>
-  <p data-en="Answer these questions to scope the strategic investment" data-am="ይህን እናተምረት በተለየ የሚያስፈልገው ደርተኞች">Answer these questions to scope the strategic investment</p>
-  <div class="question-list" data-en="40 questions for strategic investment scope" data-am="ተስፋ 40 ሰጥተኞች ተለይ የሚያስፈልገው ቀርበት">
-    <ol>
-      <li data-en="What peanut products will be developed in the strategic line?" data-am="ለውዝ ስትራቴጂያዊ ቢስጥር ተለው ቤተሰቦች ណብራቢያዎች ដែល ተለው ነበር?">What peanut products will be developed in the strategic line?</li>
-      <li data-en="What is the estimated cost for peanut shelling equipment (1,000 kg/day)?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut shelling equipment (1,000 kg/day)?</li>
-      <li data-en="What is the expected shelling yield percentage?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected shelling yield percentage?</li>
-      <li data-en="What is the estimated cost for peanut roasting and processing equipment?" data-am="ኦቾሎኒ ለጠቅላለት ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut roasting and processing equipment?</li>
-      <li data-en="What is the estimated cost for peanut packaging material?" data-am="ኦቾሎኒ ማሽነሪ ፎቶዎች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut packaging material?</li>
-      <li data-en="What is the estimated cost for peanut halawa production equipment?" data-am="ኦቾሎኒ ተላለፊ ተጨማሪ ቤተሰቦች ተለው ቁጥር ቤተሰቦች">What is the estimated cost for peanut halawa production equipment?</li>
-      <li data-en="What is the current market price for peanuts per kg?" data-am="ኦቾሎኒ ቁጥር ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the current market price for peanuts per kg?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for peanuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for peanuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for almonds?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for almonds?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for cashews?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for cashews?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for pistachios?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pistachios?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for walnuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for walnuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for mixed nuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for mixed nuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for hazelnuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for hazelnuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for pine nuts?" data-am="1 oz ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pine nuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for Brazil nuts?" data-am="1 oz ብራዚል ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for Brazil nuts?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for pecans?" data-am="1 oz ፔካን ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for pecans?</li>
-      <li data-en="What is the estimated retail price per 1 oz pack for macadamia nuts?" data-am="1 oz ማክዳሚያ ጥቅሽ ተለምለው ተገቢ ቁጥር ቤተሰቦች">What is the estimated retail price per 1 oz pack for macadamia nuts?</li>
-      <li data-en="What is the current monthly wholesale volume for peanuts?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly wholesale volume for peanuts?</li>
-      <li data-en="What is the projected monthly wholesale volume at 1,000 kg/day raw?" data-am="1,000 kg/ቀን ተለምለው ተግቢ ተለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly wholesale volume at 1,000 kg/day raw?</li>
-      <li data-en="What is the current monthly revenue from peanut sales?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly revenue from peanut sales?</li>
-      <li data-en="What is the projected monthly revenue at 70% yield?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly revenue at 70% yield?</li>
-      <li data-en="What is the current monthly gross profit from peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly gross profit from peanut operation?</li>
-      <li data-en="What is the projected monthly gross profit at 70% yield?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly gross profit at 70% yield?</li>
-      <li data-en="What is the current monthly shelling cost?" data-am="ኦቾሎኒ ተለምለው ተጨማሪ ተለምለው ተለው ነበር">What is the current monthly shelling cost?</li>
-      <li data-en="What is the expected shelling cost at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected shelling cost at 1,000 kg/day?</li>
-      <li data-en="What is the current monthly labor cost for peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current monthly labor cost for peanut operation?</li>
-      <li data-en="What is the expected labor cost change with increased volume?" data-am="ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected labor cost change with increased volume?</li>
-      <li data-en="What is the current monthly electricity/fuel cost for peanut processing?" data-am="ኦቾሎኒ ተርሃት ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ነበር">What is the current monthly electricity/fuel cost for peanut processing?</li>
-      <li data-en="What is the expected energy cost change at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ኤሌክትሪክ ግንባታ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected energy cost change at 1,000 kg/day?</li>
-      <li data-en="What is the current monthly peanut procurement cost?" data-am="ኦቾሎኒ ተለምለው ተለምለው ተለው ነበር">What is the current monthly peanut procurement cost?</li>
-      <li data-en="What is the projected monthly peanut procurement cost at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected monthly peanut procurement cost at 1,000 kg/day?</li>
-      <li data-en="What is the current monthly packaging cost for peanut products?" data-am="ኦቾሎኒ ተርሃት ተለምለው ማሽነሪ ፎቶዎች ተለምለው ተለው ነበር">What is the current monthly packaging cost for peanut products?</li>
-      <li data-en="What packaging format will be used for each peanut SKU?" data-am="ኦቾሎኒ SKU-ች ተለምለው ተግቢ ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር?">What packaging format will be used for each peanut SKU?</li>
-      <li data-en="What is the current monthly marketing cost for peanut launch?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቀርቦች ተለምለው ተለው ነበር">What is the current monthly marketing cost for peanut launch?</li>
-      <li data-en="What is the projected marketing budget for peanut launch?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቀርቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the projected marketing budget for peanut launch?</li>
-      <li data-en="What is the current monthly distribution/transport cost for peanuts?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተቋማት ተለምለው ተለው ነበር">What is the current monthly distribution/transport cost for peanuts?</li>
-      <li data-en="What is the expected distribution cost increase at 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተቋማት ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected distribution cost increase at 1,000 kg/day?</li>
-      <li data-en="What is the current monthly maintenance cost for peanut processing equipment?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ነበር">What is the current monthly maintenance cost for peanut processing equipment?</li>
-      <li data-en="What is the expected maintenance cost increase with 1,000 kg/day?" data-am="1,000 kg/ቀን ተለምለው ተጨማሪ ቤተሰቦች ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች">What is the expected maintenance cost increase with 1,000 kg/day?</li>
-      <li data-en="What is the current break-even point for peanut operation?" data-am="ኦቾሎኒ ተርሃት ተለምለው ተለው ነበር">What is the current break-even point for peanut operation?</li>
-      <li data-en="What is the projected break-even point at 70% yield and 1,000 kg/day?" data-am="70% ተለምለው ተለምለው ተለው ተገናኘው ቁጥር ቤተሰቦች ተለው ነበር">What is the projected break-even point at 70% yield and 1,000 kg/day?</li>
-    </ol>
+
+  <div class="inv-panel" data-panel="immediate">
+    <h3 class="inv-subhead" data-en="Production model to reach 5,000 pcs/day" data-am="5,000 በቀን ለመድረስ የምርት ሞዴል">Production model to reach 5,000 pcs/day</h3>
+    <p class="note" data-en="2.3 minutes per injera; 1 baker per 3 mitads; day shift + night shift, with overtime alternatives shown." data-am="በእንጀራ 2.3 ደቂቃ፤ ለ3 ሚጣድ 1 ጋጋሪ፤ የቀንና የሌሊት ፈረቃ፣ የትርፍ ሰዓት አማራጮችም ታይተዋል።">2.3 minutes per injera; 1 baker per 3 mitads; day shift + night shift, with overtime alternatives shown.</p>
+    <div class="model-wrap"><table class="model-table" id="imModelTable"></table></div>
+    <div class="lines-list" id="imLineCards"></div>
+    <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
+    <div class="cat-grid" id="imCategories"></div>
+    <h3 class="inv-subhead" data-en="Scope questions — 40 across 5 categories" data-am="የወሰን ጥያቄዎች — 40 በ5 ምድቦች">Scope questions — 40 across 5 categories</h3>
+    <p class="note" data-en="Answer these to lock the numbers. Grouped by machinery, marketing, working capital, delivery and office equipment." data-am="ቁጥሮቹን ለማረጋገጥ እነዚህን ይመልሱ። በማሽነሪ፣ ግብይት፣ የሥራ ካፒታል፣ ማድረሻና የቢሮ መሣሪያ ተከፋፍለዋል።">Answer these to lock the numbers. Grouped by machinery, marketing, working capital, delivery and office equipment.</p>
+    <div class="q-groups" id="imQuestions"></div>
   </div>
-      </div>
-    </div>
+
+  <div class="inv-panel" data-panel="six" style="display:none">
+    <div class="lines-list" id="sixLineCards"></div>
+    <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
+    <div class="cat-grid" id="sixCategories"></div>
+    <h3 class="inv-subhead" data-en="Scope questions — 40 across 5 categories" data-am="የወሰን ጥያቄዎች — 40 በ5 ምድቦች">Scope questions — 40 across 5 categories</h3>
+    <div class="q-groups" id="sixQuestions"></div>
+  </div>
+
+  <div class="inv-panel" data-panel="strategic" style="display:none">
+    <div class="lines-list" id="stLineCards"></div>
+    <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
+    <div class="cat-grid" id="stCategories"></div>
+    <h3 class="inv-subhead" data-en="Scope questions — 40 across 5 categories" data-am="የወሰን ጥያቄዎች — 40 በ5 ምድቦች">Scope questions — 40 across 5 categories</h3>
+    <div class="q-groups" id="stQuestions"></div>
   </div>
 </section>
-  
-<script>
-function navigateInvestmentDetail(section) {
-  // Hide all panels
-  var panels = document.querySelectorAll('#investment-detail .panel');
-  panels.forEach(function(p) { p.style.display = 'none'; });
-  // Show selected panel
-  var target = document.getElementById('investment-detail').querySelector('[data-panel="' + section + '"]');
-  if (target) target.style.display = 'block';
-  
-  // Update tab buttons
-  var tabs = document.querySelectorAll('#investment-detail .nav-tabs button');
-  tabs.forEach(function(t) { t.classList.remove('on'); });
-  var active = document.querySelector('#investment-detail .nav-tabs button[data-nav="' + section + '"]');
-  if (active) active.classList.add('on');
-  
-  // Store which section is active
-  localStorage.setItem('investmentDetailSection', section);
-}
 
-// Initialize on load
-window.addEventListener('load', function() {
-  var section = localStorage.getItem('investmentDetailSection') || 'immediate';
-  navigateInvestmentDetail(section);
-  
-  // Handle tab button clicks
-  var tabs = document.querySelectorAll('#investment-detail .nav-tabs button');
-  tabs.forEach(function(t) {
-    t.addEventListener('click', function() {
-      var nav = this.getAttribute('data-nav');
-      navigateInvestmentDetail(nav);
-    });
-  });
-});
-</script>
-  </section>
-
-  <!-- ============ PROJECTIONS ============ -->
+<!-- ============ PROJECTIONS ============ -->
   <section class="page" id="projections">
     <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Three categories · one combined view" data-am="ሶስት ምድቦች · አንድ የተጣመረ እይታ">Three categories · one combined view</span></div>
       <h1 data-en="Financial projection" data-am="የፋይናንስ ትንበያ">Financial projection</h1><div class="am-title">የፋይናንስ ትንበያ</div>
@@ -1552,7 +1495,14 @@ window.BAREEDA_DATA = {
     "planAdditionalMitads": null,
     "fixedPerPiece5000": 1.24,
     "threePhasePower": true,
-    "currentNetMonthly": 182234.64
+    "currentNetMonthly": 182234.64,
+    "bakeMinutesPerInjera": 2.3,
+    "bakersPerMitadGroup": 3,
+    "shiftsPerDay": 2,
+    "shiftHours": 8,
+    "currentDaily": 1200,
+    "whitePricePerPiece": 42,
+    "redPricePerPiece": 40
   },
   "invest": {
     "bikesQty": 3,
@@ -1573,6 +1523,8 @@ window.BAREEDA_DATA = {
     "followers": 1900,
     "contingency": 0.03,
     "mitadCost": 60000,
+    "additionalMitads": 6,
+    "mitadCostTotal": 360000,
     "bikesCost": 120000,
     "bikeNetLow": 132000,
     "bikeNetHigh": 282000,
@@ -1580,14 +1532,14 @@ window.BAREEDA_DATA = {
     "threeWheelNet": 81400,
     "threeWheelPayback": 16.0,
     "resaleValue": 650000.0,
-    "immediateSubtotal": 2430000,
-    "immediateContingency": 45900,
-    "immediateTotal": 2475900,
+    "immediateSubtotal": 2730000,
+    "immediateContingency": 54900,
+    "immediateTotal": 2784900,
     "recurringMonthly": 76000,
     "workingCapital": 500000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
-    "contingencyBase": 1530000
+    "contingencyBase": 1830000
   },
   "assets": [
     {
@@ -5949,6 +5901,7 @@ window.BAREEDA_DATA = {
     economics: ['Unit economics', 'የክፍል ኢኮኖሚክስ'],
     feasibility: ['Feasibility summary', 'የአዋጭነት ማጠቃለያ'],
     investment: ['Investment required', 'የሚያስፈልገው ኢንቨስትመንት'],
+    'investment-detail': ['Investment detail', 'የኢንቨስትመንት ዝርዝር'],
     projections: ['Financial projection', 'የፋይናንስ ትንበያ'],
     products: ['Products & pipeline', 'ምርቶችና ቀጣይ'],
     customers: ['Customers & prospects', 'ደንበኞችና ተስፋዎች'],
@@ -6020,8 +5973,9 @@ window.BAREEDA_DATA = {
     if (!TITLES[page]) page = 'overview';
     document.body.classList.toggle('full-dashboard', page === 'dashboard');
     $$('.page').forEach(function (p) { p.classList.toggle('active', p.id === page); });
+    var navPage = page === 'investment-detail' ? 'investment' : page;
     $$('.nav button').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-page') === page);
+      b.classList.toggle('active', b.getAttribute('data-page') === navPage);
     });
     var t = TITLES[page] || TITLES.overview;
     setText('#crumb', am() ? t[1] : t[0]);
@@ -6220,7 +6174,7 @@ window.BAREEDA_DATA = {
     setText('#econBERed', fmt(e.redBE) + ' pcs/day');
     setText('#econContribution', fmt(e.whiteContribution) + ' ETB');
     setText('#econContributionRed', fmt(e.redContribution) + ' ETB');
-    setText('#econFixedPc', fmt(e.fixedPerPiece1200) + ' ETB');
+    setText('#econFixedPc', dec(e.fixedPerPiece1200, 2) + ' ETB');
     setText('#econFixedPc5000', dec(e.fixedPerPiece5000, 2) + ' ETB');
     setText('#econGapHours', dec(e.planMachineHoursPerDay, 2) + ' h/day (~' + e.planHoursPerMitad + ' h per mitad)');
     setText('#econGapMitads', '~' + e.planMitadsAt8h + ' mitads at 8h');
@@ -6315,53 +6269,392 @@ window.BAREEDA_DATA = {
     table.appendChild(tbody); wrap.appendChild(table); host.appendChild(wrap);
   }
 
-  function renderInvestment() {
-    var body = $('#investImmediate');
-    if (!body) return;
-    var rows = [
-      [am() ? 'ተጨማሪ የሚጣድ ጠረጴዛ' : 'Additional mitad table', '1', money(I.mitadCost), money(I.mitadCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'አቅም 1,200 → 5,000 ገና ግምት፤ ወጪ/እንጀራ ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000) + ' ብር' : 'Capacity 1,200 → 5,000 target (capacity gap flagged); fixed cost/piece ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000)],
-      [am() ? 'የማድረሻ ሞተር ሳይክሎች' : 'Delivery bikes with boxes', '3 × ' + money(I.bikeUnit), money(I.bikeUnit), money(I.bikesCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ብር/ወር (ከሞተር ሳይክል ደመወዝ በኋላ)' : 'Avoided ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month after rider pay'],
-      [am() ? 'የኤሌክትሪክ ጭነት ባለሶስት ጎማ' : 'Electric Safi cargo three-wheel', '1 × ' + money(I.threeWheelCost), money(I.threeWheelCost), money(I.threeWheelCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.rentalMonthly) + ' - ' + fmt(20*30) + ' - ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ብር/ወር' : 'Avoided ' + fmt(I.rentalMonthly) + ' − ' + fmt(20*30) + ' − ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ETB/month'],
-      [am() ? 'ግብይት (የ1 ወር)' : 'Marketing (1 month)', '1 × ' + money(I.marketingMonthly), money(I.marketingMonthly), money(I.marketingMonthly),
-       am() ? 'አሁን' : 'Upfront', am() ? '1,900 የቲክቶክ ተከታዮች · ጥራት ያለው ተጽእኖ · ROI እየተጠበቀ' : '1,900 TikTok followers · qualitative reach · cash ROI pending'],
-       [am() ? 'የሥራ ካፒታል' : 'Working capital', '1', money(I.workingCapital), money(I.workingCapital),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የእቅድ መስመር · የገንዘብ ፍሰት ድጋፍ' : 'Plan line · cash flow support'],
-       [am() ? 'ዴስክቶፕና ማተሚያ ለቢሮ መሣሪያዎች' : 'Desktop & printer for office facilities', '1', money(I.officeDesktopPrinter), money(I.officeDesktopPrinter),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የቢሮ መሣሪያ · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Office facilities · cash saving not quantified'],
-       [am() ? 'የያዴአ የኤሌክትሪክ ስኩተር ለምርት ሥራ አስኪያጅ' : 'Yadea electric scooter · Production Manager', '1', money(I.scooterYadea), money(I.scooterYadea),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የኤሌክትሪክ ስኩተር · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Electric scooter · cash saving not quantified'],
-    ];
-    body.innerHTML = '';
-    rows.forEach(function (r) {
-      var tr = el('tr');
-      r.forEach(function (v, i) { tr.appendChild(el('td', i === 3 ? 'r' : null, v)); });
-      body.appendChild(tr);
+  function plannedSixCount() {
+    return (D.six || []).length + (D.baltena || []).length + (D.driedFruits || []).length;
+  }
+
+  function invModel() {
+    var bake = E.bakeMinutesPerInjera || 2.3;
+    var pcsPerHour = 60 / bake;
+    var shifts = E.shiftsPerDay || 2;
+    var shiftHours = E.shiftHours || 8;
+    var hours = shifts * shiftHours;
+    var pcsPerMitad = pcsPerHour * hours;
+    var target = E.plan5000Daily || 5000;
+    var current = E.currentDaily || 1200;
+    var currentMitads = E.mitadsAvailable || 6;
+    var mitadsNeeded = Math.ceil(target / pcsPerMitad);
+    var addMitads = Math.max(0, mitadsNeeded - currentMitads);
+    var price = E.whitePricePerPiece || 42;
+    var addSalesDay = (target - current) * price;
+    var addSalesMonth = addSalesDay * 30;
+    var costSavedLow = (I.bikeNetLow || 0) + (I.threeWheelNet || 0);
+    var costSavedHigh = (I.bikeNetHigh || 0) + (I.threeWheelNet || 0);
+    var costed = addMitads * I.mitadCost + I.bikesCost + I.threeWheelCost + I.marketingMonthly;
+    var contingency = costed * (I.contingency || 0.03);
+    var subtotal = costed + I.workingCapital + I.officeDesktopPrinter + I.scooterYadea;
+    var total = subtotal + contingency;
+    var incNet = (E.planNetMonthly || 0) - (E.currentNetMonthly || 0);
+    var payback = incNet > 0 ? total / incNet : null;
+    var scenarios = [16, 18, 20].map(function (h) {
+      var pm = pcsPerHour * h;
+      var need = Math.ceil(target / pm);
+      return { hours: h, pcs: pm, mitads: need, add: Math.max(0, need - currentMitads) };
     });
-    var total = el('tr','total');
-    [am() ? 'ንዑስ ድምር' : 'Subtotal', '', '', money(I.immediateSubtotal), '', ''].forEach(function (v,i){ total.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(total);
-    var cont = el('tr');
-    [am() ? '3% ድንገተኛ (በመጀመሪያዎቹ መስመሮች)' : 'Contingency 3% (on originally costed lines)', '', '', money(I.immediateContingency), '', ''].forEach(function (v,i){ cont.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(cont);
-    var grand = el('tr','total');
-    [am() ? 'ጠቅላላ (ፈጣን)' : 'TOTAL (immediate)', '', '', money(I.immediateTotal), '', ''].forEach(function (v,i){ grand.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(grand);
-    setText('#bikeSaving', money(I.bikeNetLow) + ' – ' + money(I.bikeNetHigh) + ' / month');
-    setText('#threeWheelSaving', money(I.threeWheelNet) + ' / month');
-    setText('#threeWheelPayback', I.threeWheelPayback + ' months');
-    setText('#threeWheelResale', money(I.resaleValue) + ' at year 10 (50%)');
-    setText('#recurringMonthly', money(I.recurringMonthly) + ' / month');
-    setText('#investmentTotalChip', money(I.immediateTotal));
+    return { bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, target: target,
+      current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads,
+      price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth, costSavedLow: costSavedLow,
+      costSavedHigh: costSavedHigh, costed: costed, contingency: contingency, subtotal: subtotal,
+      total: total, incNet: incNet, payback: payback, scenarios: scenarios };
+  }
+
+  function renderInvestment() {
+    var m = invModel();
+    setText('#investmentTotalChip', money(m.total));
+    setText('#imAddSales', money(m.addSalesMonth));
+    setText('#imCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
+    setText('#imProdGain', '+' + fmt(m.target - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
+    setText('#imInvest', money(m.total));
+    setText('#imPayback', m.payback ? m.payback.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    setText('#sixProdGain', plannedSixCount() + (am() ? ' መስመሮች' : ' lines'));
+    setText('#stProdGain', (D.peanutSkus || []).length + ' + ' + (D.nutSnacks || []).length + (am() ? ' ዓይነት' : ' SKUs'));
     setText('#erpCapitalNote', am()
       ? 'ERP ንብረት 300,000 ብር በካፒታል ተመዝግቧል፤ 50,000 ብር የአንድ ጊዜ ፈቃድ ዋጋ ነው — አዲስ የገንዘብ ፍላጎት አይደለም።'
       : 'ERP software: 300,000 ETB capitalised value; 50,000 ETB one-time licence — already an asset, not new cash required.');
     setText('#contingencyNote', am()
-      ? '3% ድንገተኛ የሚሰላው በመጀመሪያዎቹ 1,530,000 ብር መስመሮች ላይ ነው፤ አዲሶቹ 500,000 + 100,000 + 300,000 ብር መስመሮች በቀጥታ ይጨመራሉ።'
-      : '3% contingency is applied to the originally costed 1,530,000 ETB lines; the new 500,000 + 100,000 + 300,000 ETB lines are added at face value.');
+      ? '3% ድንገተኛ የሚሰላው በተመዘገቡት መስመሮች ላይ ነው፤ የሥራ ካፒታል፣ ዴስክቶፕና ስኩተር በቀጥታ ይጨመራሉ።'
+      : '3% contingency is applied to the costed lines; working capital, desktop/printer and scooter are added at face value.');
+    renderInvestmentDetail(m);
   }
+
+  function lcCard(o) {
+    var card = el('div', 'line-card');
+    var top = el('div', 'lc-top');
+    var left = el('div');
+    left.appendChild(el('h4', null, o.title));
+    if (o.titleAm) left.appendChild(el('div', 'lc-am', o.titleAm));
+    top.appendChild(left);
+    if (o.cost) top.appendChild(el('div', 'lc-cost', o.cost));
+    card.appendChild(top);
+    var rows = el('div', 'lc-rows');
+    [['Necessity', 'አስፈላጊነት', o.necessity],
+     ['Efficiency', 'ቅልጥፍና', o.efficiency],
+     ['Cost saving', 'ወጪ ቁጠባ', o.saving],
+     ['Production impact', 'የምርት ተጽእኖ', o.impact]].forEach(function (r) {
+      if (!r[2]) return;
+      var row = el('div', 'lc-row');
+      row.appendChild(el('div', 'k', am() ? r[1] : r[0]));
+      row.appendChild(el('div', 't', r[2]));
+      rows.appendChild(row);
+    });
+    card.appendChild(rows);
+    if (o.badges && o.badges.length) {
+      var b = el('div', 'lc-badges');
+      o.badges.forEach(function (x) { b.appendChild(el('span', 'badge ' + (x.cls || 'frame'), x.text)); });
+      card.appendChild(b);
+    }
+    return card;
+  }
+
+  function catCard(o) {
+    var card = el('div', 'cat-card');
+    card.appendChild(el('h4', null, am() ? o.am : o.en));
+    card.appendChild(el('div', 'cat-am', am() ? o.en : o.am));
+    var total = 0;
+    o.lines.forEach(function (l) {
+      var row = el('div', 'cat-line');
+      row.appendChild(el('span', null, l.label));
+      row.appendChild(el('b', null, l.cost));
+      card.appendChild(row);
+      if (typeof l.value === 'number') total += l.value;
+    });
+    var tot = el('div', 'cat-total');
+    tot.appendChild(el('span', null, am() ? 'ድምር' : 'Total'));
+    tot.appendChild(el('span', null, o.pending ? (am() ? 'ይጠበቃል' : 'PENDING') : money(total)));
+    card.appendChild(tot);
+    return card;
+  }
+
+  function renderModelTable(m) {
+    var t = document.getElementById('imModelTable');
+    if (!t) return;
+    var heads = am()
+      ? ['አሠራር', 'ሰዓት/ቀን', 'እንጀራ/ሚጣድ/ቀን', 'የሚያስፈልጉ ሚጣዶች', 'ተጨማሪ ሚጣዶች', 'ጋጋሪዎች/ፈረቃ']
+      : ['Pattern', 'Hours/day', 'Injera per mitad/day', 'Mitads needed', 'Additional mitads', 'Bakers per shift'];
+    var rows = m.scenarios.map(function (sc, i) {
+      var mitads = Math.ceil(m.target / sc.pcs);
+      var add = Math.max(0, mitads - m.currentMitads);
+      var bakers = Math.ceil(mitads / 3);
+      var label = i === 0 ? (am() ? 'ቀን + ሌሊት (መሠረታዊ)' : 'Day + night (base)')
+        : (am() ? 'ቀን + ሌሊት + ' + (sc.hours - 16) + 'ሰ ትርፍ ሰዓት' : 'Day + night + ' + (sc.hours - 16) + 'h overtime');
+      return { label: label, hours: sc.hours, pcs: sc.pcs, mitads: mitads, add: add, bakers: bakers, base: i === 0 };
+    });
+    var html = '<thead><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr' + (r.base ? ' class="base"' : '') + '>'
+        + '<td>' + r.label + '</td>'
+        + '<td>' + r.hours + ' h</td>'
+        + '<td>' + fmt(r.pcs) + '</td>'
+        + '<td>' + r.mitads + '</td>'
+        + '<td>' + r.add + '</td>'
+        + '<td>' + r.bakers + '</td>'
+        + '</tr>';
+    });
+    html += '</tbody>';
+    t.innerHTML = html;
+  }
+
+  var INV_QUESTIONS = [
+    { cat: ['Machinery', 'ማሽነሪ'], q: [
+      ['How many mitads are working today, and how many are idle?', 'ዛሬ ስንት ሚጣዶች እየሠሩ ናቸው፣ ስንቱስ ተቀምጧል?'],
+      ['What is the measured bake time per injera (minutes)?', 'አንድ እንጀራ ለመጋገር ስንት ደቂቃ ይፈጅታል?'],
+      ['What shift pattern runs now (hours/day, days/week)?', 'የሥራ ፈረቃ አሁን እንዴት ነው (ሰዓት/ቀን፣ ቀን/ሳምንት)?'],
+      ['How many bakers per 3 mitads, and how many shifts?', 'ለ3 ሚጣድ ስንት ጋጋሪ፣ ስንት ፈረቃ?'],
+      ['What is the overtime rate and maximum overtime allowed?', 'የትርፍ ሰዓት ክፍያና የተፈቀደው ጣሪያ ስንት ነው?'],
+      ['What does one additional mitad cost, including installation?', 'አንድ ተጨማሪ ሚጣድ ከመገጣጠም ጋር ስንት ያስከፍላል?'],
+      ['What is the expected life of a mitad?', 'የአንድ ሚጣድ ዕድሜ ስንት ነው?'],
+      ['What other machinery is needed for 5,000/day (mixer, fermentation, packaging)?', 'ለ5,000/ቀን ሌላ ምን ማሽነሪ ያስፈልጋል (ማደባለቂያ፣ መፍላት፣ ማሸጊያ)?']
+    ]},
+    { cat: ['Marketing', 'ግብይት'], q: [
+      ['What is the monthly marketing budget?', 'ወርሃዊ የግብይት በጀት ስንት ነው?'],
+      ['Which channels do you use (TikTok, Telegram, radio, field)?', 'የትኞቹን መንገዶች ትጠቀማላችሁ (ቲክቶክ፣ ቴሌግራም፣ ራዲዮ፣ በአካል)?'],
+      ['What is the cost per acquired customer?', 'አንድ ደንበኛ ለማግኘት ስንት ያስከፍላል?'],
+      ['What sales lift do you expect from marketing?', 'ከግብይት ምን ያህል የሽያጭ ጭማሪ ትጠብቃላችሁ?'],
+      ['Is marketing in-house or through an agency?', 'ግብይቱ በውስጥ ነው ወይስ በኤጀንሲ?'],
+      ['What is the launch spend for the 5,000/day plan?', 'ለ5,000/ቀን እቅድ የማስጀመሪያ ወጪ ስንት ነው?'],
+      ['What is the repeat-purchase / retention rate?', 'የደጋጋሚ ግዢ / የደንበኛ ማቆየት መጠን ስንት ነው?'],
+      ['What promotions are planned and what do they cost?', 'ምን ዓይነት ማስተዋወቂያዎች ታቅደዋል ወጪያቸውስ?']
+    ]},
+    { cat: ['Working capital', 'የሥራ ካፒታል'], q: [
+      ['What is the monthly payroll for all staff at 5,000/day?', 'በ5,000/ቀን ለሁሉም ሠራተኞች ወርሃዊ ደመወዝ ስንት ነው?'],
+      ['How many quintals of teff per month at 5,000/day?', 'በ5,000/ቀን በወር ስንት ኩንታል ጤፍ ያስፈልጋል?'],
+      ['What is the teff price per quintal?', 'የአንድ ኩንታል ጤፍ ዋጋ ስንት ነው?'],
+      ['How many days of teff stock should be held?', 'ስንት ቀን ጤፍ ክምችት መያዝ አለበት?'],
+      ['What is the monthly fenugreek / other input cost?', 'ወርሃዊ የሽምብራ / ሌሎች ግብዓት ወጪ ስንት ነው?'],
+      ['What is the monthly packaging material cost?', 'ወርሃዊ የማሸጊያ ቁሳቁስ ወጪ ስንት ነው?'],
+      ['What are monthly rent, electricity and water?', 'ወርሃዊ ኪራይ፣ ኤሌክትሪክና ውሃ ስንት ነው?'],
+      ['What is the cash conversion cycle (days to collect)?', 'የገንዘብ ዑደት (ለመሰብሰብ ስንት ቀን) ስንት ነው?']
+    ]},
+    { cat: ['Delivery units', 'የማድረሻ አሃዶች'], q: [
+      ['How many bikes are needed at 5,000/day?', 'በ5,000/ቀን ስንት ሞተር ሳይክል ያስፈልጋል?'],
+      ['What is the cost per bike with box?', 'አንድ ሳይክል ከሳጥን ጋር ስንት ያስከፍላል?'],
+      ['How many riders, and what is monthly pay?', 'ስንት አሽከርካሪ፣ ወርሃዊ ክፍያውስ?'],
+      ['Is a three-wheel needed, and at what cost?', 'ባለሶስት ጎማ ያስፈልጋል? ወጪውስ?'],
+      ['What is the delivery charge per order?', 'በአንድ ትዕዛዝ የማድረሻ ክፍያ ስንት ነው?'],
+      ['What is the monthly fuel / electricity for delivery?', 'ወርሃዊ የማድረሻ ነዳጅ / ኤሌክትሪክ ስንት ነው?'],
+      ['What is maintenance per bike per month?', 'በወር ለአንድ ሳይክል ጥገና ስንት ነው?'],
+      ['What is insurance / registration per vehicle?', 'ለአንድ ተሽከርካሪ የመድን / ምዝገባ ስንት ነው?']
+    ]},
+    { cat: ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች'], q: [
+      ['What office equipment is needed (desktop, printer, furniture)?', 'ምን የቢሮ መሣሪያ ያስፈልጋል (ዴስክቶፕ፣ ፕሪንተር፣ ፈርኒቸር)?'],
+      ['What is the cost of each item?', 'የእያንዳንዱ ዕቃ ዋጋ ስንት ነው?'],
+      ['What is the ERP / software licence cost?', 'የERP / ሶፍትዌር ፈቃድ ዋጋ ስንት ነው?'],
+      ['What is the monthly internet and phone cost?', 'ወርሃዊ ኢንተርኔትና ስልክ ወጪ ስንት ነው?'],
+      ['What is the stationery / consumables cost per month?', 'ወርሃዊ የጽሕፈት መሣሪያ / ተጠቃሚ ዕቃ ወጪ ስንት ነው?'],
+      ['What is the office rent (if separate)?', 'የቢሮ ኪራይ (የተለየ ከሆነ) ስንት ነው?'],
+      ['Who are the admin staff and their salaries?', 'የአስተዳደር ሠራተኞች እነማን ናቸው፣ ደመወዛቸውስ?'],
+      ['What is the annual insurance / registration cost?', 'ዓመታዊ የመድን / ምዝገባ ወጪ ስንት ነው?']
+    ]}
+  ];
+
+  function renderQuestions(sel) {
+    var host = document.getElementById(sel);
+    if (!host) return;
+    host.innerHTML = '';
+    INV_QUESTIONS.forEach(function (g) {
+      var card = el('div', 'q-group');
+      card.appendChild(el('h4', null, am() ? g.cat[1] : g.cat[0]));
+      var ol = el('ol');
+      g.q.forEach(function (pair) {
+        ol.appendChild(el('li', null, am() ? pair[1] : pair[0]));
+      });
+      card.appendChild(ol);
+      host.appendChild(card);
+    });
+  }
+
+  function renderInvestmentDetail(m) {
+    renderModelTable(m);
+    // ---- Immediate line cards ----
+    var im = document.getElementById('imLineCards');
+    if (im) {
+      im.innerHTML = '';
+      im.appendChild(lcCard({
+        title: 'Additional mitad table × ' + m.addMitads,
+        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛ × ' + m.addMitads,
+        cost: money(m.addMitads * I.mitadCost),
+        necessity: 'To reach 5,000 pcs/day. At ' + m.bake + ' min per injera, one mitad on two shifts (' + m.hours + ' h) makes ' + fmt(m.pcsPerMitad) + ' pcs/day. ' + m.mitadsNeeded + ' mitads are needed, so ' + m.addMitads + ' more than today\'s ' + m.currentMitads + '.',
+        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per mitad; 1 baker per 3 mitads (' + Math.ceil(m.mitadsNeeded / 3) + ' bakers/shift, ' + (Math.ceil(m.mitadsNeeded / 3) * 2) + ' over two shifts); overtime covers peak hours.',
+        saving: 'Fixed cost per piece falls from ' + dec(E.fixedPerPiece1200, 2) + ' to ' + dec(E.fixedPerPiece5000, 2) + ' ETB.',
+        impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB sales/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece (white teff).',
+        badges: [{ text: am() ? 'ተጨማሪ አቅም' : 'Capacity', cls: 'ok' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Delivery bikes with boxes × 3',
+        titleAm: 'የማድረሻ ሞተር ሳይክሎች × 3',
+        cost: money(I.bikesCost),
+        necessity: 'Deliver 100 orders/day to retail and HORECA without renting vehicles.',
+        efficiency: 'Three bikes cover the daily route; boxes keep injera warm and intact.',
+        saving: 'Avoids ' + money(I.bikeNetLow) + '–' + money(I.bikeNetHigh) + '/month after rider pay.',
+        impact: 'Carries the added ' + fmt(m.target - m.current) + ' pcs/day to customers.',
+        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Electric Safi cargo three-wheel × 1',
+        titleAm: 'የኤሌክትሪክ ባለሶስት ጎማ × 1',
+        cost: money(I.threeWheelCost),
+        necessity: 'Bulk HORECA deliveries and heavy loads.',
+        efficiency: 'Electric running cost about ' + fmt(I.electricDaily) + ' ETB/day versus rented transport.',
+        saving: 'Avoids ' + money(I.rentalMonthly) + ' rental + ' + money(I.electricDaily * 30) + ' electricity − ' + money(I.driverMonthly) + ' driver = ' + money(I.threeWheelNet) + '/month.',
+        impact: 'Covers bulk orders; resale ' + money(I.resaleValue) + ' at year 10. Payback ' + I.threeWheelPayback + ' months.',
+        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Marketing (1 month)',
+        titleAm: 'ግብይት (የ1 ወር)',
+        cost: money(I.marketingMonthly),
+        necessity: 'Fill the added capacity with demand.',
+        efficiency: I.followers + ' TikTok followers; targeted local push.',
+        saving: 'No direct cash saving.',
+        impact: 'Demand support for 5,000/day.',
+        badges: [{ text: am() ? 'ግብይት' : 'Marketing', cls: 'warn' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Working capital',
+        titleAm: 'የሥራ ካፒታል',
+        cost: money(I.workingCapital),
+        necessity: 'Fund teff, inputs, payroll and packaging before sales cash arrives.',
+        efficiency: 'Smooths day-to-day cash flow.',
+        saving: 'Avoids stock-outs and emergency buying.',
+        impact: 'Keeps the 5,000/day line running without stoppage.',
+        badges: [{ text: am() ? 'የሥራ ካፒታል' : 'Working capital', cls: 'warn' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Desktop & printer',
+        titleAm: 'ዴስክቶፕና ማተሚያ',
+        cost: money(I.officeDesktopPrinter),
+        necessity: 'Office admin, orders, invoices and production tracking.',
+        efficiency: 'Replaces manual record keeping.',
+        saving: 'Not quantified.',
+        impact: 'Supports order and production control.',
+        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Yadea electric scooter · Production Manager',
+        titleAm: 'የያዴአ ስኩተር · የምርት ሥራ አስኪያጅ',
+        cost: money(I.scooterYadea),
+        necessity: 'Production-manager mobility between site, suppliers and customers.',
+        efficiency: 'Low running cost, electric.',
+        saving: 'Not quantified.',
+        impact: 'Faster supervision of the ' + m.mitadsNeeded + '-mitad line.',
+        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+      }));
+    }
+
+    // ---- Immediate categories ----
+    var imc = document.getElementById('imCategories');
+    if (imc) {
+      imc.innerHTML = '';
+      imc.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
+        { label: 'Additional mitad × ' + m.addMitads, cost: money(m.addMitads * I.mitadCost), value: m.addMitads * I.mitadCost }
+      ]}));
+      imc.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
+        { label: 'Marketing (1 month)', cost: money(I.marketingMonthly), value: I.marketingMonthly }
+      ]}));
+      imc.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
+        { label: 'Working capital', cost: money(I.workingCapital), value: I.workingCapital }
+      ]}));
+      imc.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
+        { label: 'Bikes × 3', cost: money(I.bikesCost), value: I.bikesCost },
+        { label: 'Three-wheel × 1', cost: money(I.threeWheelCost), value: I.threeWheelCost }
+      ]}));
+      imc.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
+        { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter), value: I.officeDesktopPrinter },
+        { label: 'Yadea scooter', cost: money(I.scooterYadea), value: I.scooterYadea }
+      ]}));
+      imc.appendChild(catCard({ en: 'Contingency', am: 'ድንገተኛ', lines: [
+        { label: '3% on costed lines', cost: money(m.contingency), value: m.contingency }
+      ]}));
+    }
+
+    // ---- Six month line cards ----
+    var sx = document.getElementById('sixLineCards');
+    if (sx) {
+      sx.innerHTML = '';
+      [
+        ['Cultural bread equipment', 'የባህላዊ ዳቦ መሣሪያ', 'Ovens, moulds and work tables for dabo and cultural breads.', 'Batch baking alongside injera.'],
+        ['Baltena packing & labelling', 'የባልቲና ማሸጊያና መለያ', 'Sealing, labels and shelf-ready packs for 45 Baltina items.', 'Retail-ready packs extend shelf life.'],
+        ['Dried fruit sourcing & packing', 'የደረቅ ፍራፍሬ ግዥና ማሸጊያ', 'Drying, sorting and packing for 7 dried-fruit lines.', 'Longer shelf life and export potential.'],
+        ['Working capital', 'የሥራ ካፒታል', 'Funds inputs and payroll for the new lines.', 'Smooth ramp-up of the new products.']
+      ].forEach(function (r) {
+        sx.appendChild(lcCard({
+          title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
+          necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }]
+        }));
+      });
+    }
+    var sc = document.getElementById('sixCategories');
+    if (sc) {
+      sc.innerHTML = '';
+      [['Machineries', 'ማሽነሪዎች', 'Cultural bread equipment'],
+       ['Marketing', 'ግብይት', 'Launch marketing'],
+       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
+       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
+       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+        sc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
+      });
+    }
+
+    // ---- Strategic line cards ----
+    var st = document.getElementById('stLineCards');
+    if (st) {
+      st.innerHTML = '';
+      [
+        ['Peanut shelling equipment', 'የለውዝ ልጣጭ መሣሪያ', 'Shelling line for 1,000 kg raw/day at ~70% yield.', 'Higher recovery and less breakage.'],
+        ['Roasting & processing', 'መጠበስና ማቀነባበር', 'Roasters, flavourers and Halawa line.', 'Consistent quality across SKUs.'],
+        ['Packaging line', 'የማሸጊያ መስመር', 'Single-serve 1 oz packs and retail pouches.', 'Retail-ready, longer shelf life.'],
+        ['Working capital', 'የሥራ ካፒታል', 'Raw peanut procurement and payroll.', 'Smooth operation of the peanut line.']
+      ].forEach(function (r) {
+        st.appendChild(lcCard({
+          title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
+          necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }]
+        }));
+      });
+    }
+    var stc = document.getElementById('stCategories');
+    if (stc) {
+      stc.innerHTML = '';
+      [['Machineries', 'ማሽነሪዎች', 'Shelling + roasting'],
+       ['Marketing', 'ግብይት', 'Launch marketing'],
+       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
+       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
+       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+        stc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
+      });
+    }
+
+    renderQuestions('imQuestions');
+    renderQuestions('sixQuestions');
+    renderQuestions('stQuestions');
+  }
+
+  function navigateInvestmentDetail(section) {
+    if (!section) section = 'immediate';
+    go('investment-detail');
+    $$('#investment-detail .inv-panel').forEach(function (p) {
+      p.style.display = p.getAttribute('data-panel') === section ? '' : 'none';
+    });
+    $$('#invDetailTabs button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-nav') === section);
+    });
+    try { localStorage.setItem('investmentDetailSection', section); } catch (e) { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  window.navigateInvestmentDetail = navigateInvestmentDetail;
 
   function renderBaltena() {
     var grid = $('#baltenaGrid');
@@ -6550,55 +6843,7 @@ window.BAREEDA_DATA = {
 
   
 
-  function displayInvestmentImpacts() {
-    // Impact data for each line
-    var impacts = {
-      en: {
-        'Additional mitad table (new investment)': 'Enables production increase from 1,200 to 5,000 pcs/day (+380% capacity). Estimated additional monthly revenue: ' + fmt(5000 * 42) + ' ETB (at 42 ETB/piece white teff). Estimated additional monthly profit: ' + fmt(5000 * 42 * 0.30) + ' ETB (after 30% cost of goods). Cost: ' + money(I.mitadCost) + ' ETB upfront.',
-        'Delivery bikes with boxes': '3 bikes enable ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month net savings after rider pay. Current: 100 orders/day × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/day gross revenue potential.',
-        'Electric Safi cargo three-wheel': 'Avoided ' + fmt(I.rentalMonthly) + ' ETB/month rental + 20 × 30 × ' + fmt(20) + ' ETB/month electricity savings − ' + fmt(I.driverMonthly) + ' ETB/month driver cost = ' + fmt(I.threeWheelNet) + ' ETB/month net savings. Payback: ' + I.threeWheelPayback + ' months. Resale at year 10: ' + money(I.resaleValue) + ' ETB (50%).',
-        'Marketing (1 month)': '1,900 TikTok followers · qualitative reach · cash ROI pending. No direct quantifiable savings at this stage.',
-        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB upfront. Provides cash flow support for daily operations. Enables purchase of ' + fmt(I.workingCapital/10) + ' quintal teff (≈ ' + fmt(I.workingCapital/10 * 42) + ' ETB value) per month.',
-        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB upfront. Enables office administration, customer orders, and production tracking. Cash saving not quantified at this stage.',
-        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB upfront. Enables production management mobility. Cash saving not quantified at this stage.'
-      },
-      am: {
-        'Additional mitad table (new investment)': 'በ1,200 እንጀራ/ቀን ለ5,000 እንጀራ/ቀን (+380% ተለው). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 ETB የቀን ወር ዕቃ: ' + fmt(5000 * 42) + ' ETB (በ42 ETB/ጦፎ እንጀራ). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 × 0.30 ETB የቀን ወር ምርት: ' + fmt(5000 * 42 * 0.30) + ' ETB (በ30% ግብር ተግባር). ቁጥር: ' + money(I.mitadCost) + ' ETB በቀጥታ.',
-        'Delivery bikes with boxes': '3 ክርስቲያን: ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/ቀን ተደጋጋሚ ተግቢ ጨምሮ ደመወዝ በኋላ. መጀመሪያ: 100 ትዕዛዝ/ቀን × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/ቀን ገቢ ተሰርዕን.',
-        'Electric Safi cargo three-wheel': 'በ' + fmt(I.rentalMonthly) + ' ETB/ቀን ተለምለው የሚያስፈልገው የማሽነሪ ፎቶ ዋጋ ይተላለፈው + 20 × 30 × ' + fmt(20) + ' ETB/ቀን ኤሌክትሪክ ክልት ይቀጠለፈው − ' + fmt(I.driverMonthly) + ' ETB/ቀን ተሚናቸው ተለምለው = ' + fmt(I.threeWheelNet) + ' ETB/ቀን ተደጋጋሚ. ዋጋ መመለሻ: ' + I.threeWheelPayback + ' ቀናት. ተቃጠል ቀንተር ቀን: ' + money(I.resaleValue) + ' ETB (50%).',
-        'Marketing (1 month)': '1,900 TikTok ተክሊቶች · የተገለጽ ተለምለው · ልምድ ግምት አልተገናኘም። በዚህ ቀርቦ የተገለጸ ግምት አልተገናኘም።',
-        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB በቀጥታ. የተለምለው ተለምለው ተግባር ለወርቅ ተለምለው. ተለምለው ተግባር ተለምለው ' + fmt(I.workingCapital/10) + ' ቀኛዎች በተገና ዋጋ (' + fmt(I.workingCapital/10 * 42) + ' ETB ገቢ) ወርተው ወር.',
-        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB በቀጥታ. በኮሚሽር እና ተቆታይልት ተለምለው ተገቢነት ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።',
-        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB በቀጥታ. በተቀረበ ተገቢ ተገናኙ ተለምለው ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።'
-      }
-    };
-    
-    // Get current language
-    var amFlag = document.body.getAttribute('data-am-text');
-    var lang = (amFlag && amFlag.includes('አማህበር')) ? 'am' : 'en';
-    
-    // Create impact cards container
-    var container = document.createElement('div');
-    container.className = 'impact-summary';
-    container.innerHTML = '<h3 data-en="Production & financial impact" data-am="ተለይቶች ተግቢዎችና ትርፍ">Production & financial impact</h3>';
-    
-    // Add each impact as a card
-    var labels = ['Additional mitad table (new investment)', 'Delivery bikes with boxes', 'Electric Safi cargo three-wheel', 'Marketing (1 month)', 'Working capital', 'Desktop & printer for office facilities', 'Yadea electric scooter · Production Manager'];
-    
-    labels.forEach(function(label) {
-      var card = document.createElement('div');
-      card.className = 'card small-card';
-      var impact = impacts[lang][label];
-      card.innerHTML = '<div class="card-head"><h4>' + label + '</h4></div><div class="card-body"><p>' + (impact || '') + '</p></div>';
-      container.appendChild(card);
-    });
-    
-    // Insert after the investment section div in index.html
-    var invDiv = document.querySelector('#investment');
-    if (invDiv) {
-      invDiv.parentNode.appendChild(container);
-    }
-  }function renderTeam() {
+  function renderTeam() {
     var grid = $('#teamGrid');
     if (!grid) return;
     grid.innerHTML = '';
@@ -7212,6 +7457,14 @@ window.BAREEDA_DATA = {
     $$('.demo-nav button').forEach(function (b) { b.addEventListener('click', function () { demoGo(b.getAttribute('data-demo-page')); }); });
     $$('[data-demo-go]').forEach(function (el) { el.addEventListener('click', function () { demoGo(el.getAttribute('data-demo-go')); }); });
     $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { go(el.getAttribute('data-go')); }); });
+    $$('.invest-summary').forEach(function (c) {
+      function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
+      c.addEventListener('click', open);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    $$('#invDetailTabs button').forEach(function (b) {
+      b.addEventListener('click', function () { navigateInvestmentDetail(b.getAttribute('data-nav')); });
+    });
     $$('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var group = btn.getAttribute('data-tab-group');

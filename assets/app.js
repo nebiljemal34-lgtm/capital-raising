@@ -18,6 +18,7 @@
     economics: ['Unit economics', 'የክፍል ኢኮኖሚክስ'],
     feasibility: ['Feasibility summary', 'የአዋጭነት ማጠቃለያ'],
     investment: ['Investment required', 'የሚያስፈልገው ኢንቨስትመንት'],
+    'investment-detail': ['Investment detail', 'የኢንቨስትመንት ዝርዝር'],
     projections: ['Financial projection', 'የፋይናንስ ትንበያ'],
     products: ['Products & pipeline', 'ምርቶችና ቀጣይ'],
     customers: ['Customers & prospects', 'ደንበኞችና ተስፋዎች'],
@@ -89,8 +90,9 @@
     if (!TITLES[page]) page = 'overview';
     document.body.classList.toggle('full-dashboard', page === 'dashboard');
     $$('.page').forEach(function (p) { p.classList.toggle('active', p.id === page); });
+    var navPage = page === 'investment-detail' ? 'investment' : page;
     $$('.nav button').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-page') === page);
+      b.classList.toggle('active', b.getAttribute('data-page') === navPage);
     });
     var t = TITLES[page] || TITLES.overview;
     setText('#crumb', am() ? t[1] : t[0]);
@@ -289,7 +291,7 @@
     setText('#econBERed', fmt(e.redBE) + ' pcs/day');
     setText('#econContribution', fmt(e.whiteContribution) + ' ETB');
     setText('#econContributionRed', fmt(e.redContribution) + ' ETB');
-    setText('#econFixedPc', fmt(e.fixedPerPiece1200) + ' ETB');
+    setText('#econFixedPc', dec(e.fixedPerPiece1200, 2) + ' ETB');
     setText('#econFixedPc5000', dec(e.fixedPerPiece5000, 2) + ' ETB');
     setText('#econGapHours', dec(e.planMachineHoursPerDay, 2) + ' h/day (~' + e.planHoursPerMitad + ' h per mitad)');
     setText('#econGapMitads', '~' + e.planMitadsAt8h + ' mitads at 8h');
@@ -384,53 +386,392 @@
     table.appendChild(tbody); wrap.appendChild(table); host.appendChild(wrap);
   }
 
-  function renderInvestment() {
-    var body = $('#investImmediate');
-    if (!body) return;
-    var rows = [
-      [am() ? 'ተጨማሪ የሚጣድ ጠረጴዛ' : 'Additional mitad table', '1', money(I.mitadCost), money(I.mitadCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'አቅም 1,200 → 5,000 ገና ግምት፤ ወጪ/እንጀራ ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000) + ' ብር' : 'Capacity 1,200 → 5,000 target (capacity gap flagged); fixed cost/piece ' + fmt(E.fixedPerPiece1200) + ' → ' + fmt(E.fixedPerPiece5000)],
-      [am() ? 'የማድረሻ ሞተር ሳይክሎች' : 'Delivery bikes with boxes', '3 × ' + money(I.bikeUnit), money(I.bikeUnit), money(I.bikesCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ብር/ወር (ከሞተር ሳይክል ደመወዝ በኋላ)' : 'Avoided ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month after rider pay'],
-      [am() ? 'የኤሌክትሪክ ጭነት ባለሶስት ጎማ' : 'Electric Safi cargo three-wheel', '1 × ' + money(I.threeWheelCost), money(I.threeWheelCost), money(I.threeWheelCost),
-       am() ? 'አሁን' : 'Upfront', am() ? 'የሚቀረው ' + fmt(I.rentalMonthly) + ' - ' + fmt(20*30) + ' - ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ብር/ወር' : 'Avoided ' + fmt(I.rentalMonthly) + ' − ' + fmt(20*30) + ' − ' + fmt(I.driverMonthly) + ' = ' + fmt(I.threeWheelNet) + ' ETB/month'],
-      [am() ? 'ግብይት (የ1 ወር)' : 'Marketing (1 month)', '1 × ' + money(I.marketingMonthly), money(I.marketingMonthly), money(I.marketingMonthly),
-       am() ? 'አሁን' : 'Upfront', am() ? '1,900 የቲክቶክ ተከታዮች · ጥራት ያለው ተጽእኖ · ROI እየተጠበቀ' : '1,900 TikTok followers · qualitative reach · cash ROI pending'],
-       [am() ? 'የሥራ ካፒታል' : 'Working capital', '1', money(I.workingCapital), money(I.workingCapital),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የእቅድ መስመር · የገንዘብ ፍሰት ድጋፍ' : 'Plan line · cash flow support'],
-       [am() ? 'ዴስክቶፕና ማተሚያ ለቢሮ መሣሪያዎች' : 'Desktop & printer for office facilities', '1', money(I.officeDesktopPrinter), money(I.officeDesktopPrinter),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የቢሮ መሣሪያ · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Office facilities · cash saving not quantified'],
-       [am() ? 'የያዴአ የኤሌክትሪክ ስኩተር ለምርት ሥራ አስኪያጅ' : 'Yadea electric scooter · Production Manager', '1', money(I.scooterYadea), money(I.scooterYadea),
-        am() ? 'አሁን' : 'Upfront', am() ? 'የኤሌክትሪክ ስኩተር · የገንዘብ ቁጠባ ገና አልተሰላም' : 'Electric scooter · cash saving not quantified'],
-    ];
-    body.innerHTML = '';
-    rows.forEach(function (r) {
-      var tr = el('tr');
-      r.forEach(function (v, i) { tr.appendChild(el('td', i === 3 ? 'r' : null, v)); });
-      body.appendChild(tr);
+  function plannedSixCount() {
+    return (D.six || []).length + (D.baltena || []).length + (D.driedFruits || []).length;
+  }
+
+  function invModel() {
+    var bake = E.bakeMinutesPerInjera || 2.3;
+    var pcsPerHour = 60 / bake;
+    var shifts = E.shiftsPerDay || 2;
+    var shiftHours = E.shiftHours || 8;
+    var hours = shifts * shiftHours;
+    var pcsPerMitad = pcsPerHour * hours;
+    var target = E.plan5000Daily || 5000;
+    var current = E.currentDaily || 1200;
+    var currentMitads = E.mitadsAvailable || 6;
+    var mitadsNeeded = Math.ceil(target / pcsPerMitad);
+    var addMitads = Math.max(0, mitadsNeeded - currentMitads);
+    var price = E.whitePricePerPiece || 42;
+    var addSalesDay = (target - current) * price;
+    var addSalesMonth = addSalesDay * 30;
+    var costSavedLow = (I.bikeNetLow || 0) + (I.threeWheelNet || 0);
+    var costSavedHigh = (I.bikeNetHigh || 0) + (I.threeWheelNet || 0);
+    var costed = addMitads * I.mitadCost + I.bikesCost + I.threeWheelCost + I.marketingMonthly;
+    var contingency = costed * (I.contingency || 0.03);
+    var subtotal = costed + I.workingCapital + I.officeDesktopPrinter + I.scooterYadea;
+    var total = subtotal + contingency;
+    var incNet = (E.planNetMonthly || 0) - (E.currentNetMonthly || 0);
+    var payback = incNet > 0 ? total / incNet : null;
+    var scenarios = [16, 18, 20].map(function (h) {
+      var pm = pcsPerHour * h;
+      var need = Math.ceil(target / pm);
+      return { hours: h, pcs: pm, mitads: need, add: Math.max(0, need - currentMitads) };
     });
-    var total = el('tr','total');
-    [am() ? 'ንዑስ ድምር' : 'Subtotal', '', '', money(I.immediateSubtotal), '', ''].forEach(function (v,i){ total.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(total);
-    var cont = el('tr');
-    [am() ? '3% ድንገተኛ (በመጀመሪያዎቹ መስመሮች)' : 'Contingency 3% (on originally costed lines)', '', '', money(I.immediateContingency), '', ''].forEach(function (v,i){ cont.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(cont);
-    var grand = el('tr','total');
-    [am() ? 'ጠቅላላ (ፈጣን)' : 'TOTAL (immediate)', '', '', money(I.immediateTotal), '', ''].forEach(function (v,i){ grand.appendChild(el('td', i===3?'r':null, v)); });
-    body.appendChild(grand);
-    setText('#bikeSaving', money(I.bikeNetLow) + ' – ' + money(I.bikeNetHigh) + ' / month');
-    setText('#threeWheelSaving', money(I.threeWheelNet) + ' / month');
-    setText('#threeWheelPayback', I.threeWheelPayback + ' months');
-    setText('#threeWheelResale', money(I.resaleValue) + ' at year 10 (50%)');
-    setText('#recurringMonthly', money(I.recurringMonthly) + ' / month');
-    setText('#investmentTotalChip', money(I.immediateTotal));
+    return { bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, target: target,
+      current: current, currentMitads: currentMitads, mitadsNeeded: mitadsNeeded, addMitads: addMitads,
+      price: price, addSalesDay: addSalesDay, addSalesMonth: addSalesMonth, costSavedLow: costSavedLow,
+      costSavedHigh: costSavedHigh, costed: costed, contingency: contingency, subtotal: subtotal,
+      total: total, incNet: incNet, payback: payback, scenarios: scenarios };
+  }
+
+  function renderInvestment() {
+    var m = invModel();
+    setText('#investmentTotalChip', money(m.total));
+    setText('#imAddSales', money(m.addSalesMonth));
+    setText('#imCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
+    setText('#imProdGain', '+' + fmt(m.target - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
+    setText('#imInvest', money(m.total));
+    setText('#imPayback', m.payback ? m.payback.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    setText('#sixProdGain', plannedSixCount() + (am() ? ' መስመሮች' : ' lines'));
+    setText('#stProdGain', (D.peanutSkus || []).length + ' + ' + (D.nutSnacks || []).length + (am() ? ' ዓይነት' : ' SKUs'));
     setText('#erpCapitalNote', am()
       ? 'ERP ንብረት 300,000 ብር በካፒታል ተመዝግቧል፤ 50,000 ብር የአንድ ጊዜ ፈቃድ ዋጋ ነው — አዲስ የገንዘብ ፍላጎት አይደለም።'
       : 'ERP software: 300,000 ETB capitalised value; 50,000 ETB one-time licence — already an asset, not new cash required.');
     setText('#contingencyNote', am()
-      ? '3% ድንገተኛ የሚሰላው በመጀመሪያዎቹ 1,530,000 ብር መስመሮች ላይ ነው፤ አዲሶቹ 500,000 + 100,000 + 300,000 ብር መስመሮች በቀጥታ ይጨመራሉ።'
-      : '3% contingency is applied to the originally costed 1,530,000 ETB lines; the new 500,000 + 100,000 + 300,000 ETB lines are added at face value.');
+      ? '3% ድንገተኛ የሚሰላው በተመዘገቡት መስመሮች ላይ ነው፤ የሥራ ካፒታል፣ ዴስክቶፕና ስኩተር በቀጥታ ይጨመራሉ።'
+      : '3% contingency is applied to the costed lines; working capital, desktop/printer and scooter are added at face value.');
+    renderInvestmentDetail(m);
   }
+
+  function lcCard(o) {
+    var card = el('div', 'line-card');
+    var top = el('div', 'lc-top');
+    var left = el('div');
+    left.appendChild(el('h4', null, o.title));
+    if (o.titleAm) left.appendChild(el('div', 'lc-am', o.titleAm));
+    top.appendChild(left);
+    if (o.cost) top.appendChild(el('div', 'lc-cost', o.cost));
+    card.appendChild(top);
+    var rows = el('div', 'lc-rows');
+    [['Necessity', 'አስፈላጊነት', o.necessity],
+     ['Efficiency', 'ቅልጥፍና', o.efficiency],
+     ['Cost saving', 'ወጪ ቁጠባ', o.saving],
+     ['Production impact', 'የምርት ተጽእኖ', o.impact]].forEach(function (r) {
+      if (!r[2]) return;
+      var row = el('div', 'lc-row');
+      row.appendChild(el('div', 'k', am() ? r[1] : r[0]));
+      row.appendChild(el('div', 't', r[2]));
+      rows.appendChild(row);
+    });
+    card.appendChild(rows);
+    if (o.badges && o.badges.length) {
+      var b = el('div', 'lc-badges');
+      o.badges.forEach(function (x) { b.appendChild(el('span', 'badge ' + (x.cls || 'frame'), x.text)); });
+      card.appendChild(b);
+    }
+    return card;
+  }
+
+  function catCard(o) {
+    var card = el('div', 'cat-card');
+    card.appendChild(el('h4', null, am() ? o.am : o.en));
+    card.appendChild(el('div', 'cat-am', am() ? o.en : o.am));
+    var total = 0;
+    o.lines.forEach(function (l) {
+      var row = el('div', 'cat-line');
+      row.appendChild(el('span', null, l.label));
+      row.appendChild(el('b', null, l.cost));
+      card.appendChild(row);
+      if (typeof l.value === 'number') total += l.value;
+    });
+    var tot = el('div', 'cat-total');
+    tot.appendChild(el('span', null, am() ? 'ድምር' : 'Total'));
+    tot.appendChild(el('span', null, o.pending ? (am() ? 'ይጠበቃል' : 'PENDING') : money(total)));
+    card.appendChild(tot);
+    return card;
+  }
+
+  function renderModelTable(m) {
+    var t = document.getElementById('imModelTable');
+    if (!t) return;
+    var heads = am()
+      ? ['አሠራር', 'ሰዓት/ቀን', 'እንጀራ/ሚጣድ/ቀን', 'የሚያስፈልጉ ሚጣዶች', 'ተጨማሪ ሚጣዶች', 'ጋጋሪዎች/ፈረቃ']
+      : ['Pattern', 'Hours/day', 'Injera per mitad/day', 'Mitads needed', 'Additional mitads', 'Bakers per shift'];
+    var rows = m.scenarios.map(function (sc, i) {
+      var mitads = Math.ceil(m.target / sc.pcs);
+      var add = Math.max(0, mitads - m.currentMitads);
+      var bakers = Math.ceil(mitads / 3);
+      var label = i === 0 ? (am() ? 'ቀን + ሌሊት (መሠረታዊ)' : 'Day + night (base)')
+        : (am() ? 'ቀን + ሌሊት + ' + (sc.hours - 16) + 'ሰ ትርፍ ሰዓት' : 'Day + night + ' + (sc.hours - 16) + 'h overtime');
+      return { label: label, hours: sc.hours, pcs: sc.pcs, mitads: mitads, add: add, bakers: bakers, base: i === 0 };
+    });
+    var html = '<thead><tr>' + heads.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      html += '<tr' + (r.base ? ' class="base"' : '') + '>'
+        + '<td>' + r.label + '</td>'
+        + '<td>' + r.hours + ' h</td>'
+        + '<td>' + fmt(r.pcs) + '</td>'
+        + '<td>' + r.mitads + '</td>'
+        + '<td>' + r.add + '</td>'
+        + '<td>' + r.bakers + '</td>'
+        + '</tr>';
+    });
+    html += '</tbody>';
+    t.innerHTML = html;
+  }
+
+  var INV_QUESTIONS = [
+    { cat: ['Machinery', 'ማሽነሪ'], q: [
+      ['How many mitads are working today, and how many are idle?', 'ዛሬ ስንት ሚጣዶች እየሠሩ ናቸው፣ ስንቱስ ተቀምጧል?'],
+      ['What is the measured bake time per injera (minutes)?', 'አንድ እንጀራ ለመጋገር ስንት ደቂቃ ይፈጅታል?'],
+      ['What shift pattern runs now (hours/day, days/week)?', 'የሥራ ፈረቃ አሁን እንዴት ነው (ሰዓት/ቀን፣ ቀን/ሳምንት)?'],
+      ['How many bakers per 3 mitads, and how many shifts?', 'ለ3 ሚጣድ ስንት ጋጋሪ፣ ስንት ፈረቃ?'],
+      ['What is the overtime rate and maximum overtime allowed?', 'የትርፍ ሰዓት ክፍያና የተፈቀደው ጣሪያ ስንት ነው?'],
+      ['What does one additional mitad cost, including installation?', 'አንድ ተጨማሪ ሚጣድ ከመገጣጠም ጋር ስንት ያስከፍላል?'],
+      ['What is the expected life of a mitad?', 'የአንድ ሚጣድ ዕድሜ ስንት ነው?'],
+      ['What other machinery is needed for 5,000/day (mixer, fermentation, packaging)?', 'ለ5,000/ቀን ሌላ ምን ማሽነሪ ያስፈልጋል (ማደባለቂያ፣ መፍላት፣ ማሸጊያ)?']
+    ]},
+    { cat: ['Marketing', 'ግብይት'], q: [
+      ['What is the monthly marketing budget?', 'ወርሃዊ የግብይት በጀት ስንት ነው?'],
+      ['Which channels do you use (TikTok, Telegram, radio, field)?', 'የትኞቹን መንገዶች ትጠቀማላችሁ (ቲክቶክ፣ ቴሌግራም፣ ራዲዮ፣ በአካል)?'],
+      ['What is the cost per acquired customer?', 'አንድ ደንበኛ ለማግኘት ስንት ያስከፍላል?'],
+      ['What sales lift do you expect from marketing?', 'ከግብይት ምን ያህል የሽያጭ ጭማሪ ትጠብቃላችሁ?'],
+      ['Is marketing in-house or through an agency?', 'ግብይቱ በውስጥ ነው ወይስ በኤጀንሲ?'],
+      ['What is the launch spend for the 5,000/day plan?', 'ለ5,000/ቀን እቅድ የማስጀመሪያ ወጪ ስንት ነው?'],
+      ['What is the repeat-purchase / retention rate?', 'የደጋጋሚ ግዢ / የደንበኛ ማቆየት መጠን ስንት ነው?'],
+      ['What promotions are planned and what do they cost?', 'ምን ዓይነት ማስተዋወቂያዎች ታቅደዋል ወጪያቸውስ?']
+    ]},
+    { cat: ['Working capital', 'የሥራ ካፒታል'], q: [
+      ['What is the monthly payroll for all staff at 5,000/day?', 'በ5,000/ቀን ለሁሉም ሠራተኞች ወርሃዊ ደመወዝ ስንት ነው?'],
+      ['How many quintals of teff per month at 5,000/day?', 'በ5,000/ቀን በወር ስንት ኩንታል ጤፍ ያስፈልጋል?'],
+      ['What is the teff price per quintal?', 'የአንድ ኩንታል ጤፍ ዋጋ ስንት ነው?'],
+      ['How many days of teff stock should be held?', 'ስንት ቀን ጤፍ ክምችት መያዝ አለበት?'],
+      ['What is the monthly fenugreek / other input cost?', 'ወርሃዊ የሽምብራ / ሌሎች ግብዓት ወጪ ስንት ነው?'],
+      ['What is the monthly packaging material cost?', 'ወርሃዊ የማሸጊያ ቁሳቁስ ወጪ ስንት ነው?'],
+      ['What are monthly rent, electricity and water?', 'ወርሃዊ ኪራይ፣ ኤሌክትሪክና ውሃ ስንት ነው?'],
+      ['What is the cash conversion cycle (days to collect)?', 'የገንዘብ ዑደት (ለመሰብሰብ ስንት ቀን) ስንት ነው?']
+    ]},
+    { cat: ['Delivery units', 'የማድረሻ አሃዶች'], q: [
+      ['How many bikes are needed at 5,000/day?', 'በ5,000/ቀን ስንት ሞተር ሳይክል ያስፈልጋል?'],
+      ['What is the cost per bike with box?', 'አንድ ሳይክል ከሳጥን ጋር ስንት ያስከፍላል?'],
+      ['How many riders, and what is monthly pay?', 'ስንት አሽከርካሪ፣ ወርሃዊ ክፍያውስ?'],
+      ['Is a three-wheel needed, and at what cost?', 'ባለሶስት ጎማ ያስፈልጋል? ወጪውስ?'],
+      ['What is the delivery charge per order?', 'በአንድ ትዕዛዝ የማድረሻ ክፍያ ስንት ነው?'],
+      ['What is the monthly fuel / electricity for delivery?', 'ወርሃዊ የማድረሻ ነዳጅ / ኤሌክትሪክ ስንት ነው?'],
+      ['What is maintenance per bike per month?', 'በወር ለአንድ ሳይክል ጥገና ስንት ነው?'],
+      ['What is insurance / registration per vehicle?', 'ለአንድ ተሽከርካሪ የመድን / ምዝገባ ስንት ነው?']
+    ]},
+    { cat: ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች'], q: [
+      ['What office equipment is needed (desktop, printer, furniture)?', 'ምን የቢሮ መሣሪያ ያስፈልጋል (ዴስክቶፕ፣ ፕሪንተር፣ ፈርኒቸር)?'],
+      ['What is the cost of each item?', 'የእያንዳንዱ ዕቃ ዋጋ ስንት ነው?'],
+      ['What is the ERP / software licence cost?', 'የERP / ሶፍትዌር ፈቃድ ዋጋ ስንት ነው?'],
+      ['What is the monthly internet and phone cost?', 'ወርሃዊ ኢንተርኔትና ስልክ ወጪ ስንት ነው?'],
+      ['What is the stationery / consumables cost per month?', 'ወርሃዊ የጽሕፈት መሣሪያ / ተጠቃሚ ዕቃ ወጪ ስንት ነው?'],
+      ['What is the office rent (if separate)?', 'የቢሮ ኪራይ (የተለየ ከሆነ) ስንት ነው?'],
+      ['Who are the admin staff and their salaries?', 'የአስተዳደር ሠራተኞች እነማን ናቸው፣ ደመወዛቸውስ?'],
+      ['What is the annual insurance / registration cost?', 'ዓመታዊ የመድን / ምዝገባ ወጪ ስንት ነው?']
+    ]}
+  ];
+
+  function renderQuestions(sel) {
+    var host = document.getElementById(sel);
+    if (!host) return;
+    host.innerHTML = '';
+    INV_QUESTIONS.forEach(function (g) {
+      var card = el('div', 'q-group');
+      card.appendChild(el('h4', null, am() ? g.cat[1] : g.cat[0]));
+      var ol = el('ol');
+      g.q.forEach(function (pair) {
+        ol.appendChild(el('li', null, am() ? pair[1] : pair[0]));
+      });
+      card.appendChild(ol);
+      host.appendChild(card);
+    });
+  }
+
+  function renderInvestmentDetail(m) {
+    renderModelTable(m);
+    // ---- Immediate line cards ----
+    var im = document.getElementById('imLineCards');
+    if (im) {
+      im.innerHTML = '';
+      im.appendChild(lcCard({
+        title: 'Additional mitad table × ' + m.addMitads,
+        titleAm: 'ተጨማሪ የሚጣድ ጠረጴዛ × ' + m.addMitads,
+        cost: money(m.addMitads * I.mitadCost),
+        necessity: 'To reach 5,000 pcs/day. At ' + m.bake + ' min per injera, one mitad on two shifts (' + m.hours + ' h) makes ' + fmt(m.pcsPerMitad) + ' pcs/day. ' + m.mitadsNeeded + ' mitads are needed, so ' + m.addMitads + ' more than today\'s ' + m.currentMitads + '.',
+        efficiency: fmt(m.pcsPerHour) + ' pcs/hour per mitad; 1 baker per 3 mitads (' + Math.ceil(m.mitadsNeeded / 3) + ' bakers/shift, ' + (Math.ceil(m.mitadsNeeded / 3) * 2) + ' over two shifts); overtime covers peak hours.',
+        saving: 'Fixed cost per piece falls from ' + dec(E.fixedPerPiece1200, 2) + ' to ' + dec(E.fixedPerPiece5000, 2) + ' ETB.',
+        impact: '+' + fmt(m.target - m.current) + ' pcs/day → +' + fmt(m.addSalesDay) + ' ETB sales/day → +' + fmt(m.addSalesMonth) + ' ETB/month at ' + m.price + ' ETB/piece (white teff).',
+        badges: [{ text: am() ? 'ተጨማሪ አቅም' : 'Capacity', cls: 'ok' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Delivery bikes with boxes × 3',
+        titleAm: 'የማድረሻ ሞተር ሳይክሎች × 3',
+        cost: money(I.bikesCost),
+        necessity: 'Deliver 100 orders/day to retail and HORECA without renting vehicles.',
+        efficiency: 'Three bikes cover the daily route; boxes keep injera warm and intact.',
+        saving: 'Avoids ' + money(I.bikeNetLow) + '–' + money(I.bikeNetHigh) + '/month after rider pay.',
+        impact: 'Carries the added ' + fmt(m.target - m.current) + ' pcs/day to customers.',
+        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Electric Safi cargo three-wheel × 1',
+        titleAm: 'የኤሌክትሪክ ባለሶስት ጎማ × 1',
+        cost: money(I.threeWheelCost),
+        necessity: 'Bulk HORECA deliveries and heavy loads.',
+        efficiency: 'Electric running cost about ' + fmt(I.electricDaily) + ' ETB/day versus rented transport.',
+        saving: 'Avoids ' + money(I.rentalMonthly) + ' rental + ' + money(I.electricDaily * 30) + ' electricity − ' + money(I.driverMonthly) + ' driver = ' + money(I.threeWheelNet) + '/month.',
+        impact: 'Covers bulk orders; resale ' + money(I.resaleValue) + ' at year 10. Payback ' + I.threeWheelPayback + ' months.',
+        badges: [{ text: am() ? 'ማድረሻ' : 'Delivery', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Marketing (1 month)',
+        titleAm: 'ግብይት (የ1 ወር)',
+        cost: money(I.marketingMonthly),
+        necessity: 'Fill the added capacity with demand.',
+        efficiency: I.followers + ' TikTok followers; targeted local push.',
+        saving: 'No direct cash saving.',
+        impact: 'Demand support for 5,000/day.',
+        badges: [{ text: am() ? 'ግብይት' : 'Marketing', cls: 'warn' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Working capital',
+        titleAm: 'የሥራ ካፒታል',
+        cost: money(I.workingCapital),
+        necessity: 'Fund teff, inputs, payroll and packaging before sales cash arrives.',
+        efficiency: 'Smooths day-to-day cash flow.',
+        saving: 'Avoids stock-outs and emergency buying.',
+        impact: 'Keeps the 5,000/day line running without stoppage.',
+        badges: [{ text: am() ? 'የሥራ ካፒታል' : 'Working capital', cls: 'warn' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Desktop & printer',
+        titleAm: 'ዴስክቶፕና ማተሚያ',
+        cost: money(I.officeDesktopPrinter),
+        necessity: 'Office admin, orders, invoices and production tracking.',
+        efficiency: 'Replaces manual record keeping.',
+        saving: 'Not quantified.',
+        impact: 'Supports order and production control.',
+        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+      }));
+      im.appendChild(lcCard({
+        title: 'Yadea electric scooter · Production Manager',
+        titleAm: 'የያዴአ ስኩተር · የምርት ሥራ አስኪያጅ',
+        cost: money(I.scooterYadea),
+        necessity: 'Production-manager mobility between site, suppliers and customers.',
+        efficiency: 'Low running cost, electric.',
+        saving: 'Not quantified.',
+        impact: 'Faster supervision of the ' + m.mitadsNeeded + '-mitad line.',
+        badges: [{ text: am() ? 'ቢሮ' : 'Office', cls: 'frame' }]
+      }));
+    }
+
+    // ---- Immediate categories ----
+    var imc = document.getElementById('imCategories');
+    if (imc) {
+      imc.innerHTML = '';
+      imc.appendChild(catCard({ en: 'Machineries', am: 'ማሽነሪዎች', lines: [
+        { label: 'Additional mitad × ' + m.addMitads, cost: money(m.addMitads * I.mitadCost), value: m.addMitads * I.mitadCost }
+      ]}));
+      imc.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
+        { label: 'Marketing (1 month)', cost: money(I.marketingMonthly), value: I.marketingMonthly }
+      ]}));
+      imc.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
+        { label: 'Working capital', cost: money(I.workingCapital), value: I.workingCapital }
+      ]}));
+      imc.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
+        { label: 'Bikes × 3', cost: money(I.bikesCost), value: I.bikesCost },
+        { label: 'Three-wheel × 1', cost: money(I.threeWheelCost), value: I.threeWheelCost }
+      ]}));
+      imc.appendChild(catCard({ en: 'Office equipment & items', am: 'የቢሮ መሣሪያና ዕቃዎች', lines: [
+        { label: 'Desktop & printer', cost: money(I.officeDesktopPrinter), value: I.officeDesktopPrinter },
+        { label: 'Yadea scooter', cost: money(I.scooterYadea), value: I.scooterYadea }
+      ]}));
+      imc.appendChild(catCard({ en: 'Contingency', am: 'ድንገተኛ', lines: [
+        { label: '3% on costed lines', cost: money(m.contingency), value: m.contingency }
+      ]}));
+    }
+
+    // ---- Six month line cards ----
+    var sx = document.getElementById('sixLineCards');
+    if (sx) {
+      sx.innerHTML = '';
+      [
+        ['Cultural bread equipment', 'የባህላዊ ዳቦ መሣሪያ', 'Ovens, moulds and work tables for dabo and cultural breads.', 'Batch baking alongside injera.'],
+        ['Baltena packing & labelling', 'የባልቲና ማሸጊያና መለያ', 'Sealing, labels and shelf-ready packs for 45 Baltina items.', 'Retail-ready packs extend shelf life.'],
+        ['Dried fruit sourcing & packing', 'የደረቅ ፍራፍሬ ግዥና ማሸጊያ', 'Drying, sorting and packing for 7 dried-fruit lines.', 'Longer shelf life and export potential.'],
+        ['Working capital', 'የሥራ ካፒታል', 'Funds inputs and payroll for the new lines.', 'Smooth ramp-up of the new products.']
+      ].forEach(function (r) {
+        sx.appendChild(lcCard({
+          title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
+          necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }]
+        }));
+      });
+    }
+    var sc = document.getElementById('sixCategories');
+    if (sc) {
+      sc.innerHTML = '';
+      [['Machineries', 'ማሽነሪዎች', 'Cultural bread equipment'],
+       ['Marketing', 'ግብይት', 'Launch marketing'],
+       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
+       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
+       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+        sc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
+      });
+    }
+
+    // ---- Strategic line cards ----
+    var st = document.getElementById('stLineCards');
+    if (st) {
+      st.innerHTML = '';
+      [
+        ['Peanut shelling equipment', 'የለውዝ ልጣጭ መሣሪያ', 'Shelling line for 1,000 kg raw/day at ~70% yield.', 'Higher recovery and less breakage.'],
+        ['Roasting & processing', 'መጠበስና ማቀነባበር', 'Roasters, flavourers and Halawa line.', 'Consistent quality across SKUs.'],
+        ['Packaging line', 'የማሸጊያ መስመር', 'Single-serve 1 oz packs and retail pouches.', 'Retail-ready, longer shelf life.'],
+        ['Working capital', 'የሥራ ካፒታል', 'Raw peanut procurement and payroll.', 'Smooth operation of the peanut line.']
+      ].forEach(function (r) {
+        st.appendChild(lcCard({
+          title: r[0], titleAm: r[1], cost: am() ? 'ይጠበቃል' : 'PENDING',
+          necessity: r[2], efficiency: r[3], saving: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          impact: am() ? 'ዋጋ ይጠበቃል' : 'PENDING — quote required',
+          badges: [{ text: am() ? 'ይጠበቃል' : 'PENDING', cls: 'bad' }]
+        }));
+      });
+    }
+    var stc = document.getElementById('stCategories');
+    if (stc) {
+      stc.innerHTML = '';
+      [['Machineries', 'ማሽነሪዎች', 'Shelling + roasting'],
+       ['Marketing', 'ግብይት', 'Launch marketing'],
+       ['Working capital', 'የሥራ ካፒታል', 'Working capital'],
+       ['Delivery units', 'የማድረሻ አሃዶች', 'Distribution'],
+       ['Office equipment & items', 'የቢሮ መሣሪያና ዕቃዎች', 'Office items']].forEach(function (r) {
+        stc.appendChild(catCard({ en: r[0], am: r[1], pending: true, lines: [{ label: r[2], cost: am() ? 'ይጠበቃል' : 'PENDING' }] }));
+      });
+    }
+
+    renderQuestions('imQuestions');
+    renderQuestions('sixQuestions');
+    renderQuestions('stQuestions');
+  }
+
+  function navigateInvestmentDetail(section) {
+    if (!section) section = 'immediate';
+    go('investment-detail');
+    $$('#investment-detail .inv-panel').forEach(function (p) {
+      p.style.display = p.getAttribute('data-panel') === section ? '' : 'none';
+    });
+    $$('#invDetailTabs button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-nav') === section);
+    });
+    try { localStorage.setItem('investmentDetailSection', section); } catch (e) { /* ignore */ }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  window.navigateInvestmentDetail = navigateInvestmentDetail;
 
   function renderBaltena() {
     var grid = $('#baltenaGrid');
@@ -619,55 +960,7 @@
 
   
 
-  function displayInvestmentImpacts() {
-    // Impact data for each line
-    var impacts = {
-      en: {
-        'Additional mitad table (new investment)': 'Enables production increase from 1,200 to 5,000 pcs/day (+380% capacity). Estimated additional monthly revenue: ' + fmt(5000 * 42) + ' ETB (at 42 ETB/piece white teff). Estimated additional monthly profit: ' + fmt(5000 * 42 * 0.30) + ' ETB (after 30% cost of goods). Cost: ' + money(I.mitadCost) + ' ETB upfront.',
-        'Delivery bikes with boxes': '3 bikes enable ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/month net savings after rider pay. Current: 100 orders/day × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/day gross revenue potential.',
-        'Electric Safi cargo three-wheel': 'Avoided ' + fmt(I.rentalMonthly) + ' ETB/month rental + 20 × 30 × ' + fmt(20) + ' ETB/month electricity savings − ' + fmt(I.driverMonthly) + ' ETB/month driver cost = ' + fmt(I.threeWheelNet) + ' ETB/month net savings. Payback: ' + I.threeWheelPayback + ' months. Resale at year 10: ' + money(I.resaleValue) + ' ETB (50%).',
-        'Marketing (1 month)': '1,900 TikTok followers · qualitative reach · cash ROI pending. No direct quantifiable savings at this stage.',
-        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB upfront. Provides cash flow support for daily operations. Enables purchase of ' + fmt(I.workingCapital/10) + ' quintal teff (≈ ' + fmt(I.workingCapital/10 * 42) + ' ETB value) per month.',
-        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB upfront. Enables office administration, customer orders, and production tracking. Cash saving not quantified at this stage.',
-        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB upfront. Enables production management mobility. Cash saving not quantified at this stage.'
-      },
-      am: {
-        'Additional mitad table (new investment)': 'በ1,200 እንጀራ/ቀን ለ5,000 እንጀራ/ቀን (+380% ተለው). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 ETB የቀን ወር ዕቃ: ' + fmt(5000 * 42) + ' ETB (በ42 ETB/ጦፎ እንጀራ). በ5,000 እንጀራ/ቀን ተለምለው 5000 × 42 × 0.30 ETB የቀን ወር ምርት: ' + fmt(5000 * 42 * 0.30) + ' ETB (በ30% ግብር ተግባር). ቁጥር: ' + money(I.mitadCost) + ' ETB በቀጥታ.',
-        'Delivery bikes with boxes': '3 ክርስቲያን: ' + fmt(I.bikeNetLow) + '–' + fmt(I.bikeNetHigh) + ' ETB/ቀን ተደጋጋሚ ተግቢ ጨምሮ ደመወዝ በኋላ. መጀመሪያ: 100 ትዕዛዝ/ቀን × 50–100 ETB = ' + fmt(100 * 75) + ' ETB/ቀን ገቢ ተሰርዕን.',
-        'Electric Safi cargo three-wheel': 'በ' + fmt(I.rentalMonthly) + ' ETB/ቀን ተለምለው የሚያስፈልገው የማሽነሪ ፎቶ ዋጋ ይተላለፈው + 20 × 30 × ' + fmt(20) + ' ETB/ቀን ኤሌክትሪክ ክልት ይቀጠለፈው − ' + fmt(I.driverMonthly) + ' ETB/ቀን ተሚናቸው ተለምለው = ' + fmt(I.threeWheelNet) + ' ETB/ቀን ተደጋጋሚ. ዋጋ መመለሻ: ' + I.threeWheelPayback + ' ቀናት. ተቃጠል ቀንተር ቀን: ' + money(I.resaleValue) + ' ETB (50%).',
-        'Marketing (1 month)': '1,900 TikTok ተክሊቶች · የተገለጽ ተለምለው · ልምድ ግምት አልተገናኘም። በዚህ ቀርቦ የተገለጸ ግምት አልተገናኘም።',
-        'Working capital': '1 × ' + money(I.workingCapital) + ' ETB በቀጥታ. የተለምለው ተለምለው ተግባር ለወርቅ ተለምለው. ተለምለው ተግባር ተለምለው ' + fmt(I.workingCapital/10) + ' ቀኛዎች በተገና ዋጋ (' + fmt(I.workingCapital/10 * 42) + ' ETB ገቢ) ወርተው ወር.',
-        'Desktop & printer for office facilities': '1 × ' + money(I.officeDesktopPrinter) + ' ETB በቀጥታ. በኮሚሽር እና ተቆታይልት ተለምለው ተገቢነት ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።',
-        'Yadea electric scooter · Production Manager': '1 × ' + money(I.scooterYadea) + ' ETB በቀጥታ. በተቀረበ ተገቢ ተገናኙ ተለምለው ተለምለው. ቁጥር ተለምለው ተግባር አልተሰላም።'
-      }
-    };
-    
-    // Get current language
-    var amFlag = document.body.getAttribute('data-am-text');
-    var lang = (amFlag && amFlag.includes('አማህበር')) ? 'am' : 'en';
-    
-    // Create impact cards container
-    var container = document.createElement('div');
-    container.className = 'impact-summary';
-    container.innerHTML = '<h3 data-en="Production & financial impact" data-am="ተለይቶች ተግቢዎችና ትርፍ">Production & financial impact</h3>';
-    
-    // Add each impact as a card
-    var labels = ['Additional mitad table (new investment)', 'Delivery bikes with boxes', 'Electric Safi cargo three-wheel', 'Marketing (1 month)', 'Working capital', 'Desktop & printer for office facilities', 'Yadea electric scooter · Production Manager'];
-    
-    labels.forEach(function(label) {
-      var card = document.createElement('div');
-      card.className = 'card small-card';
-      var impact = impacts[lang][label];
-      card.innerHTML = '<div class="card-head"><h4>' + label + '</h4></div><div class="card-body"><p>' + (impact || '') + '</p></div>';
-      container.appendChild(card);
-    });
-    
-    // Insert after the investment section div in index.html
-    var invDiv = document.querySelector('#investment');
-    if (invDiv) {
-      invDiv.parentNode.appendChild(container);
-    }
-  }function renderTeam() {
+  function renderTeam() {
     var grid = $('#teamGrid');
     if (!grid) return;
     grid.innerHTML = '';
@@ -1281,6 +1574,14 @@
     $$('.demo-nav button').forEach(function (b) { b.addEventListener('click', function () { demoGo(b.getAttribute('data-demo-page')); }); });
     $$('[data-demo-go]').forEach(function (el) { el.addEventListener('click', function () { demoGo(el.getAttribute('data-demo-go')); }); });
     $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { go(el.getAttribute('data-go')); }); });
+    $$('.invest-summary').forEach(function (c) {
+      function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
+      c.addEventListener('click', open);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    $$('#invDetailTabs button').forEach(function (b) {
+      b.addEventListener('click', function () { navigateInvestmentDetail(b.getAttribute('data-nav')); });
+    });
     $$('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var group = btn.getAttribute('data-tab-group');

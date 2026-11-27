@@ -76,7 +76,14 @@ window.BAREEDA_DATA = {
     "planAdditionalMitads": null,
     "fixedPerPiece5000": 1.24,
     "threePhasePower": true,
-    "currentNetMonthly": 182234.64
+    "currentNetMonthly": 182234.64,
+    "bakeMinutesPerInjera": 2.3,
+    "bakersPerMitadGroup": 3,
+    "shiftsPerDay": 2,
+    "shiftHours": 8,
+    "currentDaily": 1200,
+    "whitePricePerPiece": 42,
+    "redPricePerPiece": 40
   },
   "invest": {
     "bikesQty": 3,
@@ -97,6 +104,8 @@ window.BAREEDA_DATA = {
     "followers": 1900,
     "contingency": 0.03,
     "mitadCost": 60000,
+    "additionalMitads": 6,
+    "mitadCostTotal": 360000,
     "bikesCost": 120000,
     "bikeNetLow": 132000,
     "bikeNetHigh": 282000,
@@ -104,14 +113,14 @@ window.BAREEDA_DATA = {
     "threeWheelNet": 81400,
     "threeWheelPayback": 16.0,
     "resaleValue": 650000.0,
-    "immediateSubtotal": 2430000,
-    "immediateContingency": 45900,
-    "immediateTotal": 2475900,
+    "immediateSubtotal": 2730000,
+    "immediateContingency": 54900,
+    "immediateTotal": 2784900,
     "recurringMonthly": 76000,
     "workingCapital": 500000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
-    "contingencyBase": 1530000
+    "contingencyBase": 1830000
   },
   "assets": [
     {
