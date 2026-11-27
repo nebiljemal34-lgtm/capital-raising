@@ -167,11 +167,23 @@
     var g = $('#machineryGallery');
     if (!g) return;
     g.innerHTML = '';
+    var notice = $('#machineryNotice');
+    if (notice) {
+      var nameOnly = (D.assets || []).filter(function (a) { return a.photoName && !a.photoData; });
+      notice.innerHTML = nameOnly.length
+        ? '<div class="callout warn" style="margin-bottom:14px"><div class="ci">!</div><div><b>' +
+          (am() ? 'የተመዘገቡ ፎቶዎች ገና አልተጫኑም።' : 'Some photos were recorded by name only.') + '</b> <span>' +
+          (am() ? 'ከዚህ በታች ባለው Attach / Replace photo በኩል እንደገና ይስቀሉ።' : 'Re-attach them using the Attach / Replace photo control on each card below.') +
+          '</span></div></div>'
+        : '';
+    }
     (D.assets || []).forEach(function (a) {
       var card = el('div','machine-card');
       var shot = el('div','shot');
       if (a.photoData) {
         var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name); shot.appendChild(img);
+      } else if (a.photoName) {
+        shot.appendChild(el('span','name-only', (am() ? 'ዳግም ይስቀሉ፡ ' : 'Re-attach: ') + a.photoName));
       } else {
         shot.appendChild(el('span','ph-label', am() ? 'ፎቶ እየተጠበቀ' : 'Photo pending'));
       }
@@ -194,6 +206,14 @@
         facts.appendChild(fact);
       });
       body.appendChild(facts);
+      var up = el('label','machine-upload');
+      up.appendChild(el('span', null, a.photoData ? (am() ? 'ፎቶውን ቀይር' : 'Replace photo') : (am() ? 'ፎቶ አያይዝ' : 'Attach photo')));
+      var fi = document.createElement('input');
+      fi.type = 'file'; fi.accept = 'image/*';
+      fi.setAttribute('data-machine-photo', a.id);
+      fi.addEventListener('change', function () { var f = fi.files && fi.files[0]; if (f) attachGalleryPhoto(f, a.id); });
+      up.appendChild(fi);
+      body.appendChild(up);
       card.appendChild(body);
       g.appendChild(card);
     });
@@ -844,10 +864,12 @@
     if (options) options.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; i.appendChild(op); });
     return i;
   }
-  function processPhoto(file, tr) {
+  function compressPhoto(file, done) {
     var rd = new FileReader();
+    rd.onerror = function () { done(null); };
     rd.onload = function () {
       var img = new Image();
+      img.onerror = function () { done(null); };
       img.onload = function () {
         var max = 900;
         var sc = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
@@ -855,21 +877,30 @@
         cv.width = Math.max(1, Math.round(img.width * sc));
         cv.height = Math.max(1, Math.round(img.height * sc));
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        var data = cv.toDataURL('image/jpeg', 0.72);
-        tr.setAttribute('data-photo-name', file.name);
-        tr.setAttribute('data-photo-data', data);
-        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
-        var thumb = tr.querySelector('.entry-thumb'); if (thumb) thumb.src = data;
-        storeEntries(collectEntries()); refreshAfterEntry();
-      };
-      img.onerror = function () {
-        tr.setAttribute('data-photo-name', file.name);
-        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
-        storeEntries(collectEntries()); refreshAfterEntry();
+        done(cv.toDataURL('image/jpeg', 0.72));
       };
       img.src = rd.result;
     };
     rd.readAsDataURL(file);
+  }
+  function processPhoto(file, tr) {
+    compressPhoto(file, function (data) {
+      tr.setAttribute('data-photo-name', file.name);
+      if (data) tr.setAttribute('data-photo-data', data);
+      var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
+      var thumb = tr.querySelector('.entry-thumb'); if (thumb && data) thumb.src = data;
+      storeEntries(collectEntries()); refreshAfterEntry();
+    });
+  }
+  function attachGalleryPhoto(file, id) {
+    compressPhoto(file, function (data) {
+      var e = loadEntries();
+      var target = e.assets[id] || (e.customAssets || []).filter(function (c) { return c.id === id; })[0];
+      if (!target) return;
+      target.photoName = file.name;
+      if (data) target.photoData = data;
+      storeEntries(e); refreshAfterEntry();
+    });
   }
 
   function renderEntryForms() {

@@ -331,6 +331,12 @@ td.b{font-weight:600}
 @media(max-width:1100px){.machine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.machine-grid{grid-template-columns:1fr}}
 
+
+.machine-upload{display:inline-flex;align-items:center;gap:6px;margin-top:13px;border:1px solid var(--border);background:#f7f0e2;border-radius:8px;padding:7px 11px;font-size:10.5px;font-weight:700;cursor:pointer;color:var(--navy-700);letter-spacing:.03em}
+.machine-upload:hover{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
+.machine-upload input{display:none}
+.machine-card .shot .name-only{font-family:var(--font-display);letter-spacing:.08em;font-size:10px;color:var(--danger);background:var(--danger-soft);border-radius:6px;padding:5px 8px;margin:8px;text-align:center}
+
 /* ---------- video reference & ERP demo cards ---------- */
 .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .video-card{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--card);box-shadow:var(--shadow);min-width:0}
@@ -787,6 +793,7 @@ td.b{font-weight:600}
         <div class="grid g3"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="One-time licence" data-am="የአንድ ጊዜ ፈቃድ">One-time licence</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
       </div>
       <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery gallery" data-am="የማሽነሪ ማዕከለ-ስዕላት">Machinery gallery</h2><p data-en="Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage." data-am="የተሰቀሉ ፎቶዎችና የገቡ ዝርዝሮች እዚህ በራስ-ሰር ይታያሉ። ትላልቅ ፎቶዎች ለአሳሽ ማከማቻ ይጨመቃሉ።">Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from Data entry" data-am="ከመረጃ ማስገባት ቀጥታ">Live from Data entry</span></span></div>
+        <div id="machineryNotice"></div>
         <div class="machine-grid" id="machineryGallery"></div>
       </div>
     </div>
@@ -5900,11 +5907,23 @@ window.BAREEDA_DATA = {
     var g = $('#machineryGallery');
     if (!g) return;
     g.innerHTML = '';
+    var notice = $('#machineryNotice');
+    if (notice) {
+      var nameOnly = (D.assets || []).filter(function (a) { return a.photoName && !a.photoData; });
+      notice.innerHTML = nameOnly.length
+        ? '<div class="callout warn" style="margin-bottom:14px"><div class="ci">!</div><div><b>' +
+          (am() ? 'የተመዘገቡ ፎቶዎች ገና አልተጫኑም።' : 'Some photos were recorded by name only.') + '</b> <span>' +
+          (am() ? 'ከዚህ በታች ባለው Attach / Replace photo በኩል እንደገና ይስቀሉ።' : 'Re-attach them using the Attach / Replace photo control on each card below.') +
+          '</span></div></div>'
+        : '';
+    }
     (D.assets || []).forEach(function (a) {
       var card = el('div','machine-card');
       var shot = el('div','shot');
       if (a.photoData) {
         var img = el('img'); img.src = a.photoData; img.alt = a.photoName || tx(a.name); shot.appendChild(img);
+      } else if (a.photoName) {
+        shot.appendChild(el('span','name-only', (am() ? 'ዳግም ይስቀሉ፡ ' : 'Re-attach: ') + a.photoName));
       } else {
         shot.appendChild(el('span','ph-label', am() ? 'ፎቶ እየተጠበቀ' : 'Photo pending'));
       }
@@ -5927,6 +5946,14 @@ window.BAREEDA_DATA = {
         facts.appendChild(fact);
       });
       body.appendChild(facts);
+      var up = el('label','machine-upload');
+      up.appendChild(el('span', null, a.photoData ? (am() ? 'ፎቶውን ቀይር' : 'Replace photo') : (am() ? 'ፎቶ አያይዝ' : 'Attach photo')));
+      var fi = document.createElement('input');
+      fi.type = 'file'; fi.accept = 'image/*';
+      fi.setAttribute('data-machine-photo', a.id);
+      fi.addEventListener('change', function () { var f = fi.files && fi.files[0]; if (f) attachGalleryPhoto(f, a.id); });
+      up.appendChild(fi);
+      body.appendChild(up);
       card.appendChild(body);
       g.appendChild(card);
     });
@@ -6577,10 +6604,12 @@ window.BAREEDA_DATA = {
     if (options) options.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; i.appendChild(op); });
     return i;
   }
-  function processPhoto(file, tr) {
+  function compressPhoto(file, done) {
     var rd = new FileReader();
+    rd.onerror = function () { done(null); };
     rd.onload = function () {
       var img = new Image();
+      img.onerror = function () { done(null); };
       img.onload = function () {
         var max = 900;
         var sc = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
@@ -6588,21 +6617,30 @@ window.BAREEDA_DATA = {
         cv.width = Math.max(1, Math.round(img.width * sc));
         cv.height = Math.max(1, Math.round(img.height * sc));
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-        var data = cv.toDataURL('image/jpeg', 0.72);
-        tr.setAttribute('data-photo-name', file.name);
-        tr.setAttribute('data-photo-data', data);
-        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
-        var thumb = tr.querySelector('.entry-thumb'); if (thumb) thumb.src = data;
-        storeEntries(collectEntries()); refreshAfterEntry();
-      };
-      img.onerror = function () {
-        tr.setAttribute('data-photo-name', file.name);
-        var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
-        storeEntries(collectEntries()); refreshAfterEntry();
+        done(cv.toDataURL('image/jpeg', 0.72));
       };
       img.src = rd.result;
     };
     rd.readAsDataURL(file);
+  }
+  function processPhoto(file, tr) {
+    compressPhoto(file, function (data) {
+      tr.setAttribute('data-photo-name', file.name);
+      if (data) tr.setAttribute('data-photo-data', data);
+      var lbl = tr.querySelector('.entry-photo-name'); if (lbl) lbl.textContent = file.name;
+      var thumb = tr.querySelector('.entry-thumb'); if (thumb && data) thumb.src = data;
+      storeEntries(collectEntries()); refreshAfterEntry();
+    });
+  }
+  function attachGalleryPhoto(file, id) {
+    compressPhoto(file, function (data) {
+      var e = loadEntries();
+      var target = e.assets[id] || (e.customAssets || []).filter(function (c) { return c.id === id; })[0];
+      if (!target) return;
+      target.photoName = file.name;
+      if (data) target.photoData = data;
+      storeEntries(e); refreshAfterEntry();
+    });
   }
 
   function renderEntryForms() {
