@@ -1070,8 +1070,6 @@ td.b{font-weight:600}
     <div class="lines-list" id="rlLineCards"></div>
     <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
     <div class="cat-grid" id="rlCategories"></div>
-    <h3 class="inv-subhead" data-en="Scope questions — 10 (Redline priorities)" data-am="ጥያቄዎች — 10 (አደገኛ ቅድሚያ)">Scope questions — 10 (Redline priorities)</h3>
-    <div class="q-groups" id="rlQuestions"></div>
   </div>
 
   <div class="inv-panel" data-panel="immediate-second" style="display:none">
@@ -6465,29 +6463,27 @@ window.BAREEDA_DATA = {
     if (rlCards) {
       rlCards.innerHTML = '';
       rlCards.appendChild(lcCard({
-        title: 'Working capital (computed from ERP)',
-        titleAm: 'የሥራ ካፒታል (ከERP የተሰላ)',
+        title: 'Working capital (ERP-based + bulk teff plan)',
+        titleAm: 'የሥራ ካፒታል (ከERP + የጅምላ ጤፍ እቅድ)',
         cost: money(I.workingCapital || 0),
         necessity: [
-          'Breaks first (Q2): cash to buy teff is the immediate blocker.',
-          'Current runway ~2 weeks (Q8); rent paid yearly from Sene 10, 2018 EC (Q9).',
-          'No own vehicles today; three-wheel Force deal 3,000 ETB/day (Q6).'
+          'Cash on hand now ~20,000 ETB (Q8); rent paid yearly from Sene 10, 2018 EC (Q9), no other arrears in next 90 days.',
+          'No own vehicles; three-wheel Force rental 3,000 ETB/day available (Q7).',
+          'Teff buying pattern now: ~800/day, purchase twice per month (Q3).'
         ],
         efficiency: [
-          'Formula: 14 days materials + 30 days fixed ops buffer.',
-          'ERP: planMaterial 29.59 ETB/piece × 5,000/day × 14/30 = 2,071,300 ETB.',
-          'Fixed ops (labour 120k + rent 42k + utilities 15k + other 9k) = 186,000/month → 30-day buffer 186,000 ETB.',
-          'Total 2,257,300 ETB, rounded to 2,260,000 ETB (no receivables/payables credit assumed).'
+          'Bulk teff (recommended): 50 quintals at 13,000 ETB/quintal including transport = 650,000 ETB (investor note: coming month prices expected to drop → bulk now secures discount).',
+          'ERP buffer model: 14 days materials (planMaterial 29.59×5000×14/30 = 2,071,300) + 30 days fixed ops (186,000) = 2,257,300 → rounded 2,260,000 ETB.',
+          'Marketing 50,000 ETB/month = digital marketing agencies (Q4). Meter upgrade 12→24 kW ~50,000 ETB all-in (Q6).'
         ],
         saving: [
-          'Avoids stoppage by securing teff stock ahead of cash gaps.',
-          'Enables buying from farmers ~12,000/quintal vs sample 16,000/quintal.'
+          'Bulk buy at 13,000/quintal (incl. transport) vs repeated small buys at ~16,000/quintal; farmer target ~12,000/quintal when available.'
         ],
         impact: [
-          'Covers input stock and operating cash buffer for ramp to 5,000/day.',
-          'No customers yet (Q5) — protects against delays while contacting prospects.'
+          'Covers teff stock strategy and operating buffer to ramp toward 5,000/day (no customers yet; prospects being prepared).',
+          'If only Redline funds arrive now, stated: “I think nothing” stops production first (Q10) — but teff cash remains the key watch item.'
         ],
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'ERP-based', cls: 'info' }]
+        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'Answers applied', cls: 'info' }]
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
@@ -6554,29 +6550,7 @@ window.BAREEDA_DATA = {
         { label: 'On WC? + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
       ]}));
     }
-    // Redline questions (10) based on Q1–Q10 + priorities
-    var rlQ = document.getElementById('rlQuestions');
-    if (rlQ) {
-      rlQ.innerHTML = '';
-      var rlQs = [
-        ['Confirm Redline order matches Q1: WC → Marketing → Bikes → Meter (12→24 kW) → Three-wheel only if possible?', 'የአደገኛ ቅድሚያ ቅደም ተከተል ከQ1 ጋር ይስማማል?'],
-        ['Working capital breaks first (Q2). What is the minimum cash needed this week to buy teff?', 'የሥራ ካፒታል መጀመሪያ ይበላሻል (Q2)። ዛሬ ጤፍ ለመግዛት የሚያስፈልገው ዝቅተኛ ገንዘብ ስንት ነው?'],
-        ['Teff now: buying ~1 qt for 16,000 ETB vs 12,000 from farmers. Confirm volumes and frequency at 800/day now.', 'ጤፍ፡ አሁን ~1 ኩንታል በ16,000 ከገበሬ በ12,000። በ800/ቀን መጠንና ድግግሞሽ ያረጋግጡ።'],
-        ['Marketing 50,000 ETB/month: what exactly is included (ads, materials, samples)?', 'ግብይት 50,000 ብር/ወር፡ ምን ይካትታል (ማስታወቂያ፣ ቁሳቁስ፣ ናሙና)?'],
-        ['Delivery bikes: 3×40,000 ETB + riders 6,000/month each. Confirm this is the plan now.', 'የማድረሻ ሳይክል፡ 3×40,000 + የአሽከርካሪ 6,000/ወር እያንዳንዱ። እቅዱ ይህ ነው?'],
-        ['Meter upgrade 12→24 kW: utility/application fees + any wiring? Confirm ~50,000 ETB and timeline.', 'የሜትር ማሻሻያ፡ የኃይል ክፍያ/አፕሊኬሽን + ሽቦ? ~50,000 ብርና ጊዜ ያረጋግጡ።'],
-        ['Three-wheel: not purchased now (moved to Second). Confirm rental fallback: 3,000 ETB/day deal still available?', 'ባለሶስት ጎማ፡ አሁን አይገዛም (ወደ ሁለተኛ ተዛወረ)። የኪራይ 3,000 ብር/ቀን አሁንም አለ?'],
-        ['Cash runway ~2 weeks (Q8). What is the exact cash on hand now?', 'የገንዘብ ጊዜ ~2 ሳምንት (Q8)። አሁን ያለ ገንዘብ ስንት ነው?'],
-        ['Rent paid yearly from Sene 10, 2018 EC (Q9). Any other rent/utilities arrears in next 90 days?', 'ኪራይ ከሰኔ 10 2018 ዓ.ም ጀምሮ በዓመት ተከፍሏል። ሌሎች ዕዳዎች በ90 ቀናት ውስጥ?'],
-        ['If you get only the Redline amount now, what stops production first?', 'አሁን የአደገኛ መጠን ብቻ ከተገኘ ምርት መጀመሪያ ምን ያቆመዋል?']
-      ];
-      var g = el('div', 'q-group');
-      g.appendChild(el('h4', null, am() ? 'አደገኛ ቅድሚያዎች' : 'Redline priorities'));
-      var ol = el('ol');
-      rlQs.forEach(function (pair) { ol.appendChild(el('li', null, am() ? pair[1] : pair[0])); });
-      g.appendChild(ol);
-      rlQ.appendChild(g);
-    }
+
     // ---- Second Immediate ----
     var siCards = document.getElementById('siLineCards');
     if (siCards) {
