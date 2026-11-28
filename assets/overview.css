@@ -161,9 +161,11 @@ a.dk-cite{color:var(--dk-accent);font-weight:700;border-bottom:1px dotted curren
 .dk-hero h1 em{font-style:normal;color:var(--dk-gold)}
 .dk-hero-am{font-family:var(--dk-am);font-weight:700;font-size:clamp(17px,1.8vw,26px);color:var(--dk-gold);margin-top:16px}
 .dk-hero-sub{font-size:clamp(15px,1.4vw,20px);color:var(--dk-cream2);max-width:60ch;margin-top:18px!important;line-height:1.5}
-.dk-hero-logo{position:relative;display:grid;place-items:center}
-.dk-hero-logo img{width:min(100%,460px);height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));animation:dk-float 9s ease-in-out infinite}
-.dk-hero-logo::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(227,168,87,.28),transparent 66%)}
+.dk-hero-logo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.dk-hero-logo .dk-hero-brand{width:min(52%,220px);height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45));position:relative;z-index:2}
+.dk-hero-photo-frame{position:relative;z-index:1;display:grid;place-items:center;width:min(100%,460px)}
+.dk-hero-photo-frame::before{content:"";position:absolute;inset:8% 10% 0;border-radius:50%;background:radial-gradient(circle,rgba(227,168,87,.34),rgba(255,107,53,.12) 45%,transparent 72%);filter:blur(2px)}
+.dk-hero-logo .dk-hero-cover-photo{width:100%;max-height:min(54vh,540px);height:auto;object-fit:contain;filter:drop-shadow(0 28px 44px rgba(0,0,0,.5)) drop-shadow(0 2px 0 rgba(247,234,210,.08));animation:dk-float 9s ease-in-out infinite;position:relative;z-index:1}
 @keyframes dk-float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 .dk-stage{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,107,53,.6);color:#ffb899;border-radius:999px;padding:6px 12px;font-family:var(--dk-display);font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 .dk-stage::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dk-ember);animation:dk-pulse 1.8s ease-in-out infinite}
@@ -342,7 +344,7 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
 @media(max-width:1000px){
   .dk-g2,.dk-g3,.dk-g4,.dk-g5,.dk-g-5-7,.dk-g-7-5,.dk-g-4-8,.dk-g-8-4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dk-g-5-7,.dk-g-7-5,.dk-g-4-8,.dk-g-8-4,.dk-hero .dk-in{grid-template-columns:1fr}
-  .dk-hero-logo{order:-1}.dk-hero-logo img{width:min(60%,260px)}
+  .dk-hero-logo{order:-1;gap:12px}.dk-hero-logo .dk-hero-brand{width:min(46%,180px)}.dk-hero-photo-frame{width:min(78vw,380px)}.dk-hero-logo .dk-hero-cover-photo{max-height:44vh}
   .dk-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
   .dk-flow div:nth-child(4)::after{display:none}
   .dk-pillars,.dk-mach{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -378,3 +380,19 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
   #overview .dk-r{opacity:1!important;transform:none!important}
   .dk-hbar i u{transition:none}
 }
+
+/* ---------- asset & equity card ---------- */
+.dk-ae-card{overflow:hidden}
+.dk-ae-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dk-ae-metric{padding:14px 16px;border:1px solid var(--dk-line);border-radius:14px;background:linear-gradient(180deg,rgba(227,168,87,.08),rgba(255,255,255,.02))}
+.dk-ae-bar{height:16px;border-radius:999px;background:rgba(127,127,127,.12);overflow:hidden;display:flex;border:1px solid var(--dk-line)}
+.dk-ae-bar i{display:block;height:100%;width:0;transition:width .6s ease}
+.dk-ae-bar .dk-ae-equity{background:linear-gradient(90deg,var(--dk-gold2),var(--dk-ember))}
+.dk-ae-bar .dk-ae-liab{background:linear-gradient(90deg,rgba(159,178,187,.85),rgba(159,178,187,.45))}
+.dk-ae-legend{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:10px;font-size:11px;color:var(--dk-muted)}
+.dk-ae-legend span{display:inline-flex;align-items:center;gap:8px}
+.dk-ae-legend b{color:var(--dk-text);font-weight:600}
+.dk-ae-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dk-ae-dot.equity{background:linear-gradient(90deg,var(--dk-gold2),var(--dk-ember))}
+.dk-ae-dot.liab{background:rgba(159,178,187,.65)}
+@media(max-width:720px){.dk-ae-grid{grid-template-columns:1fr}}
