@@ -549,3 +549,54 @@ td.b{font-weight:600}
   .chart svg{max-height:60mm}
   a{text-decoration:none}
 }
+
+/* ---------- asset summary cards ---------- */
+.asset-summary-wrap{margin:18px 0 22px}
+.asset-summary-head{margin-bottom:14px}
+.asset-summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.asset-card{grid-column:span 4;background:linear-gradient(180deg,#fffdf9 0%,#fff 100%);border:1px solid var(--border);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.asset-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-500),rgba(198,183,155,.15));opacity:.9}
+.asset-card.span6{grid-column:span 6}
+.asset-card.span12{grid-column:span 12}
+.asset-card .ac-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.asset-card .ac-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.asset-card .ac-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--info-soft);color:var(--navy-700);font-size:18px;flex:0 0 auto}
+.asset-card .ac-value{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);line-height:1;color:var(--navy-800);letter-spacing:-.01em;margin:2px 0 6px;word-break:break-word}
+.asset-card .ac-value small{font-family:var(--font-ui);font-size:.38em;color:var(--muted);letter-spacing:0;font-weight:600;margin-left:4px}
+.asset-card .ac-sub{font-size:12px;color:var(--muted);line-height:1.55}
+.asset-card .ac-lines{margin-top:14px;display:grid;gap:8px}
+.asset-card .ac-line{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--ink);padding-top:8px;border-top:1px dashed rgba(11,31,42,.1)}
+.asset-card .ac-line span{color:var(--muted)}
+.asset-card .ac-line b{font-weight:600;text-align:right}
+.asset-card .ac-foot{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.asset-card .ac-source{font-size:10px;color:var(--muted);line-height:1.4}
+.asset-card .ac-note{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* status variants */
+.asset-card.warning{border-color:#e5d5af;background:linear-gradient(180deg,#fffdf5 0%,#fff 100%)}
+.asset-card.warning::before{background:linear-gradient(90deg,var(--warning),#e5d5af)}
+.asset-card.warning .ac-icon{background:var(--warning-soft);color:var(--warning)}
+.asset-card.danger{border-color:rgba(164,59,42,.35);background:linear-gradient(180deg,#fff8f7 0%,#fff 100%);box-shadow:0 14px 30px -18px rgba(164,59,42,.45),var(--shadow)}
+.asset-card.danger::before{background:linear-gradient(90deg,var(--danger),#e8a095)}
+.asset-card.danger .ac-icon{background:var(--danger-soft);color:var(--danger)}
+.asset-card.danger .ac-value{color:var(--danger)}
+.asset-card .danger-sign{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--danger-soft);color:var(--danger);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(164,59,42,.2)}
+.asset-card .danger-sign .bang{width:18px;height:18px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}
+.asset-card .warn-sign{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--warning-soft);color:var(--warning);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid #e5d5af}
+.asset-card .warn-sign .bang{width:18px;height:18px;border-radius:50%;background:var(--warning);color:#fff;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}
+.asset-card .ac-progress{margin-top:12px;height:8px;background:#ece3d3;border-radius:999px;overflow:hidden}
+.asset-card .ac-progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--warning),#d7b06a);border-radius:999px}
+.asset-card.danger .ac-progress > span{background:linear-gradient(90deg,var(--danger),#e07a6c)}
+
+@media(max-width:1100px){
+  .asset-card{grid-column:span 6}
+  .asset-card.span12{grid-column:span 12}
+}
+@media(max-width:720px){
+  .asset-summary-grid{grid-template-columns:1fr}
+  .asset-card,.asset-card.span6,.asset-card.span12{grid-column:span 1}
+}
+@media print{
+  .asset-summary-grid{grid-template-columns:repeat(2,1fr)!important}
+  .asset-card{break-inside:avoid;box-shadow:none!important}
+}

@@ -81,7 +81,7 @@ window.BAREEDA_DATA = {
     "bakersPerMitadGroup": 3,
     "shiftsPerDay": 2,
     "shiftHours": 8,
-    "currentDaily": 800,
+    "currentDaily": 1200,
     "whitePricePerPiece": 42,
     "redPricePerPiece": 40
   },
@@ -480,6 +480,74 @@ window.BAREEDA_DATA = {
       }
     }
   ],
+  "assetSummary": {
+    "asOf": "2026-07-08",
+    "machinery": {
+      "label": { "en": "Machinery & related assets", "am": "ማሽነሪዎችና ተያያዥ ንብረቶች" },
+      "assetIds": ["C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C22"],
+      "evidence": "Actual · Register",
+      "note": { "en": "Physical production, utility and support assets registered in the asset register. Values pending where not yet captured.", "am": "በንብረት መዝገብ የተመዘገቡ የምርት፣ የአገልግሎትና የድጋፍ ንብረቶች። ያልተመዘገቡ ዋጋዎች እየተጠበቁ ናቸው።" }
+    },
+    "prepaidRent": {
+      "label": { "en": "Prepaid rental remaining", "am": "የቀረ ቀድሞ የተከፈለ ኪራይ" },
+      "amount": 365756.35,
+      "currency": "ETB",
+      "accountCode": "1200",
+      "accountName": "Prepaid Expenses",
+      "source": { "en": "Bareeda ERP Finance module · fin_account 1200 Prepaid Expenses", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1200 Prepaid Expenses" },
+      "asOf": "2026-07-08",
+      "evidence": "Actual · ERP",
+      "startNote": { "en": "Remaining from opening balance at rent/start period recorded in ERP (JV-2019-000001).", "am": "በERP ከተመዘገበው የኪራይ/መነሻ ጊዜ መክፈቻ ቀሪ ሒሳብ (JV-2019-000001)።" }
+    },
+    "cashOnHand": {
+      "label": { "en": "Cash on hand", "am": "በእጅ ያለ ጥሬ ገንዘብ" },
+      "amount": 5422.05,
+      "currency": "ETB",
+      "accountCode": "1000",
+      "accountName": "Cash on Hand",
+      "source": { "en": "Bareeda ERP Finance module · fin_account 1000 Cash on Hand", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1000 Cash on Hand" },
+      "asOf": "2026-07-08",
+      "evidence": "Actual · ERP",
+      "status": "danger",
+      "warning": { "en": "Danger: cash on hand is critically low. Immediate replenishment/monitoring required.", "am": "አደጋ፡ በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው። አፋጣኝ ማሟላት/ክትትል ያስፈልጋል።" }
+    },
+    "inventory": {
+      "teff": {
+        "label": { "en": "Teff inventory", "am": "የጤፍ ክምችት" },
+        "whiteKg": 200,
+        "redKg": 100,
+        "unit": "kg",
+        "evidence": "Reported · Stock",
+        "warningThresholdDays": 2,
+        "note": { "en": "Converted using ERP recipe total teff input (151.907 g per injera).", "am": "በERP የምጣኔ ጠቅላላ የጤፍ ግብዓት (151.907 ግራም በእንጀራ) ተቀይሯል።" }
+      },
+      "packaging": {
+        "label": { "en": "Packaging & labels", "am": "ማሸጊያና መለያዎች" },
+        "plasticKg": 30,
+        "labelsPcs": 300,
+        "evidence": "Reported · Stock",
+        "note": { "en": "Consumption coverage pending per-piece packaging/label rates.", "am": "የፍጆታ ሽፋን በእንጀራ የማሸጊያ/መለያ መጠን እየተጠበቀ ነው።" }
+      }
+    },
+    "otherAssets": {
+      "label": { "en": "Other assets", "am": "ሌሎች ንብረቶች" },
+      "groups": [
+        {
+          "id": "erp",
+          "label": { "en": "ERP software", "am": "የERP ሶፍትዌር" },
+          "assetIds": ["C21"],
+          "evidence": "Actual · B11 confirmed"
+        },
+        {
+          "id": "facility",
+          "label": { "en": "Warehouse / facility", "am": "መጋዘን / ተቋም" },
+          "assetIds": [],
+          "evidence": "Actual",
+          "note": { "en": "All registered assets owned except warehouse, which is rented with yearly rent paid.", "am": "ከተመዘገቡት ንብረቶች ሁሉ የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራየ ሲሆን ዓመታዊ ኪራይ ይከፈላል።" }
+        }
+      ]
+    }
+  },
   "team": [
     {
       "id": "D1",

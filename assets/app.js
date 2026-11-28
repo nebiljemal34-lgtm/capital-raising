@@ -226,6 +226,219 @@
     });
   }
 
+  function renderAssetSummary() {
+    var host = $('#assetSummaryCards');
+    if (!host) return;
+    host.innerHTML = '';
+    var S = D.assetSummary || {};
+    var ec = D.ec || {};
+    var teffPerPiece = Number(ec.teffTotalG) || 151.907;
+    var dailyCap = Number(ec.confirmedDaily) || 1200;
+
+    function chip(text, cls) {
+      var s = el('span', 'chip ' + (cls || 'frame'));
+      s.innerHTML = '<span class="d"></span>';
+      s.appendChild(document.createTextNode(text));
+      return s;
+    }
+    function line(label, value) {
+      var r = el('div', 'ac-line');
+      r.appendChild(el('span', null, label));
+      r.appendChild(el('b', null, value));
+      return r;
+    }
+    function card(opts) {
+      var c = el('article', 'asset-card' + (opts.span ? ' span' + opts.span : '') + (opts.status ? ' ' + opts.status : ''));
+      var top = el('div', 'ac-top');
+      var left = el('div');
+      left.appendChild(el('div', 'ac-label', opts.label));
+      top.appendChild(left);
+      if (opts.icon) top.appendChild(el('div', 'ac-icon', opts.icon));
+      c.appendChild(top);
+      if (opts.sign) c.appendChild(opts.sign);
+      if (opts.value != null) {
+        var v = el('div', 'ac-value');
+        v.innerHTML = opts.value;
+        c.appendChild(v);
+      }
+      if (opts.sub) c.appendChild(el('div', 'ac-sub', opts.sub));
+      if (opts.lines && opts.lines.length) {
+        var ls = el('div', 'ac-lines');
+        opts.lines.forEach(function (l) { ls.appendChild(l); });
+        c.appendChild(ls);
+      }
+      if (opts.progress != null) {
+        var p = el('div', 'ac-progress');
+        var bar = document.createElement('span');
+        bar.style.width = Math.max(0, Math.min(100, opts.progress)) + '%';
+        p.appendChild(bar);
+        c.appendChild(p);
+      }
+      if (opts.note) c.appendChild(el('div', 'ac-note', opts.note));
+      var foot = el('div', 'ac-foot');
+      (opts.chips || []).forEach(function (ch) { foot.appendChild(ch); });
+      if (opts.source) foot.appendChild(el('div', 'ac-source', opts.source));
+      if (foot.childNodes.length) c.appendChild(foot);
+      return c;
+    }
+    function dangerSign(text) {
+      var d = el('div', 'danger-sign');
+      d.innerHTML = '<span class="bang">!</span>';
+      d.appendChild(document.createTextNode(text));
+      return d;
+    }
+    function warnSign(text) {
+      var d = el('div', 'warn-sign');
+      d.innerHTML = '<span class="bang">!</span>';
+      d.appendChild(document.createTextNode(text));
+      return d;
+    }
+
+    // Machinery & related assets
+    var m = S.machinery || {};
+    var mIds = m.assetIds || [];
+    var mAssets = mIds.map(function (id) { return (D.assets || []).find(function (a) { return a.id === id; }); }).filter(Boolean);
+    var mCount = mAssets.length;
+    var mCostKnown = mAssets.filter(function (a) { return a.cost != null; });
+    var mValueKnown = mAssets.filter(function (a) { return a.value != null; });
+    var mCostSum = mCostKnown.reduce(function (s, a) { return s + Number(a.cost || 0); }, 0);
+    var mValueSum = mValueKnown.reduce(function (s, a) { return s + Number(a.value || 0); }, 0);
+    host.appendChild(card({
+      span: 4,
+      icon: '⚙',
+      label: tx(m.label) || (am() ? 'ማሽነሪዎችና ተያያዥ ንብረቶች' : 'Machinery & related assets'),
+      value: fmt(mCount) + '<small>' + (am() ? 'ንብረቶች' : 'assets') + '</small>',
+      sub: am() ? 'የማሽነሪዎችና ተያያዥ የምርት ንብረቶች ጠቅላላ ብዛት።' : 'Total count of machinery and related production assets.',
+      lines: [
+        line(am() ? 'የተመዘገቡ ንጥሎች' : 'Registered items', fmt(mCount)),
+        line(am() ? 'የታወቀ ዋጋ' : 'Known cost', mCostKnown.length ? money(mCostSum) : (am() ? 'እየተጠበቀ' : 'Pending')),
+        line(am() ? 'የታወቀ ወቅታዊ ዋጋ' : 'Known current value', mValueKnown.length ? money(mValueSum) : (am() ? 'እየተጠበቀ' : 'Pending'))
+      ],
+      chips: [chip(m.evidence || (am() ? 'እውነተኛ · መዝገብ' : 'Actual · Register'), 'actual')],
+      note: tx(m.note)
+    }));
+
+    // Prepaid rental remaining
+    var pr = S.prepaidRent || {};
+    host.appendChild(card({
+      span: 4,
+      icon: '🏢',
+      label: tx(pr.label) || (am() ? 'የቀረ ቀድሞ የተከፈለ ኪራይ' : 'Prepaid rental remaining'),
+      value: pr.amount != null ? fmt(pr.amount) + '<small>' + (pr.currency || 'ETB') + '</small>' : (am() ? 'እየተጠበቀ' : 'Pending'),
+      sub: tx(pr.startNote) || (am() ? 'ከኪራይ መጀመሪያ የቀረ ቀድሞ ክፍያ።' : 'Remaining prepaid rental from the start of rent.'),
+      lines: [
+        line(am() ? 'የERP መለያ' : 'ERP account', (pr.accountCode || '1200') + ' · ' + (pr.accountName || 'Prepaid Expenses')),
+        line(am() ? 'እንደ ቀን' : 'As of', pr.asOf || S.asOf || '—')
+      ],
+      chips: [chip(pr.evidence || (am() ? 'እውነተኛ · ERP' : 'Actual · ERP'), 'actual')],
+      source: tx(pr.source)
+    }));
+
+    // Cash on hand - DANGER
+    var cash = S.cashOnHand || {};
+    host.appendChild(card({
+      span: 4,
+      status: 'danger',
+      icon: '⚠',
+      label: tx(cash.label) || (am() ? 'በእጅ ያለ ጥሬ ገንዘብ' : 'Cash on hand'),
+      sign: dangerSign(am() ? 'አደጋ' : 'DANGER'),
+      value: cash.amount != null ? fmt(cash.amount) + '<small>' + (cash.currency || 'ETB') + '</small>' : (am() ? 'እየተጠበቀ' : 'Pending'),
+      sub: tx(cash.warning) || (am() ? 'በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው።' : 'Cash on hand is critically low.'),
+      lines: [
+        line(am() ? 'የERP መለያ' : 'ERP account', (cash.accountCode || '1000') + ' · ' + (cash.accountName || 'Cash on Hand')),
+        line(am() ? 'እንደ ቀን' : 'As of', cash.asOf || S.asOf || '—'),
+        line(am() ? 'ሁኔታ' : 'Status', am() ? 'አደገኛ / አፋጣኝ ትኩረት' : 'Danger / immediate attention')
+      ],
+      chips: [chip(cash.evidence || (am() ? 'እውነተኛ · ERP' : 'Actual · ERP'), 'actual'), chip(am() ? 'አደጋ' : 'DANGER', 'est')],
+      source: tx(cash.source)
+    }));
+
+    // Teff inventory
+    var inv = S.inventory || {};
+    var teff = inv.teff || {};
+    var whiteKg = Number(teff.whiteKg) || 0;
+    var redKg = Number(teff.redKg) || 0;
+    var totalKg = whiteKg + redKg;
+    var whitePcs = Math.floor((whiteKg * 1000) / teffPerPiece);
+    var redPcs = Math.floor((redKg * 1000) / teffPerPiece);
+    var totalPcs = Math.floor((totalKg * 1000) / teffPerPiece);
+    var coverageDays = dailyCap > 0 ? totalPcs / dailyCap : 0;
+    var lowStock = coverageDays < (Number(teff.warningThresholdDays) || 2);
+    host.appendChild(card({
+      span: 6,
+      status: lowStock ? 'warning' : '',
+      icon: '🌾',
+      label: tx(teff.label) || (am() ? 'የጤፍ ክምችት' : 'Teff inventory'),
+      sign: lowStock ? warnSign(am() ? 'ዝቅተኛ ክምችት' : 'LOW STOCK') : null,
+      value: fmt(totalKg) + '<small>kg</small>',
+      sub: am()
+        ? 'ነጭ ጤፍ ' + fmt(whiteKg) + ' ኪግ + ቀይ ጤፍ ' + fmt(redKg) + ' ኪግ። ለአሁኑ የ' + fmt(dailyCap) + ' እንጀራ/ቀን አቅም በቂ አይደለም።'
+        : 'White teff ' + fmt(whiteKg) + ' kg + red teff ' + fmt(redKg) + ' kg. Low for current ' + fmt(dailyCap) + ' pcs/day production capacity.',
+      lines: [
+        line(am() ? 'ነጭ ጤፍ እኩል እንጀራ' : 'White teff = injera pcs', fmt(whitePcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'ቀይ ጤፍ እኩል እንጀራ' : 'Red teff = injera pcs', fmt(redPcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'ጠቅላላ የሚመረት እንጀራ' : 'Total producible injera', fmt(totalPcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'በ1,200/ቀን ሽፋን' : 'Coverage at 1,200/day', coverageDays.toFixed(2) + (am() ? ' ቀናት' : ' days'))
+      ],
+      progress: Math.max(4, Math.min(100, (coverageDays / 7) * 100)),
+      chips: [chip(teff.evidence || (am() ? 'የተዘገበ · ክምችት' : 'Reported · Stock'), 'frame'), chip(am() ? '1,200/ቀን አቅም' : '1,200 pcs/day ref', 'plan')],
+      note: tx(teff.note) + (lowStock ? (am() ? ' ማስጠንቀቂያ፡ ክምችቱ ዝቅተኛ ነው እና ለተሰላው የቀን ምርት ብቻ የሚበቃ ነው።' : ' Warning: stock is low and only enough for the computed day production.') : '')
+    }));
+
+    // Packaging & labels
+    var pkg = inv.packaging || {};
+    host.appendChild(card({
+      span: 6,
+      icon: '📦',
+      label: tx(pkg.label) || (am() ? 'ማሸጊያና መለያዎች' : 'Packaging & labels'),
+      value: fmt(Number(pkg.plasticKg) || 0) + '<small>kg</small>',
+      sub: am() ? 'የማሸጊያ ፕላስቲክና የመለያ ክምችት።' : 'Packaging plastic and label stock on hand.',
+      lines: [
+        line(am() ? 'ፕላስቲክ ማሸጊያ' : 'Plastic packaging', fmt(Number(pkg.plasticKg) || 0) + ' kg'),
+        line(am() ? 'መለያዎች' : 'Labels', fmt(Number(pkg.labelsPcs) || 0) + (am() ? ' ፍሬ' : ' pcs'))
+      ],
+      chips: [chip(pkg.evidence || (am() ? 'የተዘገበ · ክምችት' : 'Reported · Stock'), 'frame')],
+      note: tx(pkg.note)
+    }));
+
+    // Other assets - separate cards
+    var other = S.otherAssets || {};
+    var groups = other.groups || [];
+    groups.forEach(function (g) {
+      var gAssets = (g.assetIds || []).map(function (id) { return (D.assets || []).find(function (a) { return a.id === id; }); }).filter(Boolean);
+      var gValue = gAssets.reduce(function (s, a) { return s + Number(a.value || 0); }, 0);
+      var gCost = gAssets.reduce(function (s, a) { return s + Number(a.cost || 0); }, 0);
+      var primary;
+      if (gAssets.length === 1 && gAssets[0].value != null) {
+        primary = fmt(gAssets[0].value) + '<small>ETB</small>';
+      } else if (gAssets.length === 1 && gAssets[0].cost != null) {
+        primary = fmt(gAssets[0].cost) + '<small>ETB</small>';
+      } else if (gAssets.length > 0) {
+        primary = fmt(gAssets.length) + '<small>' + (am() ? 'ንብረቶች' : 'assets') + '</small>';
+      } else {
+        primary = am() ? 'ተመዝግቧል' : 'Recorded';
+      }
+      var sub = tx(g.note) || (gAssets.length ? (am() ? 'የተመዘገበ ንብረት ማጠቃለያ።' : 'Registered asset summary.') : '');
+      var ls = [];
+      gAssets.forEach(function (a) {
+        ls.push(line(tx(a.name), a.value != null ? money(a.value) : (a.cost != null ? money(a.cost) + (am() ? ' (ዋጋ)' : ' (cost)') : (am() ? 'ዋጋ እየተጠበቀ' : 'Value pending'))));
+        if (a.cost != null && a.value != null) ls.push(line(am() ? 'የግዢ ዋጋ' : 'Purchase cost', money(a.cost)));
+      });
+      if (!gAssets.length && tx(g.note)) {
+        ls.push(line(am() ? 'ሁኔታ' : 'Status', am() ? 'ተመዝግቧል' : 'Recorded'));
+      }
+      host.appendChild(card({
+        span: 4,
+        icon: g.id === 'erp' ? '🖥' : '🏭',
+        label: tx(g.label) || g.id,
+        value: primary,
+        sub: sub,
+        lines: ls,
+        chips: [chip(g.evidence || (am() ? 'እውነተኛ' : 'Actual'), g.evidence && g.evidence.indexOf('Actual') > -1 ? 'actual' : 'frame')]
+      }));
+    });
+  }
+
   function renderCompany() {
     var body = $('#assetBody');
     if (!body) return;
@@ -1153,7 +1366,7 @@
   }
 
   function renderAll() {
-    renderHeadline(); renderDashboard(); renderCompany(); renderFinancials();
+    renderHeadline(); renderDashboard(); renderAssetSummary(); renderCompany(); renderFinancials();
     renderEconomics(); renderPlanEconomics(); renderFeasibility(); renderInvestment(); renderProducts();
     renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus(); renderNutSnacks();
     renderCustomers(); renderTeam(); renderProjections(); renderPeanutModel();

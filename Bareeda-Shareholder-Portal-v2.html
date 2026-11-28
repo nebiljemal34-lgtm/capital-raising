@@ -560,6 +560,57 @@ td.b{font-weight:600}
   a{text-decoration:none}
 }
 
+/* ---------- asset summary cards ---------- */
+.asset-summary-wrap{margin:18px 0 22px}
+.asset-summary-head{margin-bottom:14px}
+.asset-summary-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.asset-card{grid-column:span 4;background:linear-gradient(180deg,#fffdf9 0%,#fff 100%);border:1px solid var(--border);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;min-width:0}
+.asset-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-500),rgba(198,183,155,.15));opacity:.9}
+.asset-card.span6{grid-column:span 6}
+.asset-card.span12{grid-column:span 12}
+.asset-card .ac-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.asset-card .ac-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.asset-card .ac-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--info-soft);color:var(--navy-700);font-size:18px;flex:0 0 auto}
+.asset-card .ac-value{font-family:var(--font-display);font-size:clamp(30px,4vw,44px);line-height:1;color:var(--navy-800);letter-spacing:-.01em;margin:2px 0 6px;word-break:break-word}
+.asset-card .ac-value small{font-family:var(--font-ui);font-size:.38em;color:var(--muted);letter-spacing:0;font-weight:600;margin-left:4px}
+.asset-card .ac-sub{font-size:12px;color:var(--muted);line-height:1.55}
+.asset-card .ac-lines{margin-top:14px;display:grid;gap:8px}
+.asset-card .ac-line{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--ink);padding-top:8px;border-top:1px dashed rgba(11,31,42,.1)}
+.asset-card .ac-line span{color:var(--muted)}
+.asset-card .ac-line b{font-weight:600;text-align:right}
+.asset-card .ac-foot{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.asset-card .ac-source{font-size:10px;color:var(--muted);line-height:1.4}
+.asset-card .ac-note{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.5}
+
+/* status variants */
+.asset-card.warning{border-color:#e5d5af;background:linear-gradient(180deg,#fffdf5 0%,#fff 100%)}
+.asset-card.warning::before{background:linear-gradient(90deg,var(--warning),#e5d5af)}
+.asset-card.warning .ac-icon{background:var(--warning-soft);color:var(--warning)}
+.asset-card.danger{border-color:rgba(164,59,42,.35);background:linear-gradient(180deg,#fff8f7 0%,#fff 100%);box-shadow:0 14px 30px -18px rgba(164,59,42,.45),var(--shadow)}
+.asset-card.danger::before{background:linear-gradient(90deg,var(--danger),#e8a095)}
+.asset-card.danger .ac-icon{background:var(--danger-soft);color:var(--danger)}
+.asset-card.danger .ac-value{color:var(--danger)}
+.asset-card .danger-sign{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--danger-soft);color:var(--danger);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(164,59,42,.2)}
+.asset-card .danger-sign .bang{width:18px;height:18px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}
+.asset-card .warn-sign{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--warning-soft);color:var(--warning);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid #e5d5af}
+.asset-card .warn-sign .bang{width:18px;height:18px;border-radius:50%;background:var(--warning);color:#fff;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}
+.asset-card .ac-progress{margin-top:12px;height:8px;background:#ece3d3;border-radius:999px;overflow:hidden}
+.asset-card .ac-progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--warning),#d7b06a);border-radius:999px}
+.asset-card.danger .ac-progress > span{background:linear-gradient(90deg,var(--danger),#e07a6c)}
+
+@media(max-width:1100px){
+  .asset-card{grid-column:span 6}
+  .asset-card.span12{grid-column:span 12}
+}
+@media(max-width:720px){
+  .asset-summary-grid{grid-template-columns:1fr}
+  .asset-card,.asset-card.span6,.asset-card.span12{grid-column:span 1}
+}
+@media print{
+  .asset-summary-grid{grid-template-columns:repeat(2,1fr)!important}
+  .asset-card{break-inside:avoid;box-shadow:none!important}
+}
+
 /* ==================================================================
    BAREEDA v2 - OVERVIEW INVESTOR DECK
    Scoped to #overview. Uses the Bareeda brand palette (ink / cream /
@@ -1959,6 +2010,18 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
       <div class="sub" data-en="Assets were not previously registered with values. This module becomes the asset register; the financial position will be revised from it." data-am="ንብረቶች በዋጋ አስቀድመው አልተመዘገቡም። ይህ ሞዱል የንብረት መዝገብ ይሆናል፤ የፋይናንስ ሁኔታም ከእሱ ይሻሻላል።">Assets were not previously registered with values. This module becomes the asset register; the financial position will be revised from it.</div></div>
       <div class="head-tools"><span class="chip actual"><span class="d"></span><span data-en="Legal facts: actual" data-am="ሕጋዊ ጉዳዮች፡ እውነተኛ">Legal facts: actual</span></span><span class="chip frame"><span class="d"></span><span data-en="Asset values: pending" data-am="የንብረት ዋጋዎች፡ እየተጠበቁ">Asset values: pending</span></span></div>
     </div>
+
+    <div class="asset-summary-wrap">
+      <div class="card-head asset-summary-head">
+        <div>
+          <h2 data-en="Asset summary" data-am="የንብረት ማጠቃለያ">Asset summary</h2>
+          <p data-en="Quick view of key assets, stock coverage, and financial holdings. Detailed register remains below." data-am="የዋና ንብረቶች፣ የክምችት ሽፋንና የፋይናንስ ይዞታዎች ፈጣን እይታ። ዝርዝር መዝገቡ ከታች ይቀጥላል።">Quick view of key assets, stock coverage, and financial holdings. Detailed register remains below.</p>
+        </div>
+        <span class="chip frame"><span class="d"></span><span data-en="Summary cards" data-am="ማጠቃለያ ካርዶች">Summary cards</span></span>
+      </div>
+      <div class="asset-summary-grid" id="assetSummaryCards" aria-live="polite"></div>
+    </div>
+
     <div class="grid g6">
       <div class="card span5"><div class="card-head"><div><h2 data-en="Legal identity" data-am="ሕጋዊ መለያ">Legal identity</h2><p data-en="As registered in Dire Dawa" data-am="በድሬዳዋ እንደተመዘገበ">As registered in Dire Dawa</p></div></div>
         <div class="stat-line"><span data-en="Legal name" data-am="ሕጋዊ ስም">Legal name</span><b>Dire Nuts Agro Processing Trading PLC</b></div>
@@ -2115,7 +2178,7 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
     <div class="card invest-summary redline" data-section="immediate-redline" tabindex="0" role="button">
       <div class="card-head"><div><h2 data-en="1a · Redline Immediate" data-am="1ሀ · አደገኛ ፈጣን">1a · Redline Immediate</h2><p data-en="Survival: stop loss now" data-am="መትረፍ፡ ኪሳራን አሁን አቁም">Survival: stop loss now</p></div><span class="badge bad" data-en="⚠ Danger" data-am="⚠ አደገኛ">⚠ Danger</span></div>
       <div class="inv-metrics">
-        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="800 → 2,400 pcs/day (target)" data-am="800 → 2,400 በቀን (ኢላማ)">800 → 2,400 pcs/day (target)</div></div>
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="1,200 → 2,400 pcs/day (target)" data-am="1,200 → 2,400 በቀን (ኢላማ)">1,200 → 2,400 pcs/day (target)</div></div>
         <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v" id="rlCostSaved">—</div><div class="n" data-en="delivery &amp; meter enablers" data-am="የማድረሻና የሜትር አቅም">delivery &amp; meter enablers</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="rlInvest">—</div><div class="n" data-en="WC, marketing, bikes, meter" data-am="የሥራ ካፒታል፣ ግብይት፣ ሳይክል፣ ሜትር">WC, marketing, bikes, meter</div></div>
         <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
@@ -2125,7 +2188,7 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
     <div class="card invest-summary secondline" data-section="immediate-second" tabindex="0" role="button">
       <div class="card-head"><div><h2 data-en="1b · Second Immediate" data-am="1ለ · ሁለተኛ ፈጣን">1b · Second Immediate</h2><p data-en="After survival is secured" data-am="መትረፍ ከተጠናቀቀ በኋላ">After survival is secured</p></div><span class="badge warn" data-en="⚠ Priority 2" data-am="⚠ ቅድሚያ 2">⚠ Priority 2</span></div>
       <div class="inv-metrics">
-        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="siAddSales">—</div><div class="n" data-en="800 → 5,000 pcs/day (with mitads)" data-am="800 → 5,000 በቀን (በሚጣዶች)">800 → 5,000 pcs/day (with mitads)</div></div>
+        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="siAddSales">—</div><div class="n" data-en="1,200 → 5,000 pcs/day (with mitads)" data-am="1,200 → 5,000 በቀን (በሚጣዶች)">1,200 → 5,000 pcs/day (with mitads)</div></div>
         <div class="inv-metric"><div class="k" data-en="Products gained / day" data-am="የተጨመሩ ምርቶች / ቀን">Products gained / day</div><div class="v" id="siProdGain">—</div><div class="n" data-en="from extra mitads" data-am="ከተጨማሪ ሚጣዶች">from extra mitads</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="siInvest">—</div><div class="n" data-en="mitads, office, scooter, three-wheel?" data-am="ሚጣዶች፣ ቢሮ፣ ስኩተር፣ ሶስት ጎማ?">mitads, office, scooter, three-wheel?</div></div>
         <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="siPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
@@ -2630,7 +2693,7 @@ window.BAREEDA_DATA = {
     "bakersPerMitadGroup": 3,
     "shiftsPerDay": 2,
     "shiftHours": 8,
-    "currentDaily": 800,
+    "currentDaily": 1200,
     "whitePricePerPiece": 42,
     "redPricePerPiece": 40
   },
@@ -3029,6 +3092,74 @@ window.BAREEDA_DATA = {
       }
     }
   ],
+  "assetSummary": {
+    "asOf": "2026-07-08",
+    "machinery": {
+      "label": { "en": "Machinery & related assets", "am": "ማሽነሪዎችና ተያያዥ ንብረቶች" },
+      "assetIds": ["C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C22"],
+      "evidence": "Actual · Register",
+      "note": { "en": "Physical production, utility and support assets registered in the asset register. Values pending where not yet captured.", "am": "በንብረት መዝገብ የተመዘገቡ የምርት፣ የአገልግሎትና የድጋፍ ንብረቶች። ያልተመዘገቡ ዋጋዎች እየተጠበቁ ናቸው።" }
+    },
+    "prepaidRent": {
+      "label": { "en": "Prepaid rental remaining", "am": "የቀረ ቀድሞ የተከፈለ ኪራይ" },
+      "amount": 365756.35,
+      "currency": "ETB",
+      "accountCode": "1200",
+      "accountName": "Prepaid Expenses",
+      "source": { "en": "Bareeda ERP Finance module · fin_account 1200 Prepaid Expenses", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1200 Prepaid Expenses" },
+      "asOf": "2026-07-08",
+      "evidence": "Actual · ERP",
+      "startNote": { "en": "Remaining from opening balance at rent/start period recorded in ERP (JV-2019-000001).", "am": "በERP ከተመዘገበው የኪራይ/መነሻ ጊዜ መክፈቻ ቀሪ ሒሳብ (JV-2019-000001)።" }
+    },
+    "cashOnHand": {
+      "label": { "en": "Cash on hand", "am": "በእጅ ያለ ጥሬ ገንዘብ" },
+      "amount": 5422.05,
+      "currency": "ETB",
+      "accountCode": "1000",
+      "accountName": "Cash on Hand",
+      "source": { "en": "Bareeda ERP Finance module · fin_account 1000 Cash on Hand", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1000 Cash on Hand" },
+      "asOf": "2026-07-08",
+      "evidence": "Actual · ERP",
+      "status": "danger",
+      "warning": { "en": "Danger: cash on hand is critically low. Immediate replenishment/monitoring required.", "am": "አደጋ፡ በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው። አፋጣኝ ማሟላት/ክትትል ያስፈልጋል።" }
+    },
+    "inventory": {
+      "teff": {
+        "label": { "en": "Teff inventory", "am": "የጤፍ ክምችት" },
+        "whiteKg": 200,
+        "redKg": 100,
+        "unit": "kg",
+        "evidence": "Reported · Stock",
+        "warningThresholdDays": 2,
+        "note": { "en": "Converted using ERP recipe total teff input (151.907 g per injera).", "am": "በERP የምጣኔ ጠቅላላ የጤፍ ግብዓት (151.907 ግራም በእንጀራ) ተቀይሯል።" }
+      },
+      "packaging": {
+        "label": { "en": "Packaging & labels", "am": "ማሸጊያና መለያዎች" },
+        "plasticKg": 30,
+        "labelsPcs": 300,
+        "evidence": "Reported · Stock",
+        "note": { "en": "Consumption coverage pending per-piece packaging/label rates.", "am": "የፍጆታ ሽፋን በእንጀራ የማሸጊያ/መለያ መጠን እየተጠበቀ ነው።" }
+      }
+    },
+    "otherAssets": {
+      "label": { "en": "Other assets", "am": "ሌሎች ንብረቶች" },
+      "groups": [
+        {
+          "id": "erp",
+          "label": { "en": "ERP software", "am": "የERP ሶፍትዌር" },
+          "assetIds": ["C21"],
+          "evidence": "Actual · B11 confirmed"
+        },
+        {
+          "id": "facility",
+          "label": { "en": "Warehouse / facility", "am": "መጋዘን / ተቋም" },
+          "assetIds": [],
+          "evidence": "Actual",
+          "note": { "en": "All registered assets owned except warehouse, which is rented with yearly rent paid.", "am": "ከተመዘገቡት ንብረቶች ሁሉ የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራየ ሲሆን ዓመታዊ ኪራይ ይከፈላል።" }
+        }
+      ]
+    }
+  },
   "team": [
     {
       "id": "D1",
@@ -7243,6 +7374,219 @@ window.BAREEDA_DATA = {
     });
   }
 
+  function renderAssetSummary() {
+    var host = $('#assetSummaryCards');
+    if (!host) return;
+    host.innerHTML = '';
+    var S = D.assetSummary || {};
+    var ec = D.ec || {};
+    var teffPerPiece = Number(ec.teffTotalG) || 151.907;
+    var dailyCap = Number(ec.confirmedDaily) || 1200;
+
+    function chip(text, cls) {
+      var s = el('span', 'chip ' + (cls || 'frame'));
+      s.innerHTML = '<span class="d"></span>';
+      s.appendChild(document.createTextNode(text));
+      return s;
+    }
+    function line(label, value) {
+      var r = el('div', 'ac-line');
+      r.appendChild(el('span', null, label));
+      r.appendChild(el('b', null, value));
+      return r;
+    }
+    function card(opts) {
+      var c = el('article', 'asset-card' + (opts.span ? ' span' + opts.span : '') + (opts.status ? ' ' + opts.status : ''));
+      var top = el('div', 'ac-top');
+      var left = el('div');
+      left.appendChild(el('div', 'ac-label', opts.label));
+      top.appendChild(left);
+      if (opts.icon) top.appendChild(el('div', 'ac-icon', opts.icon));
+      c.appendChild(top);
+      if (opts.sign) c.appendChild(opts.sign);
+      if (opts.value != null) {
+        var v = el('div', 'ac-value');
+        v.innerHTML = opts.value;
+        c.appendChild(v);
+      }
+      if (opts.sub) c.appendChild(el('div', 'ac-sub', opts.sub));
+      if (opts.lines && opts.lines.length) {
+        var ls = el('div', 'ac-lines');
+        opts.lines.forEach(function (l) { ls.appendChild(l); });
+        c.appendChild(ls);
+      }
+      if (opts.progress != null) {
+        var p = el('div', 'ac-progress');
+        var bar = document.createElement('span');
+        bar.style.width = Math.max(0, Math.min(100, opts.progress)) + '%';
+        p.appendChild(bar);
+        c.appendChild(p);
+      }
+      if (opts.note) c.appendChild(el('div', 'ac-note', opts.note));
+      var foot = el('div', 'ac-foot');
+      (opts.chips || []).forEach(function (ch) { foot.appendChild(ch); });
+      if (opts.source) foot.appendChild(el('div', 'ac-source', opts.source));
+      if (foot.childNodes.length) c.appendChild(foot);
+      return c;
+    }
+    function dangerSign(text) {
+      var d = el('div', 'danger-sign');
+      d.innerHTML = '<span class="bang">!</span>';
+      d.appendChild(document.createTextNode(text));
+      return d;
+    }
+    function warnSign(text) {
+      var d = el('div', 'warn-sign');
+      d.innerHTML = '<span class="bang">!</span>';
+      d.appendChild(document.createTextNode(text));
+      return d;
+    }
+
+    // Machinery & related assets
+    var m = S.machinery || {};
+    var mIds = m.assetIds || [];
+    var mAssets = mIds.map(function (id) { return (D.assets || []).find(function (a) { return a.id === id; }); }).filter(Boolean);
+    var mCount = mAssets.length;
+    var mCostKnown = mAssets.filter(function (a) { return a.cost != null; });
+    var mValueKnown = mAssets.filter(function (a) { return a.value != null; });
+    var mCostSum = mCostKnown.reduce(function (s, a) { return s + Number(a.cost || 0); }, 0);
+    var mValueSum = mValueKnown.reduce(function (s, a) { return s + Number(a.value || 0); }, 0);
+    host.appendChild(card({
+      span: 4,
+      icon: '⚙',
+      label: tx(m.label) || (am() ? 'ማሽነሪዎችና ተያያዥ ንብረቶች' : 'Machinery & related assets'),
+      value: fmt(mCount) + '<small>' + (am() ? 'ንብረቶች' : 'assets') + '</small>',
+      sub: am() ? 'የማሽነሪዎችና ተያያዥ የምርት ንብረቶች ጠቅላላ ብዛት።' : 'Total count of machinery and related production assets.',
+      lines: [
+        line(am() ? 'የተመዘገቡ ንጥሎች' : 'Registered items', fmt(mCount)),
+        line(am() ? 'የታወቀ ዋጋ' : 'Known cost', mCostKnown.length ? money(mCostSum) : (am() ? 'እየተጠበቀ' : 'Pending')),
+        line(am() ? 'የታወቀ ወቅታዊ ዋጋ' : 'Known current value', mValueKnown.length ? money(mValueSum) : (am() ? 'እየተጠበቀ' : 'Pending'))
+      ],
+      chips: [chip(m.evidence || (am() ? 'እውነተኛ · መዝገብ' : 'Actual · Register'), 'actual')],
+      note: tx(m.note)
+    }));
+
+    // Prepaid rental remaining
+    var pr = S.prepaidRent || {};
+    host.appendChild(card({
+      span: 4,
+      icon: '🏢',
+      label: tx(pr.label) || (am() ? 'የቀረ ቀድሞ የተከፈለ ኪራይ' : 'Prepaid rental remaining'),
+      value: pr.amount != null ? fmt(pr.amount) + '<small>' + (pr.currency || 'ETB') + '</small>' : (am() ? 'እየተጠበቀ' : 'Pending'),
+      sub: tx(pr.startNote) || (am() ? 'ከኪራይ መጀመሪያ የቀረ ቀድሞ ክፍያ።' : 'Remaining prepaid rental from the start of rent.'),
+      lines: [
+        line(am() ? 'የERP መለያ' : 'ERP account', (pr.accountCode || '1200') + ' · ' + (pr.accountName || 'Prepaid Expenses')),
+        line(am() ? 'እንደ ቀን' : 'As of', pr.asOf || S.asOf || '—')
+      ],
+      chips: [chip(pr.evidence || (am() ? 'እውነተኛ · ERP' : 'Actual · ERP'), 'actual')],
+      source: tx(pr.source)
+    }));
+
+    // Cash on hand - DANGER
+    var cash = S.cashOnHand || {};
+    host.appendChild(card({
+      span: 4,
+      status: 'danger',
+      icon: '⚠',
+      label: tx(cash.label) || (am() ? 'በእጅ ያለ ጥሬ ገንዘብ' : 'Cash on hand'),
+      sign: dangerSign(am() ? 'አደጋ' : 'DANGER'),
+      value: cash.amount != null ? fmt(cash.amount) + '<small>' + (cash.currency || 'ETB') + '</small>' : (am() ? 'እየተጠበቀ' : 'Pending'),
+      sub: tx(cash.warning) || (am() ? 'በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው።' : 'Cash on hand is critically low.'),
+      lines: [
+        line(am() ? 'የERP መለያ' : 'ERP account', (cash.accountCode || '1000') + ' · ' + (cash.accountName || 'Cash on Hand')),
+        line(am() ? 'እንደ ቀን' : 'As of', cash.asOf || S.asOf || '—'),
+        line(am() ? 'ሁኔታ' : 'Status', am() ? 'አደገኛ / አፋጣኝ ትኩረት' : 'Danger / immediate attention')
+      ],
+      chips: [chip(cash.evidence || (am() ? 'እውነተኛ · ERP' : 'Actual · ERP'), 'actual'), chip(am() ? 'አደጋ' : 'DANGER', 'est')],
+      source: tx(cash.source)
+    }));
+
+    // Teff inventory
+    var inv = S.inventory || {};
+    var teff = inv.teff || {};
+    var whiteKg = Number(teff.whiteKg) || 0;
+    var redKg = Number(teff.redKg) || 0;
+    var totalKg = whiteKg + redKg;
+    var whitePcs = Math.floor((whiteKg * 1000) / teffPerPiece);
+    var redPcs = Math.floor((redKg * 1000) / teffPerPiece);
+    var totalPcs = Math.floor((totalKg * 1000) / teffPerPiece);
+    var coverageDays = dailyCap > 0 ? totalPcs / dailyCap : 0;
+    var lowStock = coverageDays < (Number(teff.warningThresholdDays) || 2);
+    host.appendChild(card({
+      span: 6,
+      status: lowStock ? 'warning' : '',
+      icon: '🌾',
+      label: tx(teff.label) || (am() ? 'የጤፍ ክምችት' : 'Teff inventory'),
+      sign: lowStock ? warnSign(am() ? 'ዝቅተኛ ክምችት' : 'LOW STOCK') : null,
+      value: fmt(totalKg) + '<small>kg</small>',
+      sub: am()
+        ? 'ነጭ ጤፍ ' + fmt(whiteKg) + ' ኪግ + ቀይ ጤፍ ' + fmt(redKg) + ' ኪግ። ለአሁኑ የ' + fmt(dailyCap) + ' እንጀራ/ቀን አቅም በቂ አይደለም።'
+        : 'White teff ' + fmt(whiteKg) + ' kg + red teff ' + fmt(redKg) + ' kg. Low for current ' + fmt(dailyCap) + ' pcs/day production capacity.',
+      lines: [
+        line(am() ? 'ነጭ ጤፍ እኩል እንጀራ' : 'White teff = injera pcs', fmt(whitePcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'ቀይ ጤፍ እኩል እንጀራ' : 'Red teff = injera pcs', fmt(redPcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'ጠቅላላ የሚመረት እንጀራ' : 'Total producible injera', fmt(totalPcs) + (am() ? ' እንጀራ' : ' pcs')),
+        line(am() ? 'በ1,200/ቀን ሽፋን' : 'Coverage at 1,200/day', coverageDays.toFixed(2) + (am() ? ' ቀናት' : ' days'))
+      ],
+      progress: Math.max(4, Math.min(100, (coverageDays / 7) * 100)),
+      chips: [chip(teff.evidence || (am() ? 'የተዘገበ · ክምችት' : 'Reported · Stock'), 'frame'), chip(am() ? '1,200/ቀን አቅም' : '1,200 pcs/day ref', 'plan')],
+      note: tx(teff.note) + (lowStock ? (am() ? ' ማስጠንቀቂያ፡ ክምችቱ ዝቅተኛ ነው እና ለተሰላው የቀን ምርት ብቻ የሚበቃ ነው።' : ' Warning: stock is low and only enough for the computed day production.') : '')
+    }));
+
+    // Packaging & labels
+    var pkg = inv.packaging || {};
+    host.appendChild(card({
+      span: 6,
+      icon: '📦',
+      label: tx(pkg.label) || (am() ? 'ማሸጊያና መለያዎች' : 'Packaging & labels'),
+      value: fmt(Number(pkg.plasticKg) || 0) + '<small>kg</small>',
+      sub: am() ? 'የማሸጊያ ፕላስቲክና የመለያ ክምችት።' : 'Packaging plastic and label stock on hand.',
+      lines: [
+        line(am() ? 'ፕላስቲክ ማሸጊያ' : 'Plastic packaging', fmt(Number(pkg.plasticKg) || 0) + ' kg'),
+        line(am() ? 'መለያዎች' : 'Labels', fmt(Number(pkg.labelsPcs) || 0) + (am() ? ' ፍሬ' : ' pcs'))
+      ],
+      chips: [chip(pkg.evidence || (am() ? 'የተዘገበ · ክምችት' : 'Reported · Stock'), 'frame')],
+      note: tx(pkg.note)
+    }));
+
+    // Other assets - separate cards
+    var other = S.otherAssets || {};
+    var groups = other.groups || [];
+    groups.forEach(function (g) {
+      var gAssets = (g.assetIds || []).map(function (id) { return (D.assets || []).find(function (a) { return a.id === id; }); }).filter(Boolean);
+      var gValue = gAssets.reduce(function (s, a) { return s + Number(a.value || 0); }, 0);
+      var gCost = gAssets.reduce(function (s, a) { return s + Number(a.cost || 0); }, 0);
+      var primary;
+      if (gAssets.length === 1 && gAssets[0].value != null) {
+        primary = fmt(gAssets[0].value) + '<small>ETB</small>';
+      } else if (gAssets.length === 1 && gAssets[0].cost != null) {
+        primary = fmt(gAssets[0].cost) + '<small>ETB</small>';
+      } else if (gAssets.length > 0) {
+        primary = fmt(gAssets.length) + '<small>' + (am() ? 'ንብረቶች' : 'assets') + '</small>';
+      } else {
+        primary = am() ? 'ተመዝግቧል' : 'Recorded';
+      }
+      var sub = tx(g.note) || (gAssets.length ? (am() ? 'የተመዘገበ ንብረት ማጠቃለያ።' : 'Registered asset summary.') : '');
+      var ls = [];
+      gAssets.forEach(function (a) {
+        ls.push(line(tx(a.name), a.value != null ? money(a.value) : (a.cost != null ? money(a.cost) + (am() ? ' (ዋጋ)' : ' (cost)') : (am() ? 'ዋጋ እየተጠበቀ' : 'Value pending'))));
+        if (a.cost != null && a.value != null) ls.push(line(am() ? 'የግዢ ዋጋ' : 'Purchase cost', money(a.cost)));
+      });
+      if (!gAssets.length && tx(g.note)) {
+        ls.push(line(am() ? 'ሁኔታ' : 'Status', am() ? 'ተመዝግቧል' : 'Recorded'));
+      }
+      host.appendChild(card({
+        span: 4,
+        icon: g.id === 'erp' ? '🖥' : '🏭',
+        label: tx(g.label) || g.id,
+        value: primary,
+        sub: sub,
+        lines: ls,
+        chips: [chip(g.evidence || (am() ? 'እውነተኛ' : 'Actual'), g.evidence && g.evidence.indexOf('Actual') > -1 ? 'actual' : 'frame')]
+      }));
+    });
+  }
+
   function renderCompany() {
     var body = $('#assetBody');
     if (!body) return;
@@ -8170,7 +8514,7 @@ window.BAREEDA_DATA = {
   }
 
   function renderAll() {
-    renderHeadline(); renderDashboard(); renderCompany(); renderFinancials();
+    renderHeadline(); renderDashboard(); renderAssetSummary(); renderCompany(); renderFinancials();
     renderEconomics(); renderPlanEconomics(); renderFeasibility(); renderInvestment(); renderProducts();
     renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus(); renderNutSnacks();
     renderCustomers(); renderTeam(); renderProjections(); renderPeanutModel();
