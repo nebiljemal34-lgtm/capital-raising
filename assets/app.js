@@ -226,6 +226,59 @@
     });
   }
 
+  function getMachinerySummary() {
+    var assets = D.assets || [];
+    var plantAssets = assets.filter(function (a) { return a.id !== 'C21'; });
+    var machineryAssets = plantAssets.filter(function (a) { return a.id !== 'C20'; });
+    var erpAssets = assets.filter(function (a) { return a.id === 'C21'; });
+    var officeAssets = assets.filter(function (a) { return a.id === 'C20'; });
+    var knownCost = assets.filter(function (a) { return a.cost != null && !isNaN(Number(a.cost)); });
+    var knownValue = assets.filter(function (a) { return a.value != null && !isNaN(Number(a.value)); });
+    var plantCostKnown = plantAssets.filter(function (a) { return a.cost != null && !isNaN(Number(a.cost)); });
+    var plantValueKnown = plantAssets.filter(function (a) { return a.value != null && !isNaN(Number(a.value)); });
+    var sum = function (list, key) {
+      return list.reduce(function (s, a) { return s + (a[key] != null && !isNaN(Number(a[key])) ? Number(a[key]) : 0); }, 0);
+    };
+    var plantCostSum = sum(plantCostKnown, 'cost');
+    var plantValueSum = sum(plantValueKnown, 'value');
+    var knownCostSum = sum(knownCost, 'cost');
+    var knownValueSum = sum(knownValue, 'value');
+    var machineryValueSum = sum(machineryAssets, 'value');
+    var erpValueSum = sum(erpAssets, 'value');
+    var officeValueSum = sum(officeAssets, 'value');
+    var pricedCount = assets.filter(function (a) {
+      return (a.cost != null && !isNaN(Number(a.cost))) || (a.value != null && !isNaN(Number(a.value)));
+    }).length;
+    return {
+      assets: assets,
+      plantAssets: plantAssets,
+      machineryAssets: machineryAssets,
+      erpAssets: erpAssets,
+      officeAssets: officeAssets,
+      plantCostSum: plantCostSum,
+      plantCostKnownCount: plantCostKnown.length,
+      plantValueSum: plantValueSum,
+      plantValueKnownCount: plantValueKnown.length,
+      knownCostSum: knownCostSum,
+      knownCostCount: knownCost.length,
+      knownValueSum: knownValueSum,
+      knownValueCount: knownValue.length,
+      machineryValueSum: machineryValueSum,
+      erpValueSum: erpValueSum,
+      officeValueSum: officeValueSum,
+      pricedCount: pricedCount,
+      totalCount: assets.length
+    };
+  }
+
+  function renderEntryTotals() {
+    var ms = getMachinerySummary();
+    setText('#entryMachineryValue', ms.machineryValueSum ? money(ms.machineryValueSum) : '—');
+    setText('#entryKnownValue', ms.knownValueCount ? money(ms.knownValueSum) : '—');
+    setText('#entryKnownCost', ms.knownCostCount ? money(ms.knownCostSum) : '—');
+    setText('#entryPricedCount', fmt(ms.pricedCount) + ' / ' + fmt(ms.totalCount));
+  }
+
   function renderAssetSummary() {
     var host = $('#assetSummaryCards');
     if (!host) return;
@@ -294,27 +347,24 @@
       return d;
     }
 
-    // Machinery & related assets
+    var amharic = am();
+    var ms = getMachinerySummary();
+
+    // Machinery & related assets (computed from live asset register, excl. ERP C21)
     var m = S.machinery || {};
-    var mIds = m.assetIds || [];
-    var mAssets = mIds.map(function (id) { return (D.assets || []).find(function (a) { return a.id === id; }); }).filter(Boolean);
-    var mCount = mAssets.length;
-    var mCostKnown = mAssets.filter(function (a) { return a.cost != null; });
-    var mValueKnown = mAssets.filter(function (a) { return a.value != null; });
-    var mCostSum = mCostKnown.reduce(function (s, a) { return s + Number(a.cost || 0); }, 0);
-    var mValueSum = mValueKnown.reduce(function (s, a) { return s + Number(a.value || 0); }, 0);
     host.appendChild(card({
       span: 4,
       icon: '⚙',
-      label: tx(m.label) || (am() ? 'ማሽነሪዎችና ተያያዥ ንብረቶች' : 'Machinery & related assets'),
-      value: fmt(mCount) + '<small>' + (am() ? 'ንብረቶች' : 'assets') + '</small>',
-      sub: am() ? 'የማሽነሪዎችና ተያያዥ የምርት ንብረቶች ጠቅላላ ብዛት።' : 'Total count of machinery and related production assets.',
+      label: tx(m.label) || (amharic ? 'ማሽነሪዎችና ተያያዥ ንብረቶች' : 'Machinery & related assets'),
+      value: fmt(ms.totalCount) + '<small>' + (amharic ? 'ንብረቶች · C1–C23' : 'assets · C1–C23') + '</small>',
+      sub: amharic ? 'ከዳታ ማስገባት/የንብረት መዝገብ የተሰላ ወቅታዊ ዋጋ። C22 ተወግዷል፤ C23 ተጨምሯል።' : 'Live current-value valuation from the Data entry register. C22 removed; C23 added.',
       lines: [
-        line(am() ? 'የተመዘገቡ ንጥሎች' : 'Registered items', fmt(mCount)),
-        line(am() ? 'የታወቀ ዋጋ' : 'Known cost', mCostKnown.length ? money(mCostSum) : (am() ? 'እየተጠበቀ' : 'Pending')),
-        line(am() ? 'የታወቀ ወቅታዊ ዋጋ' : 'Known current value', mValueKnown.length ? money(mValueSum) : (am() ? 'እየተጠበቀ' : 'Pending'))
+        line(amharic ? 'የመዝገብ ወቅታዊ ዋጋ (ሁሉም)' : 'Register current value (all)', ms.knownValueCount ? money(ms.knownValueSum) : (amharic ? 'እየተጠበቀ' : 'Pending')),
+        line(amharic ? 'የግዢ ዋጋ (ሁሉም)' : 'Purchase cost (all)', ms.knownCostCount ? money(ms.knownCostSum) : (amharic ? 'እየተጠበቀ' : 'Pending')),
+        line(amharic ? 'ማሽነሪ/መሣሪያ (C20ና C21 ሳይጨምር)' : 'Machinery/equipment (excl. C20 & C21)', ms.machineryValueSum ? money(ms.machineryValueSum) : (amharic ? 'እየተጠበቀ' : 'Pending')),
+        line(amharic ? 'ዋጋ የገባላቸው / ጠቅላላ' : 'Priced items / total', fmt(ms.pricedCount) + ' / ' + fmt(ms.totalCount))
       ],
-      chips: [chip(m.evidence || (am() ? 'እውነተኛ · መዝገብ' : 'Actual · Register'), 'actual')],
+      chips: [chip(amharic ? 'ቀጥታ · መዝገብ' : 'Live · Register', 'actual')],
       note: tx(m.note)
     }));
 
@@ -467,6 +517,10 @@
     if (ownership) ownership.textContent = am()
       ? 'ሁሉም ንብረቶች የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራይ ሲሆን ዓመታዊ ኪራይ ይከፈላል።'
       : 'All assets owned except the warehouse, which is rented with yearly rent paid.';
+    var ms = getMachinerySummary();
+    setText('#regCostTotal', money(ms.knownCostSum));
+    setText('#regValueTotal', money(ms.knownValueSum));
+    setText('#regMachTotal', money(ms.machineryValueSum));
     setText('#erpAssetValue', money((D.assets.find(function(a){return a.id==='C21';}) || {}).value));
     setText('#erpLicence', money((D.assets.find(function(a){return a.id==='C21';}) || {}).cost));
     setText('#sharePriceCompany', fmt(E.sharePrice) + ' ETB');
@@ -475,14 +529,50 @@
     renderMachineryGallery();
   }
 
+  function getBalanceSheet() {
+    var BS = D.balanceSheet || {};
+    var a = BS.assets || {};
+    var ms = getMachinerySummary();
+    // Page 00 / financial position use the asset register CURRENT VALUE basis.
+    // The old plantMachineryAtCost line is replaced by the register valuation (C22 removed, C23 added).
+    var registerValue = ms.knownValueSum;
+    var otherAssets = 0;
+    Object.keys(a).forEach(function (k) {
+      if (k !== 'plantMachineryAtCost') otherAssets += (Number(a[k]) || 0);
+    });
+    var totalAssets = otherAssets + registerValue;
+    var liabilities = Number(BS.totalLiabilities) || 0;
+    // Recompute so Assets = Equity + Liabilities always holds when portal inputs change.
+    var equity = totalAssets - liabilities;
+    return {
+      BS: BS, assets: a, totalAssets: totalAssets, liabilities: liabilities, equity: equity,
+      registerValue: registerValue, otherAssets: otherAssets,
+      machineryValue: ms.machineryValueSum, erpValue: ms.erpValueSum, officeValue: ms.officeValueSum,
+      plantCost: ms.plantCostSum, machinery: ms
+    };
+  }
+
   function renderFinancials() {
-    setText('#bsErpAsset', money(300000));
-    setText('#plNote', am()
-      ? 'የ2018 ዓ.ም የተገመገሙ ሂሳቦች እንደ እውነተኛ ማስረጃ ይቀራሉ፤ ዋጋዎች ገና አልተጫኑም — ምንም አልተፈለሰም።'
-      : 'Reviewed FY2018 E.C. accounts remain the Actual evidence base; the figures themselves are pending load — nothing is invented.');
+    var bs = getBalanceSheet();
+    var a = bs.assets;
+    setText('#bsCash', money((Number(a.cashOnHand) || 0) + (Number(a.mobileMoney) || 0)));
+    setText('#bsPrepaid', money(a.prepaidExpenses));
+    setText('#bsOtherCurrent', money(a.otherCurrentAssets));
+    setText('#bsLoansShareholders', money(a.loansToShareholders));
+    setText('#bsMachineryValue', money(bs.machineryValue));
+    setText('#bsOfficeValue', money(bs.officeValue));
+    setText('#bsErpValue', money(bs.erpValue));
+    setText('#bsTotalAssets', money(bs.totalAssets));
+    setText('#bsInKindMemo', money(bs.registerValue));
+    setText('#bsTotalLiabilities', money(bs.liabilities));
+    setText('#bsTotalEquity', money(bs.equity));
+    setText('#bsValuationNote', am()
+      ? 'መሠረት፡ የወቅታዊ ዋጋ (ዳታ ማስገባት፣ C22 ተወግዷል፤ C23 ተጨምሯል)። ማሽነሪዎቹ ደረሰኝ ሳይኖር የተገዙ ሲሆን በአስተዳደር ዋጋ ተገምግመዋል፤ ለዚህ ዓመት በባለቤቱ ስም የእቃ አስተዋጽኦ ለማድረግ ታቅደዋል።'
+      : 'Basis: current value from Data entry (C22 removed; C23 added). Machinery bought without receipts is shown at management valuation for a planned in-kind contribution this year under the owner’s name.');
+    setText('#plNote', tx((bs.BS && bs.BS.inKindNote) || {}));
     setText('#depNote', am()
-      ? 'የእርጅና ቅናሽ በኢትዮጵያ የገቢ ግብር ሕግ መሠረት ከንብረት ዋጋ፣ ዓመትና ሁኔታ ከተሰጡ በኋላ ብቻ ይሰላል።'
-      : 'Depreciation is calculated under the Ethiopian income-tax framework only once asset cost, year and condition are supplied — no rates applied here.');
+      ? 'የእርጅና ቅናሽ ለዚህ የአስተዳደር ግምገማ አልተተገበረም፤ መደበኛ ካፒታላይዜሽንና የሕግ መስፈርቶች እስኪሟሉ ድረስ።'
+      : 'No depreciation is applied to this management valuation; formal capitalisation and the Ethiopian tax rules apply once documentation is in place.');
   }
 
   function renderEconomics() {
@@ -616,13 +706,8 @@
     var currentMitads = E.mitadsAvailable || 6;
     var pansPerTable = I.pansPerTable || 3;
     var price = E.whitePricePerPiece || 42;
-    // 1a Redline: target 2400/day
-    var targetRl = 2400;
-    var addSalesDayRl = (targetRl - current) * price;
-    var addSalesMonthRl = addSalesDayRl * 30;
-    var mitadsNeededRl = Math.ceil(targetRl / pcsPerMitad);
-    var addMitadsRl = Math.max(0, mitadsNeededRl - currentMitads);
-    var addTablesRl = Math.ceil(addMitadsRl / pansPerTable);
+    // 1a Redline: survival only — sustain current capacity (1,200 pcs/day)
+    var rlSustainedSalesMonth = current * price * 30;
     // 1b Second: target 5000/day (separately from current available)
     var targetSi = 5000;
     var addSalesDaySi = (targetSi - current) * price;
@@ -646,7 +731,7 @@
     var paybackSi = incNet > 0 ? siTotal / incNet : null;
     return {
       bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, current: current, currentMitads: currentMitads, pansPerTable: pansPerTable, price: price,
-      targetRl: targetRl, addSalesDayRl: addSalesDayRl, addSalesMonthRl: addSalesMonthRl, mitadsNeededRl: mitadsNeededRl, addMitadsRl: addMitadsRl, addTablesRl: addTablesRl,
+      rlSustainedSalesMonth: rlSustainedSalesMonth,
       targetSi: targetSi, addSalesDaySi: addSalesDaySi, addSalesMonthSi: addSalesMonthSi, mitadsNeededSi: mitadsNeededSi, addMitadsSi: addMitadsSi, addTablesSi: addTablesSi, scenariosSi: scenariosSi,
       rlLines: rlLines, rlContingency: rlContingency, rlTotal: rlTotal,
       siLines: siLines, siContingency: siContingency, siTotal: siTotal,
@@ -659,11 +744,11 @@
     var m = invModel();
     var totalAll = m.rlTotal + m.siTotal;
     setText('#investmentTotalChip', money(totalAll));
-    // Redline (target 2400)
-    setText('#rlAddSales', money(m.addSalesMonthRl));
+    // Redline (survival at current 1,200 pcs/day capacity)
+    setText('#rlAddSales', money(m.rlSustainedSalesMonth));
     setText('#rlCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
     setText('#rlInvest', money(m.rlTotal));
-    setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር (ግምት)' : ' months (est.)') : '—');
     // Second (target 5000)
     setText('#siAddSales', money(m.addSalesMonthSi));
     setText('#siProdGain', '+' + fmt(m.targetSi - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
@@ -672,8 +757,8 @@
     setText('#sixProdGain', plannedSixCount() + (am() ? ' መስመሮች' : ' lines'));
     setText('#stProdGain', (D.peanutSkus || []).length + ' + ' + (D.nutSnacks || []).length + (am() ? ' ዓይነት' : ' SKUs'));
     setText('#erpCapitalNote', am()
-      ? 'ERP ንብረት 300,000 ብር በካፒታል ተመዝግቧል፤ 50,000 ብር የአንድ ጊዜ ፈቃድ ዋጋ ነው — አዲስ የገንዘብ ፍላጎት አይደለም።'
-      : 'ERP software: 300,000 ETB capitalised value; 50,000 ETB one-time licence — already an asset, not new cash required.');
+      ? 'የERP ሶፍትዌር፡ 500,000 ብር ወቅታዊ ዋጋ፣ 500,000 ብር የተመዘገበ ዋጋ — ንብረት ነው፤ አዲስ የገንዘብ ፍላጎት አይደለም።'
+      : 'ERP software: 500,000 ETB current value; 500,000 ETB recorded cost — already an asset, not new cash required.');
     setText('#contingencyNote', am()
       ? '3% ድንገተኛ የሚሰላው በተመዘገቡ መስመሮች ላይ ይተገበራል።'
       : '3% contingency applied to defined costed lines; see each tier for details.');
@@ -789,7 +874,7 @@
           'Bulk buy at 13,000/quintal (incl. transport) vs repeated small buys at ~16,000/quintal; farmer target ~12,000/quintal when available.'
         ],
         impact: [
-          'Covers teff stock strategy and operating buffer to ramp toward 5,000/day (no customers yet; prospects being prepared).',
+          'Covers teff stock strategy and operating buffer to sustain current 1,200 pcs/day capacity and prevent production stoppage (prospects being prepared).',
           'If only Redline funds arrive now, stated: “I think nothing” stops production first (Q10) — but teff cash remains the key watch item.'
         ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'Answers applied', cls: 'info' }]
@@ -808,7 +893,7 @@
         ],
         saving: ['No direct cash saving — investment to unlock sales.'],
         impact: [
-          'Generates leads for the planned 5,000/day forecast.',
+          'Supports selling and sustaining current 1,200 pcs/day output.',
           'No signed contracts yet (Q7); demand must be built.'
         ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
@@ -831,12 +916,12 @@
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
         cost: money(I.meterUpgrade || 50000),
         necessity: [
-          'Priority #4 (Q1): run more mitads/load safely for scale-up.',
+          'Priority #4 (Q1): support safe, reliable electrical load for current 1,200 pcs/day operations.',
           'Estimate ~50,000 ETB (utility/application/wiring as applicable).'
         ],
-        efficiency: ['Enables higher electrical capacity for production expansion.'],
-        saving: ['Reduces downtime/trips; allows planned mitads to operate.'],
-        impact: ['Required to support reaching 5,000/day with added mitads.'],
+        efficiency: ['Provides stable electrical capacity for current 1,200 pcs/day production.'],
+        saving: ['Reduces downtime and trip risk during current operations.'],
+        impact: ['Supports reliable, uninterrupted operation at current 1,200 pcs/day capacity.'],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
     }
@@ -1370,7 +1455,7 @@
     renderEconomics(); renderPlanEconomics(); renderFeasibility(); renderInvestment(); renderProducts();
     renderBaltena(); renderDriedFruits(); renderCatering(); renderPeanutSkus(); renderNutSnacks();
     renderCustomers(); renderTeam(); renderProjections(); renderPeanutModel();
-    renderExports(); renderFooters();
+    renderExports(); renderFooters(); renderEntryTotals();
   }
 
 
@@ -1610,13 +1695,20 @@
   }
   function updateEntryProgress(e) {
     e = e || loadEntries();
-    var ac = 0, tc = 0, sum = 0;
-    Object.keys(e.assets).forEach(function(k){ var v = e.assets[k]; if (v.year || v.cost || v.value || v.supplier || v.condition || v.photoName) ac++; if (v.value) sum += Number(v.value)||0; });
-    (e.customAssets||[]).forEach(function(c){ if (c.name && (c.name.en || c.name.am)) ac++; if (c.value) sum += Number(c.value)||0; });
-    Object.keys(e.team).forEach(function(k){ var v = e.team[k]; if (v.name) tc++; });
-    setText('#progressAssets', ac + ' / ' + (Object.keys(e.assets).length + (e.customAssets||[]).length));
+    var ac = 0, tc = 0;
+    Object.keys(e.assets).forEach(function (k) {
+      var v = e.assets[k];
+      if (v.year || v.cost || v.value || v.supplier || v.condition || v.photoName) ac++;
+    });
+    (e.customAssets || []).forEach(function (c) {
+      if ((c.name && (c.name.en || c.name.am)) || c.year || c.cost || c.value || c.supplier || c.condition || c.photoName) ac++;
+    });
+    Object.keys(e.team).forEach(function (k) { var v = e.team[k]; if (v.name) tc++; });
+    var ms = getMachinerySummary();
+    setText('#progressAssets', ac + ' / ' + fmt(ms.totalCount));
     setText('#progressTeam', tc + ' / ' + Object.keys(e.team).length);
-    setText('#progressValue', sum ? money(sum) : '—');
+    setText('#progressValue', ms.knownValueCount ? money(ms.knownValueSum) : '—');
+    renderEntryTotals();
   }
   function refreshAfterEntry() {
     applyEntries(); renderAll(); drawCharts();

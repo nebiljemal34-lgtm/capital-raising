@@ -98,12 +98,51 @@
 
     var revNow = E.monthlyGrossWhite, revPlan = E.planRevenueMonthly;
     var varNow = (E.whiteMat || 0) * capNow * days, varPlan = (E.planMaterial || 0) * capNext * days;
-    var ebitdaNow = E.whiteEbitda, ebitdaPlan = E.planEbitdaMonthly;
-    var netNow = E.currentNetMonthly, netPlan = E.planNetMonthly;
+    // Fixed costs: labour scales with baker/mitad groups needed at 5,000/day; rent/utilities/other held constant.
+    var pansPerTable = I.pansPerTable || 3;
+    var currentMitads = E.mitadsAvailable || E.pansNow || 6;
+    var currentGroups = Math.max(1, currentMitads / pansPerTable);
+    var planMitadsAt8h = E.planMitadsAt8h || (capNext / ((60 / (E.bakeMinutesPerInjera || 2.3)) * (E.shiftHours || 8)));
+    var planGroups = Math.max(currentGroups, Math.ceil(planMitadsAt8h / pansPerTable));
+    var labourNow = E.labour || 120000;
+    var planLabour = labourNow * (planGroups / currentGroups);
+    var fixedNow = E.fixed || (labourNow + (E.rent || 0) + (E.utilities || 0) + (E.other || 0));
+    var fixedPlan = planLabour + (E.rent || 0) + (E.utilities || 0) + (E.other || 0);
+    var ebitdaNow = E.whiteEbitda != null ? E.whiteEbitda : (revNow - varNow - fixedNow);
+    var ebitdaPlan = revPlan - varPlan - fixedPlan;
+    var netNow = E.currentNetMonthly != null ? E.currentNetMonthly : (ebitdaNow > 0 ? ebitdaNow * (1 - tax) : ebitdaNow);
+    var netPlan = ebitdaPlan > 0 ? ebitdaPlan * (1 - tax) : ebitdaPlan;
     var bePcs = Math.round(E.whiteBE || 0);
     var teffKg = (E.teffTotalG || 0) / 1000;
     var modelFull = (E.whiteMat || 0) + (E.fixed || 0) / (capNow * days);
     var pnRevMonth = (P.revenuePerDay || 0) * 30;
+    var BS = D.balanceSheet || {};
+    var bsAssetsObj = BS.assets || {};
+    var reg = D.assets || [];
+    function regValue(list) {
+      return list.reduce(function (s, a) {
+        return s + (a.value != null && !isNaN(Number(a.value)) ? Number(a.value) : 0);
+      }, 0);
+    }
+    // Current-value basis: register valuation replaces the old plant-at-cost line.
+    var bsRegisterValue = regValue(reg);
+    var bsMachValue = regValue(reg.filter(function (a) { return a.id !== 'C21' && a.id !== 'C20'; }));
+    var bsErpValue = regValue(reg.filter(function (a) { return a.id === 'C21'; }));
+    var bsOfficeValue = regValue(reg.filter(function (a) { return a.id === 'C20'; }));
+    var bsOtherAssets = Object.keys(bsAssetsObj).reduce(function (s, k) {
+      if (k === 'plantMachineryAtCost') return s;
+      return s + (Number(bsAssetsObj[k]) || 0);
+    }, 0);
+    var bsAssets = bsOtherAssets + bsRegisterValue;
+    var bsLiabilities = Number(BS.totalLiabilities) || 0;
+    // Recompute so Assets = Equity + Liabilities always holds when portal inputs change.
+    var bsEquity = bsAssets - bsLiabilities;
+    var bsAssetEquityRatio = bsAssets > 0 ? (bsEquity / bsAssets) : 0;
+    var bsLiabilityRatio = bsAssets > 0 ? (bsLiabilities / bsAssets) : 0;
+    var bsMachRatio = bsAssets > 0 ? (bsMachValue / bsAssets) : 0;
+    var bsErpRatio = bsAssets > 0 ? (bsErpValue / bsAssets) : 0;
+    var bsOfficeRatio = bsAssets > 0 ? (bsOfficeValue / bsAssets) : 0;
+    var bsOtherRatio = bsAssets > 0 ? (bsOtherAssets / bsAssets) : 0;
 
     function netAt(v) {
       if (v === capNext && ebitdaPlan != null) return netPlan;
@@ -118,12 +157,23 @@
       volume: [[40, 'today'], [bePcs, 'break-even'], [capNow, 'installed'], [2500, ''], [capNext, 'target']].map(function (v) { return { v: v[0], tag: v[1], net: netAt(v[0]) }; }),
       recipe: [['Teff flour · dough', E.teffPrimaryG, 'g'], ['Teff flour · starter', E.starterG, 'g'], ['Fenugreek', E.fenugreekG, 'g'], ['Filtered water', E.waterMl, 'ml']],
       paidPct: (E.paidIn || 0) / (E.registeredCapital || 1),
+      bsAssetEquityRatio: bsAssetEquityRatio,
+      bsLiabilityRatio: bsLiabilityRatio,
+      bsMachRatio: bsMachRatio,
+      bsErpRatio: bsErpRatio,
+      bsOfficeRatio: bsOfficeRatio,
+      bsOtherRatio: bsOtherRatio,
       text: {
         capNow: num(capNow), capNext: num(capNext),
         askTotal: num(ask), askShort: mil(ask, 2), sharePrice: num(E.sharePrice),
         legal: (D.meta && D.meta.legal) || 'Dire Nuts Agro Processing Trading PLC',
         regCap: num(E.registeredCapital), paidIn: num(E.paidIn),
         paidPctTxt: pct((E.paidIn || 0) / (E.registeredCapital || 1), 1),
+        totalAssets: num(bsAssets), totalEquity: num(bsEquity), totalLiabilities: num(bsLiabilities),
+        bsMachValue: num(bsMachValue), bsErpValue: num(bsErpValue), bsOfficeValue: num(bsOfficeValue), bsOtherAssets: num(bsOtherAssets),
+        bsMachPctTxt: pct(bsMachRatio, 1), bsErpPctTxt: pct(bsErpRatio, 1), bsOfficePctTxt: pct(bsOfficeRatio, 1), bsOtherPctTxt: pct(bsOtherRatio, 1),
+        assetEquityPctTxt: pct(bsAssetEquityRatio, 1),
+        assetLiabilityPctTxt: pct(bsLiabilityRatio, 1),
         prospects: num((D.prospects || []).length),
         rlTotal: num(m.rlTotal), siTotal: num(m.siTotal), wc: num(I.workingCapital),
         revYearPlan: mil(revPlan * 12, 1), revMonthPlan: mil(revPlan, 1),
@@ -133,11 +183,11 @@
         p12: 'ETB ' + num(12 * E.familyPrice), p50: 'ETB ' + num(50 * E.horecaPrice),
         bePcs: num(bePcs), bePctCap: pct(bePcs / capNow),
         netMonthPlan: num(netPlan), netMarginPlan: pct(netPlan / revPlan, 1), netMarginNow: pct(netNow / revNow, 1),
-        varNow: num(varNow), varPlan: num(varPlan), fixedMonth: num(E.fixed),
+        varNow: num(varNow), varPlan: num(varPlan), fixedMonth: num(fixedNow), fixedMonthPlan: num(fixedPlan),
         ebitdaNow: num(ebitdaNow), ebitdaPlan: num(ebitdaPlan),
         taxNow: num(ebitdaNow - netNow), taxPlan: num(ebitdaPlan - netPlan),
         netNow: num(netNow), netPlan: num(netPlan),
-        payback: m.incNet > 0 ? dec(ask / m.incNet, 1) : '—',
+        payback: (netPlan - netNow) > 0 ? dec(ask / (netPlan - netNow), 1) : '—',
         shares: num(Math.ceil(ask / (E.sharePrice || 1))),
         bakedG: num(E.bakedG), bakeMin: dec(E.bakeMinutesPerInjera, 1),
         pansNow: num(m.currentMitads), pansNeed: num(m.mitadsNeeded), addTables: num(m.addTables), tablesCost: num(tablesCost),
@@ -255,7 +305,7 @@
     if ((h = $('[data-dk-chart="funds"]'))) donut(h, $('[data-dk-chart="fundsLegend"]'), M.funds, 'ETB', mil(M.ask, 2));
     if ((h = $('[data-dk-chart="machines"]'))) {
       h.innerHTML = '';
-      (D.assets || []).filter(function (a) { return a.owned && a.id !== 'C21' && a.id !== 'C22' && a.qty && a.qty !== '—'; }).slice(0, 16).forEach(function (a) {
+      (D.assets || []).filter(function (a) { return a.owned && a.id !== 'C21' && a.id !== 'C22' && a.qty && a.qty !== '—'; }).slice(0, 22).forEach(function (a) {
         var d = el('div'); d.appendChild(el('span', null, a.name.en)); d.appendChild(el('b', null, a.qty)); h.appendChild(d);
       });
     }

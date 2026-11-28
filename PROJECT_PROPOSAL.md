@@ -94,7 +94,7 @@ Total teff input 151.9 g; total water 244.5 ml. This must be reconciled with you
 
 ### 3.3 Assets and capital
 
-- ERP software valued at **300,000 ETB**; licence cost **50,000 ETB** (one-time vs annual pending).
+- ERP software current value and recorded cost both **500,000 ETB** (Data entry register, C21).
 - All machinery owned; warehouse is rented and rent paid yearly.
 - Fixed assets to be registered one-by-one with cost, year, current value and photo.
 - Share price: **ETB 1,500 per share**; shareholder identities and percentages remain blank.

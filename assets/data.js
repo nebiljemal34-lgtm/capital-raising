@@ -67,8 +67,10 @@ window.BAREEDA_DATA = {
     "planMaterial": 29.59,
     "planContribution": 12.41,
     "planRevenueMonthly": 6300000,
-    "planEbitdaMonthly": 1675500,
-    "planNetMonthly": 1172850,
+    "planLabourMonthly": 600000,
+    "planFixedMonthly": 666000,
+    "planEbitdaMonthly": 1195500,
+    "planNetMonthly": 836850,
     "planTaxPct": 30,
     "planMachineHoursPerDay": 227.27,
     "planHoursPerMitad": 37.88,
@@ -84,6 +86,31 @@ window.BAREEDA_DATA = {
     "currentDaily": 1200,
     "whitePricePerPiece": 42,
     "redPricePerPiece": 40
+  },
+  "balanceSheet": {
+    "asOf": "2026-07-07",
+    "currency": "ETB",
+    "evidence": "Reviewed accounts + management valuation (in-kind)",
+    "paidInCapital": 650000,
+    "retainedEarnings": -139961.42,
+    "totalLiabilities": 20424.52,
+    "otherEquity": 0,
+    "assets": {
+      "cashOnHand": 5422.05,
+      "prepaidExpenses": 365756.35,
+      "otherCurrentAssets": 50000,
+      "loansToShareholders": 55000,
+      "plantMachineryAtCost": 54284.7
+    },
+    "notes": {
+      "en": "Single source of truth for portal asset/equity cards. Equity = paid-in capital + retained earnings + other equity. Total assets = equity + liabilities.",
+      "am": "ለፖርታል ንብረት/ፍትሐዊነት ካርዶች አንድ የእውነት ምንጭ። ፍትሐዊነት = የተከፈለ ካፒታል + የተከማቸ ትርፍ + ሌላ ፍትሐዊነት። ጠቅላላ ንብረቶች = ፍትሐዊነት + እዳዎች።"
+    },
+    "basis": "currentValue",
+    "inKindNote": {
+      "en": "Machinery/equipment current values are management valuations of assets bought without receipts, planned as an in-kind capital contribution this year under the owner's name. Formal capitalisation is pending.",
+      "am": "የማሽነሪዎች ወቅታዊ ዋጋዎች ደረሰኝ ለሌላቸው ንብረቶች የአስተዳደር ግምገማ ናቸው፤ ለዚህ ዓመት በባለቤቱ ስም የእቃ ካፒታል አስተዋጽኦ ለማድረግ ታቅደዋል። መደበኛ ካፒታላይዜሽን እየተጠበቀ ነው።"
+    }
   },
   "invest": {
     "bikesQty": 3,
@@ -136,12 +163,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 520000,
+      "value": 600000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C2",
@@ -152,12 +180,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 350000,
+      "value": 400000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "C3",
@@ -168,12 +197,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 58000,
+      "value": 58000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C4",
@@ -184,12 +214,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 70000,
+      "value": 250000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C5",
@@ -200,12 +231,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 135000,
+      "value": 200000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C6",
@@ -216,12 +248,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 140000,
+      "value": 150000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2020"
     },
     {
       "id": "C7",
@@ -232,12 +265,13 @@ window.BAREEDA_DATA = {
       "qty": "2 tables · 6 pans",
       "qtyAm": "2 ጠረጴዛ · 6 መጋገሪያ",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 100000,
+      "value": 10000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "C8",
@@ -248,12 +282,13 @@ window.BAREEDA_DATA = {
       "qty": "4",
       "qtyAm": "4",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 16000,
+      "value": 16000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "C9",
@@ -264,12 +299,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 160000,
+      "value": 160000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "C10",
@@ -280,12 +316,13 @@ window.BAREEDA_DATA = {
       "qty": "20",
       "qtyAm": "20",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 400000,
+      "value": 400000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C11",
@@ -296,8 +333,8 @@ window.BAREEDA_DATA = {
       "qty": "4",
       "qtyAm": "4",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 12000,
+      "value": 12000,
       "note": {
         "en": "",
         "am": ""
@@ -312,8 +349,8 @@ window.BAREEDA_DATA = {
       "qty": "5",
       "qtyAm": "5",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 11000,
+      "value": 11000,
       "note": {
         "en": "",
         "am": ""
@@ -328,12 +365,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 45000,
+      "value": 50000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "C14",
@@ -344,12 +382,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 32000,
+      "value": 40000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C15",
@@ -360,12 +399,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 30000,
+      "value": 30000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C16",
@@ -376,12 +416,13 @@ window.BAREEDA_DATA = {
       "qty": "2",
       "qtyAm": "2",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 24000,
+      "value": 24000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C17",
@@ -392,12 +433,13 @@ window.BAREEDA_DATA = {
       "qty": "—",
       "qtyAm": "—",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 60000,
+      "value": 60000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C18",
@@ -408,12 +450,13 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 16000,
+      "value": 16000,
       "note": {
         "en": "",
         "am": ""
-      }
+      },
+      "year": "2025"
     },
     {
       "id": "C19",
@@ -424,8 +467,8 @@ window.BAREEDA_DATA = {
       "qty": "—",
       "qtyAm": "—",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 5000,
+      "value": 5000,
       "note": {
         "en": "",
         "am": ""
@@ -440,8 +483,8 @@ window.BAREEDA_DATA = {
       "qty": "1 each",
       "qtyAm": "1 የእያንዳንዱ",
       "owned": true,
-      "cost": null,
-      "value": null,
+      "cost": 310000,
+      "value": 240000,
       "note": {
         "en": "",
         "am": ""
@@ -456,94 +499,167 @@ window.BAREEDA_DATA = {
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
-      "cost": 50000,
-      "value": 300000,
+      "cost": 500000,
+      "value": 500000,
       "note": {
-        "en": "Capitalised value 300,000 ETB; one-time licence cost 50,000 ETB (B11 confirmed).",
-        "am": "Capitalised value 300,000 ETB; one-time licence cost 50,000 ETB (B11 confirmed)."
-      }
+        "en": "Current value 500,000 ETB; recorded cost 500,000 ETB (Data entry register, C21).",
+        "am": "ወቅታዊ ዋጋ 500,000 ብር፤ የተመዘገበ ዋጋ 500,000 ብር (የመረጃ ማስገባት መዝገብ፣ C21)።"
+      },
+      "year": "2026"
     },
     {
-      "id": "C22",
+      "id": "C23",
       "name": {
-        "en": "Additional mitad table (new investment)",
-        "am": "ተጨማሪ የሚጣድ ጠረጴዛ (አዲስ ኢንቨስትመንት)"
+        "en": "Four-tyre metal cart shelf",
+        "am": "አራት ጎማ ያለው የብረት ጋሪ መደርደሪያ"
       },
       "qty": "1",
       "qtyAm": "1",
       "owned": true,
       "cost": 60000,
-      "value": null,
+      "value": 60000,
       "note": {
-        "en": "Cost from the confirmed immediate investment line; supplier and inclusions pending.",
-        "am": "Cost from the confirmed immediate investment line; supplier and inclusions pending."
+        "en": "Bought without a receipt; valued by management for a planned in-kind capital contribution this year under the owner's name.",
+        "am": "ደረሰኝ ሳይኖር የተገዛ፤ ለዚህ ዓመት በባለቤቱ ስም ለሚደረግ የእቃ አስተዋጽኦ በአስተዳደር ዋጋ ተሰጥቷል።"
       }
     }
   ],
   "assetSummary": {
     "asOf": "2026-07-08",
     "machinery": {
-      "label": { "en": "Machinery & related assets", "am": "ማሽነሪዎችና ተያያዥ ንብረቶች" },
-      "assetIds": ["C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","C12","C13","C14","C15","C16","C17","C18","C19","C20","C22"],
+      "label": {
+        "en": "Machinery & related assets",
+        "am": "ማሽነሪዎችና ተያያዥ ንብረቶች"
+      },
+      "assetIds": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C23"
+      ],
       "evidence": "Actual · Register",
-      "note": { "en": "Physical production, utility and support assets registered in the asset register. Values pending where not yet captured.", "am": "በንብረት መዝገብ የተመዘገቡ የምርት፣ የአገልግሎትና የድጋፍ ንብረቶች። ያልተመዘገቡ ዋጋዎች እየተጠበቁ ናቸው።" }
+      "note": {
+        "en": "Physical production, utility and support assets at management current value for a planned in-kind contribution. C22 removed; C23 added. Not yet capitalised in the reviewed accounts.",
+        "am": "የምርት፣ የአገልግሎትና የድጋፍ ንብረቶች ለታቀደ የእቃ አስተዋጽኦ በአስተዳደር ወቅታዊ ዋጋ። C22 ተወግዷል፤ C23 ተጨምሯል። በተገመገሙ ሂሳቦች ገና አልተካተቱም።"
+      }
     },
     "prepaidRent": {
-      "label": { "en": "Prepaid rental remaining", "am": "የቀረ ቀድሞ የተከፈለ ኪራይ" },
+      "label": {
+        "en": "Prepaid rental remaining",
+        "am": "የቀረ ቀድሞ የተከፈለ ኪራይ"
+      },
       "amount": 365756.35,
       "currency": "ETB",
       "accountCode": "1200",
       "accountName": "Prepaid Expenses",
-      "source": { "en": "Bareeda ERP Finance module · fin_account 1200 Prepaid Expenses", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1200 Prepaid Expenses" },
+      "source": {
+        "en": "Bareeda ERP Finance module · fin_account 1200 Prepaid Expenses",
+        "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1200 Prepaid Expenses"
+      },
       "asOf": "2026-07-08",
       "evidence": "Actual · ERP",
-      "startNote": { "en": "Remaining from opening balance at rent/start period recorded in ERP (JV-2019-000001).", "am": "በERP ከተመዘገበው የኪራይ/መነሻ ጊዜ መክፈቻ ቀሪ ሒሳብ (JV-2019-000001)።" }
+      "startNote": {
+        "en": "Remaining from opening balance at rent/start period recorded in ERP (JV-2019-000001).",
+        "am": "በERP ከተመዘገበው የኪራይ/መነሻ ጊዜ መክፈቻ ቀሪ ሒሳብ (JV-2019-000001)።"
+      }
     },
     "cashOnHand": {
-      "label": { "en": "Cash on hand", "am": "በእጅ ያለ ጥሬ ገንዘብ" },
+      "label": {
+        "en": "Cash on hand",
+        "am": "በእጅ ያለ ጥሬ ገንዘብ"
+      },
       "amount": 5422.05,
       "currency": "ETB",
       "accountCode": "1000",
       "accountName": "Cash on Hand",
-      "source": { "en": "Bareeda ERP Finance module · fin_account 1000 Cash on Hand", "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1000 Cash on Hand" },
+      "source": {
+        "en": "Bareeda ERP Finance module · fin_account 1000 Cash on Hand",
+        "am": "የበሬዳ ERP ፋይናንስ ሞዱል · fin_account 1000 Cash on Hand"
+      },
       "asOf": "2026-07-08",
       "evidence": "Actual · ERP",
       "status": "danger",
-      "warning": { "en": "Danger: cash on hand is critically low. Immediate replenishment/monitoring required.", "am": "አደጋ፡ በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው። አፋጣኝ ማሟላት/ክትትል ያስፈልጋል።" }
+      "warning": {
+        "en": "Danger: cash on hand is critically low. Immediate replenishment/monitoring required.",
+        "am": "አደጋ፡ በእጅ ያለ ጥሬ ገንዘብ በጣም ዝቅተኛ ነው። አፋጣኝ ማሟላት/ክትትል ያስፈልጋል።"
+      }
     },
     "inventory": {
       "teff": {
-        "label": { "en": "Teff inventory", "am": "የጤፍ ክምችት" },
+        "label": {
+          "en": "Teff inventory",
+          "am": "የጤፍ ክምችት"
+        },
         "whiteKg": 200,
         "redKg": 100,
         "unit": "kg",
         "evidence": "Reported · Stock",
         "warningThresholdDays": 2,
-        "note": { "en": "Converted using ERP recipe total teff input (151.907 g per injera).", "am": "በERP የምጣኔ ጠቅላላ የጤፍ ግብዓት (151.907 ግራም በእንጀራ) ተቀይሯል።" }
+        "note": {
+          "en": "Converted using ERP recipe total teff input (151.907 g per injera).",
+          "am": "በERP የምጣኔ ጠቅላላ የጤፍ ግብዓት (151.907 ግራም በእንጀራ) ተቀይሯል።"
+        }
       },
       "packaging": {
-        "label": { "en": "Packaging & labels", "am": "ማሸጊያና መለያዎች" },
+        "label": {
+          "en": "Packaging & labels",
+          "am": "ማሸጊያና መለያዎች"
+        },
         "plasticKg": 30,
         "labelsPcs": 300,
         "evidence": "Reported · Stock",
-        "note": { "en": "Consumption coverage pending per-piece packaging/label rates.", "am": "የፍጆታ ሽፋን በእንጀራ የማሸጊያ/መለያ መጠን እየተጠበቀ ነው።" }
+        "note": {
+          "en": "Consumption coverage pending per-piece packaging/label rates.",
+          "am": "የፍጆታ ሽፋን በእንጀራ የማሸጊያ/መለያ መጠን እየተጠበቀ ነው።"
+        }
       }
     },
     "otherAssets": {
-      "label": { "en": "Other assets", "am": "ሌሎች ንብረቶች" },
+      "label": {
+        "en": "Other assets",
+        "am": "ሌሎች ንብረቶች"
+      },
       "groups": [
         {
           "id": "erp",
-          "label": { "en": "ERP software", "am": "የERP ሶፍትዌር" },
-          "assetIds": ["C21"],
+          "label": {
+            "en": "ERP software",
+            "am": "የERP ሶፍትዌር"
+          },
+          "assetIds": [
+            "C21"
+          ],
           "evidence": "Actual · B11 confirmed"
         },
         {
           "id": "facility",
-          "label": { "en": "Warehouse / facility", "am": "መጋዘን / ተቋም" },
+          "label": {
+            "en": "Warehouse / facility",
+            "am": "መጋዘን / ተቋም"
+          },
           "assetIds": [],
           "evidence": "Actual",
-          "note": { "en": "All registered assets owned except warehouse, which is rented with yearly rent paid.", "am": "ከተመዘገቡት ንብረቶች ሁሉ የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራየ ሲሆን ዓመታዊ ኪራይ ይከፈላል።" }
+          "note": {
+            "en": "All registered assets owned except warehouse, which is rented with yearly rent paid.",
+            "am": "ከተመዘገቡት ንብረቶች ሁሉ የኩባንያው ናቸው፤ መጋዘኑ ብቻ የተከራየ ሲሆን ዓመታዊ ኪራይ ይከፈላል።"
+          }
         }
       ]
     }
@@ -4415,101 +4531,134 @@ window.BAREEDA_DATA = {
   "nutSnacks": [
     {
       "n": 1,
-      "name": {"en": "Almonds", "am": "አልሞንድ"},
+      "name": {
+        "en": "Almonds",
+        "am": "አልሞንድ"
+      },
       "format": "Individual sealed snack pouch / snack bag",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$0.85 \u2013 $1.50",
+      "price": "$0.85 – $1.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 2,
-      "name": {"en": "Cashews", "am": "ካሽዩ"},
+      "name": {
+        "en": "Cashews",
+        "am": "ካሽዩ"
+      },
       "format": "Individual sealed snack pouch / snack pack",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.00 \u2013 $2.50",
+      "price": "$1.00 – $2.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 3,
-      "name": {"en": "Pistachios", "am": "ፒስታሺዮ"},
+      "name": {
+        "en": "Pistachios",
+        "am": "ፒስታሺዮ"
+      },
       "format": "Individual sealed snack bag",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.50 \u2013 $3.50",
+      "price": "$1.50 – $3.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 4,
-      "name": {"en": "Walnuts", "am": "ዋልነት"},
+      "name": {
+        "en": "Walnuts",
+        "am": "ዋልነት"
+      },
       "format": "Individual snack pack / pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.20 \u2013 $2.50",
+      "price": "$1.20 – $2.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 5,
-      "name": {"en": "Peanuts", "am": "ኦቾሎኒ"},
+      "name": {
+        "en": "Peanuts",
+        "am": "ኦቾሎኒ"
+      },
       "format": "Individual snack bag / pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$0.20 \u2013 $0.50",
+      "price": "$0.20 – $0.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 6,
-      "name": {"en": "Mixed nuts", "am": "የተደባለቀ ለውዝ"},
+      "name": {
+        "en": "Mixed nuts",
+        "am": "የተደባለቀ ለውዝ"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.50 \u2013 $2.50",
+      "price": "$1.50 – $2.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 7,
-      "name": {"en": "Hazelnuts", "am": "ሃዘልነት"},
+      "name": {
+        "en": "Hazelnuts",
+        "am": "ሃዘልነት"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.00 \u2013 $1.50",
+      "price": "$1.00 – $1.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 8,
-      "name": {"en": "Pine nuts", "am": "ፓይን ነት"},
+      "name": {
+        "en": "Pine nuts",
+        "am": "ፓይን ነት"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.50 \u2013 $2.50",
+      "price": "$1.50 – $2.50",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 9,
-      "name": {"en": "Brazil nuts", "am": "ብራዚል ነት"},
+      "name": {
+        "en": "Brazil nuts",
+        "am": "ብራዚል ነት"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.50 \u2013 $2.00",
+      "price": "$1.50 – $2.00",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 10,
-      "name": {"en": "Pecans", "am": "ፔካን"},
+      "name": {
+        "en": "Pecans",
+        "am": "ፔካን"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$1.20 \u2013 $1.60",
+      "price": "$1.20 – $1.60",
       "basis": "US retail single-serve snack benchmark"
     },
     {
       "n": 11,
-      "name": {"en": "Macadamia nuts", "am": "ማክዳሚያ ነት"},
+      "name": {
+        "en": "Macadamia nuts",
+        "am": "ማክዳሚያ ነት"
+      },
       "format": "Individual snack pouch",
       "pack": "1 oz",
       "metric": "28 g",
-      "price": "$2.00 \u2013 $4.00",
+      "price": "$2.00 – $4.00",
       "basis": "US retail single-serve snack benchmark"
     }
   ],

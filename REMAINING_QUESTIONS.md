@@ -19,7 +19,7 @@
 | **B8** | A1/A2 say use ERP rates (176.88 white / 149.26 red). Confirm **flat 170 ETB/kg is discarded**, not used for home-delivery pricing. |
 | **B9** | Bike budget: 3 bikes × 40,000 = 120,000. Is 40,000 the **bike with delivery box**, and is the box included? |
 | **B10** | Mitad table 60,000 — does it include the 3 pans, heater and installation? |
-| **B11** | ERP licence: 300,000 capitalised value and 50,000 cost — confirm 50,000 is **one-time**, not annual. |
+| **B11** | ERP software (C21): current value 500,000 ETB and recorded cost 500,000 ETB per Data entry — confirm the accounting classification and whether the 500,000 is a one-time licence. |
 | **B12** | "Upfront for now" — all investment lines paid upfront, including marketing (50,000/month)? |
 | **B13** | Share price 1,500 ETB/share shown, names and percentages blank — also leave **total issued shares** blank? |
 | **B14** | Confirm: injera + 6-month products get live cards now; **peanut cards are available but marked pending**; final card combines all three potentials. |
@@ -53,7 +53,7 @@ For each machine below, please give:
 | **C18** | Water pump | 1 |
 | **C19** | Teff flour trolley, mini rack, tables | — |
 | **C20** | Office laptop, fridge, printer | 1 each |
-| **C21** | ERP software (already: 300,000 value / 50,000 licence) | 1 |
+| **C21** | ERP software (entered: 500,000 current value / 500,000 cost) | 1 |
 | **C22** | Additional mitad table (new investment) | 1 |
 
 Please also send the **factory interior photo** and **all-employees group photo**.

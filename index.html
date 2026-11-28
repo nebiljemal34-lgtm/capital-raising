@@ -134,7 +134,11 @@
     <section class="dk-slide dk-dark dk-hero" id="dk-hero" data-dk-no="" data-dk-name="Opening">
       <div class="dk-in">
         <div>
-          <div class="dk-kicker dk-r">Shareholder &amp; investor briefing · Dire Dawa · November 2026</div>
+          <div class="dk-hero-brandline dk-r" style="--i:0">
+            <div class="dk-hero-brandline-am">በሬዳ እንጀራ</div>
+            <div class="dk-hero-brandline-en">Bareeda Injera</div>
+          </div>
+          <div class="dk-kicker dk-r" style="--i:1">Shareholder &amp; investor briefing · Dire Dawa · November 2026</div>
           <h1 class="dk-r" style="--i:1" data-en="The way injera should taste." data-am="ከንጹህ ጤፍ ብቻ።">The way injera should taste.</h1>
           <div class="dk-hero-am dk-am dk-r" style="--i:2">ከንጹህ ጤፍ ብቻ የተዘጋጀ ትኩስ እንጀራ · ድሬዳዋ</div>
           <p class="dk-hero-sub dk-r" style="--i:3">A licensed, receipt-issuing, 100%-teff injera factory — already built — in a city where our own survey found none. This round takes it from sample stage to <b data-dk="capNext"></b> injera a day.</p>
@@ -179,13 +183,48 @@
               <div class="dk-phase"><small>Phase 2 · from Feb 2027</small><b>Breads, Baltina, dried fruit</b><span>Needs its own investment</span></div>
               <div class="dk-phase"><small>Phase 3 · strategic</small><b>Peanut processing</b><span>The original mission, kept alive</span></div>
             </div>
-            <div class="dk-card dk-r" style="--i:6">
-              <div class="dk-grid dk-g2" style="align-items:end">
-                <div><div class="dk-lab">Registered capital</div><div class="dk-val" style="font-size:clamp(22px,2.2vw,32px)"><small>ETB</small><span data-dk="regCap"></span></div></div>
-                <div><div class="dk-lab">Paid-in capital</div><div class="dk-val dk-accent" style="font-size:clamp(22px,2.2vw,32px)"><small>ETB</small><span data-dk="paidIn"></span></div></div>
+            <div class="dk-card dk-r dk-ae-card" style="--i:6">
+              <div class="dk-row" style="justify-content:space-between;align-items:flex-start;gap:12px">
+                <div>
+                  <div class="dk-lab">Company assets &amp; equity</div>
+                  <div class="dk-sub" style="margin-top:4px">Current value from the asset register C1–C23 · C22 removed, C23 added.</div>
+                </div>
+                <span class="dk-ev dk-ev-plan">Management valuation · in-kind</span>
               </div>
-              <div class="dk-cap dk-mt-s"><div class="dk-capbar"><i data-dk-width="paidPct"></i></div><div class="dk-sub" style="margin-top:2px"><b data-dk="paidPctTxt"></b> of the registered capital is paid in. The remainder has not been paid in.</div></div>
-              <div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual</span><button type="button" class="dk-src" data-go="company">Company &amp; assets</button><button type="button" class="dk-src" data-go="financials">Financial position</button></div>
+              <div class="dk-ae-grid dk-mt-s">
+                <div class="dk-ae-metric">
+                  <div class="dk-lab">Total assets</div>
+                  <div class="dk-val" style="font-size:clamp(28px,3vw,40px)"><small>ETB</small><span data-dk="totalAssets"></span></div>
+                </div>
+                <div class="dk-ae-metric">
+                  <div class="dk-lab">Total equity</div>
+                  <div class="dk-val dk-accent" style="font-size:clamp(28px,3vw,40px)"><small>ETB</small><span data-dk="totalEquity"></span></div>
+                </div>
+              </div>
+              <div class="dk-sub" style="margin-top:12px">Asset composition · current value</div>
+              <div class="dk-ae-bar dk-mt-s" aria-label="Asset composition by current value">
+                <i class="dk-ae-mach" data-dk-width="bsMachRatio"></i>
+                <i class="dk-ae-office" data-dk-width="bsOfficeRatio"></i>
+                <i class="dk-ae-erp" data-dk-width="bsErpRatio"></i>
+                <i class="dk-ae-other" data-dk-width="bsOtherRatio"></i>
+              </div>
+              <div class="dk-ae-legend">
+                <span><b class="dk-ae-dot mach"></b>Machinery <b data-dk="bsMachPctTxt"></b> · ETB <span data-dk="bsMachValue"></span></span>
+                <span><b class="dk-ae-dot office"></b>Office (C20) <b data-dk="bsOfficePctTxt"></b></span>
+                <span><b class="dk-ae-dot erp"></b>ERP (C21) <b data-dk="bsErpPctTxt"></b></span>
+                <span><b class="dk-ae-dot other"></b>Cash/prepaid/other <b data-dk="bsOtherPctTxt"></b></span>
+              </div>
+              <div class="dk-sub" style="margin-top:12px">Financed by</div>
+              <div class="dk-ae-bar dk-mt-s" aria-label="Assets financed by equity and liabilities">
+                <i class="dk-ae-equity" data-dk-width="bsAssetEquityRatio"></i>
+                <i class="dk-ae-liab" data-dk-width="bsLiabilityRatio"></i>
+              </div>
+              <div class="dk-ae-legend">
+                <span><b class="dk-ae-dot equity"></b>Equity <b data-dk="assetEquityPctTxt"></b></span>
+                <span><b class="dk-ae-dot liab"></b>Liabilities <b data-dk="assetLiabilityPctTxt"></b> · ETB <span data-dk="totalLiabilities"></span></span>
+              </div>
+              <div class="dk-sub" style="margin-top:10px">Assets = Equity + Liabilities. Machinery bought without receipts is valued by management for a planned in-kind contribution this year under the owner’s name; formal capitalisation pending.</div>
+              <div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Live from Data entry</span><button type="button" class="dk-src" data-go="company">Company &amp; assets</button><button type="button" class="dk-src" data-go="financials">Financial position</button></div>
             </div>
           </div>
           <div class="dk-card dk-r" style="--i:3">
@@ -703,7 +742,7 @@
                 <tbody>
                   <tr><td>Revenue</td><td class="r"><b data-dk="revMonthNowFull"></b></td><td class="r"><b data-dk="revMonthPlanFull"></b></td></tr>
                   <tr><td>Materials, packing, delivery</td><td class="r" data-dk="varNow"></td><td class="r" data-dk="varPlan"></td></tr>
-                  <tr><td>Labour, rent, utilities, other</td><td class="r" data-dk="fixedMonth"></td><td class="r" data-dk="fixedMonth"></td></tr>
+                  <tr><td>Labour, rent, utilities, other</td><td class="r" data-dk="fixedMonth"></td><td class="r" data-dk="fixedMonthPlan"></td></tr>
                   <tr><td><b>Operating profit</b></td><td class="r"><b data-dk="ebitdaNow"></b></td><td class="r"><b data-dk="ebitdaPlan"></b></td></tr>
                   <tr><td>Profit tax, 30%</td><td class="r" data-dk="taxNow"></td><td class="r" data-dk="taxPlan"></td></tr>
                   <tr><td><b>Net profit</b></td><td class="r"><b data-dk="netNow"></b></td><td class="r"><b data-dk="netPlan"></b></td></tr>
@@ -721,7 +760,7 @@
             </div>
             <div class="dk-grid dk-g3">
               <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Payback of this round</div><div class="dk-val"><span data-dk="payback"></span><small>months</small></div><div class="dk-sub">Counted from the month <span data-dk="capNext"></span> a day is actually sold — not from today.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan · conditional</span></div></div>
-              <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Cash in hand · approx.</div><div class="dk-val"><small>ETB</small>20,000</div><div class="dk-sub">Rent is prepaid for the year. Working capital is the binding constraint.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span><button type="button" class="dk-src" data-go="investment">Investment</button></div></div>
+              <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Cash in hand · ERP account 1000</div><div class="dk-val dk-accent"><small>ETB</small>5,422.05</div><div class="dk-sub">Critically low — DANGER. Rent is prepaid for the year; working capital is the binding constraint.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span><button type="button" class="dk-src" data-go="investment">Investment</button></div></div>
               <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Debt</div><div class="dk-val"><small>ETB</small>50,000</div><div class="dk-sub">One interest-free shareholder loan, due July 2027. No bank debt is recorded in the ERP.</div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Actual · ERP</span><button type="button" class="dk-src" data-go="financials">Financial position</button></div></div>
             </div>
           </div>
@@ -730,8 +769,8 @@
           <div class="dk-sh-tag">Shareholder view · what these figures do not yet include</div>
           <ul class="dk-list">
             <li><b>No dated forecast.</b> A three-to-five-year income statement and cash flow need an agreed sales ramp; none is approved. The table above is a run-rate at two volumes, not a forecast by year.</li>
-            <li><b>The <span data-dk="capNext"></span>/day profit is overstated</b> until second-shift labour and depreciation on the new equipment are added.</li>
-            <li><b>The ERP cost version is a Draft</b> and carries electricity at a placeholder rate. Asset values C1–C22 are still unregistered, so the balance sheet cannot be restated yet.</li>
+            <li><b>The <span data-dk="capNext"></span>/day profit still excludes some costs.</b> Labour has been scaled for the added baker/mitad groups at 5,000/day, but depreciation on new equipment and any extra shift-management overhead are still not included.</li>
+            <li><b>The ERP cost version is a Draft</b> and carries electricity at a placeholder rate. Asset register C1–C23 is valued at management current value for a planned in-kind contribution; the reviewed accounts are not restated yet.</li>
           </ul>
         </div>
       </div>
@@ -777,7 +816,7 @@
         </header>
         <div class="dk-risks">
           <div class="dk-risk dk-r" style="--i:2"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-bolt"/></svg><b>Power cuts stop baking</b></div><dl><dt>In place today</dt><dd>Wood-fired backup mitads, four spare mitads, a 3 kW generator.</dd><dt>With this round</dt><dd>Meter upgrade from 12 to 24 kW. A 20 kW generator follows in Phase 2.</dd></dl></div>
-          <div class="dk-risk dk-r" style="--i:3"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-cash"/></svg><b>Cash runs out before sales arrive</b></div><dl><dt>In place today</dt><dd>About ETB 20,000 in hand. Rent prepaid for the year.</dd><dt>With this round</dt><dd>ETB <span data-dk="wc"></span> of working capital: 14 days of materials and 30 days of fixed costs.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:3"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-cash"/></svg><b>Cash runs out before sales arrive</b></div><dl><dt>In place today</dt><dd>ETB 5,422.05 on hand (ERP, danger). Rent prepaid for the year.</dd><dt>With this round</dt><dd>ETB <span data-dk="wc"></span> of working capital: 14 days of materials and 30 days of fixed costs.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:4"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-grain"/></svg><b>Teff price jumps</b></div><dl><dt>Exposure</dt><dd>Teff is <span data-dk="teffShare"></span> of the cost of one injera.</dd><dt>Mitigation</dt><dd>Buy 50 quintals at a time, store whole grain, move to farmer-direct supply.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:5"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-target"/></svg><b>Demand is not yet proven</b></div><dl><dt>Exposure</dt><dd>No contract is signed. Sales are about 40 a day.</dd><dt>Mitigation</dt><dd><span data-dk="prospects"></span> prospects to sample; the receipt and the purity guarantee are the opening offer. Break-even needs only <span data-dk="bePcs"></span> a day.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:6"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-clock"/></svg><b>Two-day shelf life</b></div><dl><dt>Exposure</dt><dd>Dire Dawa heat. Unsold injera is lost.</dd><dt>Mitigation</dt><dd>Bake to order, deliver the same day, dry safe rejects into Dirqosh.</dd></dl></div>
@@ -1052,12 +1091,15 @@
          <div class="stat-line"><span data-en="Paid-in capital" data-am="የተከፈለ ካፒታል">Paid-in capital</span><b id="paidInCapital">—</b></div>
          <div class="note mt" data-en="Diligence gap: registered capital ETB 3.70M vs paid-in ETB 650,000." data-am="የክለሳ ክፍተት፡ የተመዘገበ ካፒታል 3.70 ሚሊዮን ብር፣ የተከፈለው 650,000 ብር።">Diligence gap: registered capital ETB 3.70M vs paid-in ETB 650,000.</div>
       </div>
-      <div class="card span7 gold"><div class="card-head"><div><h2 data-en="Asset register C1–C22 — values pending" data-am="የንብረት መዝገብ C1–C22 — ዋጋዎች እየተጠበቁ">Asset register C1–C22 — values pending</h2><p data-en="Names supplied by management; purchase cost, year and current value to be added" data-am="ስሞች በአስተዳደር ተሰጥተዋል፤ የግዢ ዋጋ፣ ዓመትና ወቅታዊ ዋጋ ይጨመራሉ">Names supplied by management; purchase cost, year and current value to be added</p></div></div>
+      <div class="card span7 gold"><div class="card-head"><div><h2 data-en="Asset register — live valuations (C1–C23)" data-am="የንብረት መዝገብ — ወቅታዊ ግምገማዎች (C1–C23)">Asset register — live valuations (C1–C23)</h2><p data-en="Purchase cost and current value entered via Data entry · C22 removed, C23 added" data-am="የግዢ ዋጋና ወቅታዊ ዋጋ በመረጃ ማስገባት ገብተዋል · C22 ተወግዷል፣ C23 ተጨምሯል">Purchase cost and current value entered via Data entry · C22 removed, C23 added</p></div></div>
         <div class="table-wrap"><table><thead><tr><th data-en="Asset" data-am="ንብረት">Asset</th><th data-en="Year" data-am="ዓመት">Year</th><th data-en="Qty" data-am="ብዛት">Qty</th><th data-en="Cost" data-am="ዋጋ">Cost</th><th data-en="Current value" data-am="ወቅታዊ ዋጋ">Current value</th><th data-en="Supplier" data-am="አቅራቢ">Supplier</th><th data-en="Condition" data-am="ሁኔታ">Condition</th><th data-en="Photo" data-am="ፎቶ">Photo</th></tr></thead><tbody id="assetBody"></tbody></table></div>
-        <div class="callout mt"><div class="ci">i</div><div><b id="assetOwnership">All assets owned except the warehouse (rented, yearly rent paid).</b> <span id="depNote">Depreciation under the Ethiopian law framework — applied only after cost, year and condition are supplied.</span></div></div>
+        <div class="stat-line"><span data-en="Register purchase cost" data-am="የመዝገብ የግዢ ዋጋ">Register purchase cost</span><b id="regCostTotal">—</b></div>
+        <div class="stat-line"><span data-en="Register current value" data-am="የመዝገብ ወቅታዊ ዋጋ">Register current value</span><b id="regValueTotal">—</b></div>
+        <div class="stat-line"><span data-en="Machinery/equipment current value (excl. C20/C21)" data-am="የማሽነሪ/መሣሪያ ወቅታዊ ዋጋ (C20/C21 ሳይጨምር)">Machinery/equipment current value (excl. C20/C21)</span><b id="regMachTotal">—</b></div>
+        <div class="callout mt"><div class="ci">i</div><div><b id="assetOwnership">All assets owned except the warehouse (rented, yearly rent paid).</b> <span id="depNote">No depreciation is applied to this management valuation until formal capitalisation.</span></div></div>
       </div>
       <div class="card span12"><div class="card-head"><div><h2 data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</h2><p data-en="Capitalised value and one-time licence" data-am="በካፒታል የተመዘገበ ዋጋና የአንድ ጊዜ ፈቃድ"></p></div></div>
-        <div class="grid g4 invest-grid4"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="One-time licence" data-am="የአንድ ጊዜ ፈቃድ">One-time licence</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
+        <div class="grid g4 invest-grid4"><div class="kpi"><div class="lab" data-en="Capitalised value" data-am="በካፒታል የተመዘገበ ዋጋ">Capitalised value</div><div class="v" id="erpAssetValue">—</div></div><div class="kpi"><div class="lab" data-en="Recorded cost" data-am="የተመዘገበ ዋጋ">Recorded cost</div><div class="v" id="erpLicence">—</div></div><div class="kpi"><div class="lab" data-en="Ownership" data-am="ባለቤትነት">Ownership</div><div class="v" data-en="Owned" data-am="የኩባንያው">Owned</div></div></div>
       </div>
       <div class="card span12"><div class="card-head"><div><h2 data-en="Machinery gallery" data-am="የማሽነሪ ማዕከለ-ስዕላት">Machinery gallery</h2><p data-en="Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage." data-am="የተሰቀሉ ፎቶዎችና የገቡ ዝርዝሮች እዚህ በራስ-ሰር ይታያሉ። ትላልቅ ፎቶዎች ለአሳሽ ማከማቻ ይጨመቃሉ።">Uploaded photos and entered details appear here automatically. Large photos are compressed for browser storage.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from Data entry" data-am="ከመረጃ ማስገባት ቀጥታ">Live from Data entry</span></span> <span class="chip plan"><span class="d"></span><span data-en="Portrait fit · 520px · v2 27 Nov" data-am="ፎቶ መገጣጠም፡ contain · v2 27 ኅዳር">Portrait fit · 520px · v2 27 Nov</span></span></div>
         <div id="machineryNotice"></div>
@@ -1070,8 +1112,8 @@
   <section class="page" id="financials">
     <div class="page-head"><div><div class="eyebrow"><span class="rule"></span><span data-en="Reviewed accounts · asset revaluation pending" data-am="የተገመገሙ ሂሳቦች · የንብረት ግምገማ እየተጠበቀ">Reviewed accounts · asset revaluation pending</span></div>
       <h1 data-en="Financial position" data-am="የፋይናንስ ሁኔታ">Financial position</h1><div class="am-title">የፋይናንስ ሁኔታ</div>
-      <div class="sub" data-en="The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position will be revised once the registered assets have values." data-am="የተገመገሙት የ2018 ዓ.ም ሂሳቦች እንደ እውነተኛ ይቀራሉ። የፋይናንስ ሁኔታ መግለጫ ግን የንብረት ዋጋዎች ከተሰጡ በኋላ ይሻሻላል።">The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position will be revised once the registered assets have values.</div></div>
-      <div class="head-tools"><span class="chip actual"><span class="d"></span>Actual</span><span class="chip frame"><span class="d"></span><span data-en="Revision pending" data-am="ማሻሻያ እየተጠበቀ">Revision pending</span></span></div>
+      <div class="sub" data-en="The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position is shown on the current-value basis from the asset register; formal capitalisation of the in-kind contribution is pending." data-am="የተገመገሙት የ2018 ዓ.ም ሂሳቦች እንደ እውነተኛ ይቀራሉ። የፋይናንስ ሁኔታ መግለጫ ግን የንብረት ዋጋዎች ከተሰጡ በኋላ ይሻሻላል።">The reviewed FY2018 E.C. accounts stay as Actual. The statement of financial position is shown on the current-value basis from the asset register; formal capitalisation of the in-kind contribution is pending.</div></div>
+      <div class="head-tools"><span class="chip actual"><span class="d"></span>Actual</span><span class="chip frame"><span class="d"></span><span data-en="Current-value basis" data-am="ወቅታዊ ዋጋ መሠረት">Current-value basis</span></span></div>
     </div>
     <div class="grid g6">
       <div class="card span6"><div class="card-head"><div><h2 data-en="Statement of profit or loss" data-am="የትርፍና ኪሳራ መግለጫ">Statement of profit or loss</h2><p data-en="FY2018 E.C. · to be re-presented after the new model" data-am="2018 ዓ.ም · ከአዲሱ ሞዴል በኋላ ይቀርባል">FY2018 E.C. · to be re-presented after the new model</p></div></div>
@@ -1085,17 +1127,22 @@
       </div>
       <div class="card span6"><div class="card-head"><div><h2 data-en="Statement of financial position" data-am="የፋይናንስ ሁኔታ መግለጫ">Statement of financial position</h2><p data-en="With registered machinery and ERP asset values" data-am="የተመዘገቡ ማሽነሪዎችና የERP ንብረት ዋጋዎች ሲጨመሩ">With registered machinery and ERP asset values</p></div></div>
         <div class="table-wrap"><table><thead><tr><th data-en="Line item" data-am="ዝርዝር">Line item</th><th class="r" data-en="ETB" data-am="ብር">ETB</th></tr></thead><tbody>
-          <tr><td data-en="Cash and bank" data-am="ጥሬ ገንዘብና ባንክ">Cash and bank</td><td class="r">—</td></tr>
-          <tr><td data-en="Prepaid expenses" data-am="ቀድሞ የተከፈሉ ወጪዎች">Prepaid expenses</td><td class="r">—</td></tr>
-          <tr><td data-en="Plant and machinery (revalued)" data-am="ተክልና ማሽነሪ (እንደገና የተገመገጠ)">Plant and machinery (revalued)</td><td class="r">—</td></tr>
-          <tr><td data-en="ERP software asset" data-am="የERP ሶፍትዌር ንብረት">ERP software asset</td><td class="r" id="bsErpAsset">—</td></tr>
-          <tr class="total"><td data-en="Total assets" data-am="ጠቅላላ ንብረቶች">Total assets</td><td class="r">—</td></tr>
-          <tr><td data-en="Total liabilities" data-am="ጠቅላላ ግዴታዎች">Total liabilities</td><td class="r">—</td></tr>
-          <tr><td data-en="Equity" data-am="ፍትሐዊነት">Equity</td><td class="r">—</td></tr>
+          <tr><td data-en="Cash and bank" data-am="ጥሬ ገንዘብና ባንክ">Cash and bank</td><td class="r" id="bsCash">—</td></tr>
+          <tr><td data-en="Prepaid expenses" data-am="ቀድሞ የተከፈሉ ወጪዎች">Prepaid expenses</td><td class="r" id="bsPrepaid">—</td></tr>
+          <tr><td data-en="Other current assets" data-am="ሌሎች የአሁኑ ንብረቶች">Other current assets</td><td class="r" id="bsOtherCurrent">—</td></tr>
+          <tr><td data-en="Loans to shareholders" data-am="ለባለአክሲዮኖች ብድር">Loans to shareholders</td><td class="r" id="bsLoansShareholders">—</td></tr>
+          <tr><td data-en="Machinery &amp; equipment (C1–C19, C23) — current value" data-am="ማሽነሪና መሣሪያ (C1–C19፣ C23) — ወቅታዊ ዋጋ">Machinery &amp; equipment (C1–C19, C23) — current value</td><td class="r" id="bsMachineryValue">—</td></tr>
+          <tr><td data-en="Office equipment (C20) — current value" data-am="የቢሮ መሣሪያ (C20) — ወቅታዊ ዋጋ">Office equipment (C20) — current value</td><td class="r" id="bsOfficeValue">—</td></tr>
+          <tr><td data-en="ERP software (C21) — current value" data-am="የERP ሶፍትዌር (C21) — ወቅታዊ ዋጋ">ERP software (C21) — current value</td><td class="r" id="bsErpValue">—</td></tr>
+          <tr class="total"><td data-en="Total assets" data-am="ጠቅላላ ንብረቶች">Total assets</td><td class="r" id="bsTotalAssets">—</td></tr>
+          <tr><td data-en="Memo: in-kind machinery contribution (planned this year)" data-am="ማስታወሻ፡ የእቃ ማሽነሪ አስተዋጽኦ (ለዚህ ዓመት ታቅዷል)">Memo: in-kind machinery contribution (planned this year)</td><td class="r" id="bsInKindMemo">—</td></tr>
+          <tr><td data-en="Total liabilities" data-am="ጠቅላላ ግዴታዎች">Total liabilities</td><td class="r" id="bsTotalLiabilities">—</td></tr>
+          <tr><td data-en="Equity" data-am="ፍትሐዊነት">Equity</td><td class="r" id="bsTotalEquity">—</td></tr>
         </tbody></table></div>
+        <div class="note mt" id="bsValuationNote">—</div>
       </div>
-      <div class="card span5"><div class="card-head"><div><h2 data-en="Asset composition" data-am="የንብረት ስብጥር">Asset composition</h2><p data-en="After revaluation" data-am="ከግምገማ በኋላ">After revaluation</p></div></div><div class="chart" data-chart="donut" data-chart-id="assetdonut"></div></div>
-      <div class="card span7"><div class="callout warn"><div class="ci">!</div><div><b data-en="Do not present these cells as final." data-am="እነዚህ ሕዋሶች የመጨረሻ ናቸው ብለው አያቅርቡ።">Do not present these cells as final.</b> <span id="plNote">Reviewed FY2018 E.C. accounts remain the Actual evidence base; asset values and reviewed figures are pending load.</span></div></div></div>
+      <div class="card span5"><div class="card-head"><div><h2 data-en="Asset composition" data-am="የንብረት ስብጥር">Asset composition</h2><p data-en="At current value · in-kind contribution" data-am="በወቅታዊ ዋጋ · የእቃ አስተዋጽኦ">At current value · in-kind contribution</p></div></div><div class="chart" data-chart="donut" data-chart-id="assetdonut"></div></div>
+      <div class="card span7"><div class="callout warn"><div class="ci">!</div><div><b data-en="Current-value basis · in-kind contribution pending formal capitalisation." data-am="ወቅታዊ ዋጋ መሠረት · የእቃ አስተዋጽኦ መደበኛ ካፒታላይዜሽን እየተጠበቀ ነው።">Current-value basis · in-kind contribution pending formal capitalisation.</b> <span id="plNote">Reviewed FY2018 E.C. accounts remain the Actual evidence base; machinery is shown at management current value for a planned in-kind contribution.</span></div></div></div>
     </div>
   </section>
 
@@ -1192,12 +1239,12 @@
 
   <div class="grid g3">
     <div class="card invest-summary redline" data-section="immediate-redline" tabindex="0" role="button">
-      <div class="card-head"><div><h2 data-en="1a · Redline Immediate" data-am="1ሀ · አደገኛ ፈጣን">1a · Redline Immediate</h2><p data-en="Survival: stop loss now" data-am="መትረፍ፡ ኪሳራን አሁን አቁም">Survival: stop loss now</p></div><span class="badge bad" data-en="⚠ Danger" data-am="⚠ አደገኛ">⚠ Danger</span></div>
+      <div class="card-head"><div><h2 data-en="1a · Redline Immediate" data-am="1ሀ · አደገኛ ፈጣን">1a · Redline Immediate</h2><p data-en="Survival: sustain current capacity (1,200 pcs/day)" data-am="ለመትረፍ፡ የአሁኑን አቅም (1,200/ቀን) ማቆየት">Survival: sustain current capacity (1,200 pcs/day)</p></div><span class="badge bad" data-en="⚠ Danger" data-am="⚠ አደገኛ">⚠ Danger</span></div>
       <div class="inv-metrics">
-        <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="1,200 → 2,400 pcs/day (target)" data-am="1,200 → 2,400 በቀን (ኢላማ)">1,200 → 2,400 pcs/day (target)</div></div>
+        <div class="inv-metric"><div class="k" data-en="Sustained sales / month" data-am="የሚቀጥል ሽያጭ / ወር">Sustained sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="1,200 pcs/day current capacity" data-am="1,200 ቁራጭ/ቀን የአሁኑ አቅም">1,200 pcs/day current capacity</div></div>
         <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v" id="rlCostSaved">—</div><div class="n" data-en="delivery &amp; meter enablers" data-am="የማድረሻና የሜትር አቅም">delivery &amp; meter enablers</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="rlInvest">—</div><div class="n" data-en="WC, marketing, bikes, meter" data-am="የሥራ ካፒታል፣ ግብይት፣ ሳይክል፣ ሜትር">WC, marketing, bikes, meter</div></div>
-        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
+        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="estimate · incremental net profit basis" data-am="ግምት · በተጨማሪ የተጣራ ትርፍ መሠረት">estimate · incremental net profit basis</div></div>
       </div>
       <div class="inv-open" data-en="Open Redline detail →" data-am="የአደገኛ ዝርዝር ክፈት →">Open Redline detail →</div>
     </div>
@@ -1250,7 +1297,7 @@
   </div>
 
   <div class="inv-panel" data-panel="immediate-redline">
-    <h2 class="inv-panel-title" data-en="1a · Redline Immediate — survival" data-am="1ሀ · አደገኛ ፈጣን — መትረፍ">1a · Redline Immediate — survival</h2>
+    <h2 class="inv-panel-title" data-en="1a · Redline Immediate — survival at 1,200 pcs/day" data-am="1ሀ · አደገኛ ፈጣን — በ1,200/ቀን አቅም ለመትረፍ">1a · Redline Immediate — survival at 1,200 pcs/day</h2>
     <div class="lines-list" id="rlLineCards"></div>
     <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
     <div class="cat-grid" id="rlCategories"></div>
@@ -1410,20 +1457,20 @@
         <div class="eyebrow"><span class="rule"></span><span data-en="Fill in the blanks · saved in this browser" data-am="ባዶዎቹን መሙላት · በዚህ አሳሽ ውስጥ ይቀመጣል">Fill in the blanks · saved in this browser</span></div>
         <h1 data-en="Data entry" data-am="መረጃ ማስገባት">Data entry</h1>
         <div class="am-title">መረጃ ማስገባት</div>
-        <div class="sub" data-en="Enter the machinery details (C1–C22) and the team details (D1–D16). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team." data-am="የማሽነሪ ዝርዝሮችን (C1–C22) እና የቡድን ዝርዝሮችን (D1–D16) ያስገቡ። እሴቶች በአካባቢው ይቀመጣሉና ወደ የንብረት መዝገብ፣ የቡድን ገጽና የፋይናንስ ሁኔታ ይፈሳሉ። JSON ወደ ገንቢዎች ለመላክ Export ይጠቀሙ።">Enter the machinery details (C1–C22) and the team details (D1–D16). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team.</div>
+        <div class="sub" data-en="Enter the machinery details (C1–C23, C22 removed) and the team details (D1–D16). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team." data-am="የማሽነሪ ዝርዝሮችን (C1–C23፣ C22 ተወግዷል) እና የቡድን ዝርዝሮችን (D1–D16) ያስገቡ። እሴቶች በአካባቢው ይቀመጣሉና ወደ የንብረት መዝገብ፣ የቡድን ገጽና የፋይናንስ ሁኔታ ይፈሳሉ። JSON ወደ ገንቢዎች ለመላክ Export ይጠቀሙ።">Enter the machinery details (C1–C23, C22 removed) and the team details (D1–D16). Values are saved locally and flow into the asset register, Team tab and financial position. Use Export to send the JSON to the build team.</div>
       </div>
       <div class="head-tools"><span class="chip frame"><span class="d"></span><span data-en="Local save" data-am="በአካባቢ ማስቀመጥ">Local save</span></span></div>
     </div>
 
     <div class="grid g4">
-      <div class="kpi"><div class="lab" data-en="Assets completed" data-am="የተሞሉ ንብረቶች">Assets completed</div><div class="v" id="progressAssets">0 / 22</div><div class="meta" data-en="Of C1–C22" data-am="ከ C1–C22">Of C1–C22</div></div>
+      <div class="kpi"><div class="lab" data-en="Assets completed" data-am="የተሞሉ ንብረቶች">Assets completed</div><div class="v" id="progressAssets">0 / 22</div><div class="meta" data-en="Of C1–C23 · C22 removed" data-am="ከ C1–C23 · C22 ተወግዷል">Of C1–C23 · C22 removed</div></div>
       <div class="kpi"><div class="lab" data-en="Team completed" data-am="የተሞሉ ሠራተኞች">Team completed</div><div class="v" id="progressTeam">0 / 16</div><div class="meta" data-en="Of D1–D16" data-am="ከ D1–D16">Of D1–D16</div></div>
       <div class="kpi"><div class="lab" data-en="Asset value entered" data-am="የገባው የንብረት ዋጋ">Asset value entered</div><div class="v" id="progressValue">—</div><div class="meta" data-en="Sum of current values" data-am="የወቅታዊ ዋጋዎች ድምር">Sum of current values</div></div>
       <div class="kpi"><div class="lab" data-en="Status" data-am="ሁኔታ">Status</div><div class="v" style="font-size:19px" id="progressStatus" data-en="Not saved yet" data-am="ገና አልተቀመጠም">Not saved yet</div><div class="meta" data-en="Save to apply" data-am="ለመተግበር አስቀምጥ">Save to apply</div></div>
     </div>
 
     <div class="tabs mt">
-      <button class="on" data-tab="assets" data-tab-group="entry" data-en="Assets C1–C22" data-am="ንብረቶች C1–C22">Assets C1–C22</button>
+      <button class="on" data-tab="assets" data-tab-group="entry" data-en="Assets C1–C23" data-am="ንብረቶች C1–C23">Assets C1–C23</button>
       <button data-tab="team" data-tab-group="entry" data-en="Team D1–D16" data-am="ቡድን D1–D16">Team D1–D16</button>
       <button data-tab="transfer" data-tab-group="entry" data-en="Save / export / load" data-am="ማስቀመጥ / ማውጣት / መጫን">Save / export / load</button>
     </div>
@@ -1443,6 +1490,16 @@
         <button class="btn ghost mt" id="assetAddRow"><span data-en="+ Add machine" data-am="+ ማሽን ጨምር">+ Add machine</span></button>
         <div class="note mt"><span data-en="New machines are named here and saved with the other entries. They appear in the asset register and charts after Save." data-am="አዲስ ማሽኖች እዚህ ተሰይመው ከሌሎች ገባዎች ጋር ይቀመጣሉ። ከማስቀመጥ በኋላ በንብረት መዝገብና ገበታዎች ይታያሉ።">New machines are named here and saved with the other entries. They appear in the asset register and charts after Save.</span></div>
         <div class="callout mt"><div class="ci">i</div><div data-en="Photos are compressed and saved in this browser immediately on upload, then shown in the Machinery gallery on Company & assets. Export JSON to hand them to the build team." data-am="ፎቶዎች ሲሰቀሉ ወዲያውኑ ተጨምቀው በዚህ አሳሽ ውስጥ ይቀመጣሉ፤ ከዚያም በኩባንያና ንብረቶች ገጽ ላይ በማሽነሪ ማዕከለ-ስዕላት ይታያሉ። ለገንቢዎች ለመላክ JSON ያውጡ።">Photos are compressed and saved in this browser immediately on upload, then shown in the Machinery gallery on Company & assets. Export JSON to hand them to the build team.</div></div>
+      </div>
+      <div class="card mt">
+        <div class="card-head"><div><h2 data-en="Machinery valuation totals" data-am="የማሽነሪ ዋጋ ጠቅላላዎች">Machinery valuation totals</h2><p data-en="Computed from the asset register above (C1–C23; C22 removed). This is the source used by Company &amp; assets, Financial position and Page 00." data-am="ከላይ ካለው የንብረት መዝገብ (C1–C23፣ C22 ተወግዷል) የተሰላ። ይህ በኩባንያና ንብረቶች፣ በፋይናንስ ሁኔታና በገጽ 00 የሚጠቀም ምንጭ ነው።">Computed from the asset register above (C1–C23; C22 removed). This is the source used by Company &amp; assets, Financial position and Page 00.</p></div><span class="chip frame"><span class="d"></span><span data-en="Live from entries" data-am="ከገባዎች ቀጥታ">Live from entries</span></span></div>
+        <div class="grid g4" id="assetEntryTotals">
+          <div class="kpi"><div class="lab" data-en="Machinery current value (excl. C20/C21)" data-am="የማሽነሪ ወቅታዊ ዋጋ (C20/C21 ሳይጨምር)">Machinery current value (excl. C20/C21)</div><div class="v" id="entryMachineryValue">—</div><div class="meta" data-en="Used in balance sheet / Page 00" data-am="በሂሳብ ሁኔታ / ገጽ 00 ውስጥ ይጠቀማል">Used in balance sheet / Page 00</div></div>
+          <div class="kpi"><div class="lab" data-en="Known current value (all assets)" data-am="የታወቀ ወቅታዊ ዋጋ (ሁሉም ንብረቶች)">Known current value (all assets)</div><div class="v" id="entryKnownValue">—</div><div class="meta" data-en="Sum of entered current values" data-am="የገቡ ወቅታዊ ዋጋዎች ድምር">Sum of entered current values</div></div>
+          <div class="kpi"><div class="lab" data-en="Known purchase cost (all assets)" data-am="የታወቀ የግዢ ዋጋ (ሁሉም ንብረቶች)">Known purchase cost (all assets)</div><div class="v" id="entryKnownCost">—</div><div class="meta" data-en="Sum of entered purchase costs" data-am="የገቡ የግዢ ዋጋዎች ድምር">Sum of entered purchase costs</div></div>
+          <div class="kpi"><div class="lab" data-en="Priced assets" data-am="ዋጋ የገባላቸው ንብረቶች">Priced assets</div><div class="v" id="entryPricedCount">—</div><div class="meta" data-en="Cost or current value entered" data-am="ዋጋ ወይም ወቅታዊ ዋጋ የገባ">Cost or current value entered</div></div>
+        </div>
+        <div class="note mt" id="entryTotalsNote" data-en="Office equipment (C20) and ERP software (C21) are shown as separate segments on Page 00. Machinery is a management valuation for a planned in-kind contribution this year under the owner's name." data-am="የቢሮ መሣሪያ (C20)ና የERP ሶፍትዌር (C21) በገጽ 00 ላይ እንደ የተለዩ ክፍሎች ይታያሉ። ማሽነሪዎች ለዚህ ዓመት በባለቤቱ ስም ለሚደረግ የእቃ አስተዋጽኦ የአስተዳደር ግምገማ ናቸው።">Office equipment (C20) and ERP software (C21) are shown as separate segments on Page 00. Machinery is a management valuation for a planned in-kind contribution this year under the owner's name.</div>
       </div>
     </div>
 
