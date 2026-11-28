@@ -162,6 +162,7 @@
     setText('#demoFinOpex', money(e.fixed));
     setText('#demoFinNet', money(e.whiteEbitda));
     setText('#demoBudget', money(I.immediateTotal));
+    setText('#demoTotalAssets', money(getBalanceSheet().totalAssets));
     setText('#demoOwnershipNote', am()
       ? 'ETB 1,500 በአንድ አክሲዮን · ስሞችና መቶኛዎች ሆነ በማለት ባዶ ናቸው'
       : 'ETB 1,500 per share · names and percentages intentionally blank');
