@@ -2312,9 +2312,9 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
 
   <div class="inv-panel" data-panel="immediate-redline">
     <h2 class="inv-panel-title" data-en="1a · Redline Immediate — survival at 1,200 pcs/day" data-am="1ሀ · አደገኛ ፈጣን — በ1,200/ቀን አቅም ለመትረፍ">1a · Redline Immediate — survival at 1,200 pcs/day</h2>
-    <div class="lines-list" id="rlLineCards"></div>
     <h3 class="inv-subhead" data-en="Investment by category" data-am="ኢንቨስትመንት በምድብ">Investment by category</h3>
     <div class="cat-grid" id="rlCategories"></div>
+    <div class="lines-list" id="rlLineCards"></div>
   </div>
 
   <div class="inv-panel" data-panel="immediate-second" style="display:none">
@@ -8159,24 +8159,55 @@ window.BAREEDA_DATA = {
     top.appendChild(left);
     if (o.cost) top.appendChild(el('div', 'lc-cost', o.cost));
     card.appendChild(top);
-    var rows = el('div', 'lc-rows');
-    [['Necessity', 'አስፈላጊነት', o.necessity],
-     ['Efficiency', 'ቅልጥፍና', o.efficiency],
-     ['Cost saving', 'ወጪ ቁጠባ', o.saving],
-     ['Production impact', 'የምርት ተጽእኖ', o.impact]].forEach(function (r) {
-      if (!r[2]) return;
-      var row = el('div', 'lc-row');
-      row.appendChild(el('div', 'k', am() ? r[1] : r[0]));
-      if (Array.isArray(r[2])) {
-        var ul = el('ul', 'lc-list');
-        r[2].forEach(function (item) { ul.appendChild(el('li', null, item)); });
-        row.appendChild(ul);
-      } else {
-        row.appendChild(el('div', 't', r[2]));
-      }
-      rows.appendChild(row);
-    });
-    card.appendChild(rows);
+    if (o.summary) {
+      var sum = el('div', 'lc-rows');
+      var srow = el('div', 'lc-row');
+      srow.appendChild(el('div', 't', o.summary));
+      sum.appendChild(srow);
+      card.appendChild(sum);
+    }
+    if (o.breakdown && o.breakdown.length) {
+      var bWrap = el('div', 'lc-rows');
+      var brow = el('div', 'lc-row');
+      if (o.breakdownTitle) brow.appendChild(el('div', 'k', o.breakdownTitle));
+      var ulb = el('ul', 'lc-list');
+      o.breakdown.forEach(function (item) {
+        var li = document.createElement('li');
+        if (item && typeof item === 'object') {
+          var b = document.createElement('b');
+          b.textContent = item.label || '';
+          li.appendChild(b);
+          if (item.value) li.appendChild(document.createTextNode(': ' + item.value));
+          if (item.note) li.appendChild(document.createTextNode(' ' + item.note));
+        } else {
+          li.textContent = String(item);
+        }
+        ulb.appendChild(li);
+      });
+      brow.appendChild(ulb);
+      bWrap.appendChild(brow);
+      card.appendChild(bWrap);
+    }
+    if (!o.breakdown) {
+      var rows = el('div', 'lc-rows');
+      [['Necessity', 'አስፈላጊነት', o.necessity],
+       ['Efficiency', 'ቅልጥፍና', o.efficiency],
+       ['Cost saving', 'ወጪ ቁጠባ', o.saving],
+       ['Production impact', 'የምርት ተጽእኖ', o.impact]].forEach(function (r) {
+        if (!r[2]) return;
+        var row = el('div', 'lc-row');
+        row.appendChild(el('div', 'k', am() ? r[1] : r[0]));
+        if (Array.isArray(r[2])) {
+          var ul = el('ul', 'lc-list');
+          r[2].forEach(function (item) { ul.appendChild(el('li', null, item)); });
+          row.appendChild(ul);
+        } else {
+          row.appendChild(el('div', 't', r[2]));
+        }
+        rows.appendChild(row);
+      });
+      card.appendChild(rows);
+    }
     if (o.badges && o.badges.length) {
       var b = el('div', 'lc-badges');
       o.badges.forEach(function (x) { b.appendChild(el('span', 'badge ' + (x.cls || 'frame'), x.text)); });
@@ -8245,69 +8276,44 @@ window.BAREEDA_DATA = {
         title: 'Working capital (ERP-based + bulk teff plan)',
         titleAm: 'የሥራ ካፒታል (ከERP + የጅምላ ጤፍ እቅድ)',
         cost: money(I.workingCapital || 0),
-        necessity: [
-          'Cash on hand now ~20,000 ETB (Q8); rent paid yearly from Sene 10, 2018 EC (Q9), no other arrears in next 90 days.',
-          'No own vehicles; three-wheel Force rental 3,000 ETB/day available (Q7).',
-          'Teff buying pattern now: ~800/day, purchase twice per month (Q3).'
-        ],
-        efficiency: [
-          'Bulk teff (recommended): 50 quintals at 13,000 ETB/quintal including transport = 650,000 ETB (investor note: coming month prices expected to drop → bulk now secures discount).',
-          'ERP buffer model: 14 days materials (planMaterial 29.59×5000×14/30 = 2,071,300) + 30 days fixed ops (186,000) = 2,257,300 → rounded 2,260,000 ETB.',
-          'Marketing 50,000 ETB/month = digital marketing agencies (Q4). Meter upgrade 12→24 kW ~50,000 ETB all-in (Q6).'
-        ],
-        saving: [
-          'Bulk buy at 13,000/quintal (incl. transport) vs repeated small buys at ~16,000/quintal; farmer target ~12,000/quintal when available.'
-        ],
-        impact: [
-          'Covers teff stock strategy and operating buffer to sustain current 1,200 pcs/day capacity and prevent production stoppage (prospects being prepared).',
-          'If only Redline funds arrive now, stated: “I think nothing” stops production first (Q10) — but teff cash remains the key watch item.'
-        ],
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'Answers applied', cls: 'info' }]
+        summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት የሚያስፈልግ የሥራ ካፒታል።' : 'Required working capital to sustain current 1,200 pcs/day operations.',
+        breakdownTitle: am() ? 'የሚያስፈልገው የሥራ ካፒታል ዝርዝር' : 'Required working capital breakdown',
+        breakdown: [
+          { label: am() ? 'የ14 ቀን እቃዎች' : '14 days materials', value: '2,071,300 ETB' },
+          { label: am() ? 'የ30 ቀን ቋሚ ክወና' : '30 days fixed ops', value: '186,000 ETB' },
+          { label: am() ? 'የERP ቋት ጠቅላላ' : 'ERP buffer total', value: '2,257,300 ETB' },
+          { label: am() ? 'የተጠጋጋ የሥራ ካፒታል' : 'Rounded working capital', value: money(I.workingCapital || 2260000) }
+        ]
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
         titleAm: 'ግብይት (1 ወር)',
         cost: money(I.marketingMonthly || 50000),
-        necessity: [
-          'Priority #2 (Q1): create demand now.',
-          'Contact prospects with samples, company profile and receipts.'
-        ],
-        efficiency: [
-          I.followers ? (I.followers + ' TikTok followers; targeted local push.') : 'Targeted local push.',
-          'Focus on Dire Dawa HORECA and retail leads.'
-        ],
-        saving: ['No direct cash saving — investment to unlock sales.'],
-        impact: [
-          'Supports selling and sustaining current 1,200 pcs/day output.',
-          'No signed contracts yet (Q7); demand must be built.'
-        ],
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
+        summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን ምርት ለመሸጥና ለማቆየት የ1 ወር ግብይት።' : 'One month of marketing to sell and sustain current 1,200 pcs/day output.',
+        breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
+        breakdown: [
+          { label: am() ? 'ዲጂታል ግብይት (1 ወር)' : 'Digital marketing (1 month)', value: money(I.marketingMonthly || 50000) }
+        ]
       }));
       rlCards.appendChild(lcCard({
         title: 'Delivery bikes × 3',
         titleAm: 'የማድረሻ ሳይክሎች × 3',
         cost: money(I.bikesCost || 120000),
-        necessity: [
-          'Priority #3 (Q1): own delivery to reach customers.',
-          'No own vehicles today (Q6); rental fallback used previously.'
-        ],
-        efficiency: ['Three bikes cover daily routes once sales begin.'],
-        saving: ['Avoids ' + money(I.bikeNetLow || 0) + '–' + money(I.bikeNetHigh || 0) + '/month after rider pay (model).'],
-        impact: ['Moves product to HORECA/retail as prospects convert.'],
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
+        summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለመደገፍ የማድረሻ ሳይክሎች።' : 'Delivery bikes to support current 1,200 pcs/day operations.',
+        breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
+        breakdown: [
+          { label: am() ? 'የማድረሻ ሳይክሎች' : 'Delivery bikes', value: '3 × 40,000 ETB = ' + money(I.bikesCost || 120000) }
+        ]
       }));
       rlCards.appendChild(lcCard({
         title: '3-phase meter upgrade: 12 kW → 24 kW',
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
         cost: money(I.meterUpgrade || 50000),
-        necessity: [
-          'Priority #4 (Q1): support safe, reliable electrical load for current 1,200 pcs/day operations.',
-          'Estimate ~50,000 ETB (utility/application/wiring as applicable).'
-        ],
-        efficiency: ['Provides stable electrical capacity for current 1,200 pcs/day production.'],
-        saving: ['Reduces downtime and trip risk during current operations.'],
-        impact: ['Supports reliable, uninterrupted operation at current 1,200 pcs/day capacity.'],
-        badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
+        summary: am() ? 'ለአሁኑ 1,200 ቁራጭ/ቀን ምርት አስተማማኝ የኤሌክትሪክ አቅም ለማረጋገጥ የሜትር ማሻሻያ።' : 'Meter upgrade to support reliable electrical capacity for current 1,200 pcs/day operations.',
+        breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
+        breakdown: [
+          { label: am() ? 'የሜትር ማሻሻያ 12 kW → 24 kW' : 'Meter upgrade 12 kW → 24 kW', value: money(I.meterUpgrade || 50000) + (am() ? ' (ግምት)' : ' (estimate)') }
+        ]
       }));
     }
     var rlCat = document.getElementById('rlCategories');
