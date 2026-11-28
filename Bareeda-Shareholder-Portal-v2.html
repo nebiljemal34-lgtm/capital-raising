@@ -1126,10 +1126,10 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
           <p class="dk-hero-sub dk-r" style="--i:3">A licensed, receipt-issuing, 100%-teff injera factory — already built — in a city where our own survey found none. This round takes it from sample stage to <b data-dk="capNext"></b> injera a day.</p>
           <div class="dk-row dk-r" style="--i:4;margin-top:18px"><span class="dk-stage">Stage today: sample production · pre-revenue</span></div>
           <div class="dk-hero-stats">
-            <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Installed capacity</div><div class="dk-val"><span data-dk="capNow" data-count></span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
-            <div class="dk-card dk-r" style="--i:6"><div class="dk-lab">Next priority</div><div class="dk-val dk-accent"><span data-dk="capNext" data-count></span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
-            <div class="dk-card dk-r" style="--i:7"><div class="dk-lab">This round</div><div class="dk-val"><small>ETB</small><span data-dk="askShort"></span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span></div></div>
-            <div class="dk-card dk-r" style="--i:8"><div class="dk-lab">Share price · this round</div><div class="dk-val"><small>ETB</small><span data-dk="sharePrice" data-count></span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span></div></div>
+            <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Installed capacity</div><div class="dk-val"><span data-dk="capNow" data-count>1,200</span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
+            <div class="dk-card dk-r" style="--i:6"><div class="dk-lab">Next priority</div><div class="dk-val dk-accent"><span data-dk="capNext" data-count>5,000</span><small>/day</small></div><div class="dk-kfoot"><span class="dk-ev dk-ev-plan">Plan</span></div></div>
+            <div class="dk-card dk-r" style="--i:7"><div class="dk-lab">This round</div><div class="dk-val"><small>ETB</small><span data-dk="askShort">4.38M</span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-est">Estimate</span></div></div>
+            <div class="dk-card dk-r" style="--i:8"><div class="dk-lab">Share price · this round</div><div class="dk-val"><small>ETB</small><span data-dk="sharePrice" data-count>1,500</span></div><div class="dk-kfoot"><span class="dk-ev dk-ev-actual">Management</span></div></div>
           </div>
           <p class="dk-legal dk-r" style="--i:9"><b>Bareeda Injera and Foods</b> — trade name of <span data-dk="legal"></span> · Dire Dawa, Ethiopia</p>
           <button type="button" class="dk-scroll dk-r" style="--i:10" data-dk-jump="dk-story"><i></i>Scroll the deck</button>
@@ -2209,7 +2209,7 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
         <div class="inv-metric"><div class="k" data-en="Additional sales / month" data-am="ተጨማሪ ሽያጭ / ወር">Additional sales / month</div><div class="v" id="rlAddSales">—</div><div class="n" data-en="1,200 → 2,400 pcs/day (target)" data-am="1,200 → 2,400 በቀን (ኢላማ)">1,200 → 2,400 pcs/day (target)</div></div>
         <div class="inv-metric"><div class="k" data-en="Cost saved / month" data-am="የተቀጠረ ወጪ / ወር">Cost saved / month</div><div class="v" id="rlCostSaved">—</div><div class="n" data-en="delivery &amp; meter enablers" data-am="የማድረሻና የሜትር አቅም">delivery &amp; meter enablers</div></div>
         <div class="inv-metric"><div class="k" data-en="Investment required" data-am="የሚያስፈልገው ኢንቨስትመንት">Investment required</div><div class="v" id="rlInvest">—</div><div class="n" data-en="WC, marketing, bikes, meter" data-am="የሥራ ካፒታል፣ ግብይት፣ ሳይክል፣ ሜትር">WC, marketing, bikes, meter</div></div>
-        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="on incremental net profit" data-am="በተጨማሪ የተጣራ ትርፍ">on incremental net profit</div></div>
+        <div class="inv-metric"><div class="k" data-en="Payback" data-am="የወጪ መመለሻ">Payback</div><div class="v" id="rlPayback">—</div><div class="n" data-en="estimate · incremental net profit basis" data-am="ግምት · በተጨማሪ የተጣራ ትርፍ መሠረት">estimate · incremental net profit basis</div></div>
       </div>
       <div class="inv-open" data-en="Open Redline detail →" data-am="የአደገኛ ዝርዝር ክፈት →">Open Redline detail →</div>
     </div>
@@ -7792,13 +7792,8 @@ window.BAREEDA_DATA = {
     var currentMitads = E.mitadsAvailable || 6;
     var pansPerTable = I.pansPerTable || 3;
     var price = E.whitePricePerPiece || 42;
-    // 1a Redline: target 2400/day
-    var targetRl = 2400;
-    var addSalesDayRl = (targetRl - current) * price;
-    var addSalesMonthRl = addSalesDayRl * 30;
-    var mitadsNeededRl = Math.ceil(targetRl / pcsPerMitad);
-    var addMitadsRl = Math.max(0, mitadsNeededRl - currentMitads);
-    var addTablesRl = Math.ceil(addMitadsRl / pansPerTable);
+    // 1a Redline: survival only — sustain current capacity (1,200 pcs/day)
+    var rlSustainedSalesMonth = current * price * 30;
     // 1b Second: target 5000/day (separately from current available)
     var targetSi = 5000;
     var addSalesDaySi = (targetSi - current) * price;
@@ -7822,7 +7817,7 @@ window.BAREEDA_DATA = {
     var paybackSi = incNet > 0 ? siTotal / incNet : null;
     return {
       bake: bake, pcsPerHour: pcsPerHour, hours: hours, pcsPerMitad: pcsPerMitad, current: current, currentMitads: currentMitads, pansPerTable: pansPerTable, price: price,
-      targetRl: targetRl, addSalesDayRl: addSalesDayRl, addSalesMonthRl: addSalesMonthRl, mitadsNeededRl: mitadsNeededRl, addMitadsRl: addMitadsRl, addTablesRl: addTablesRl,
+      rlSustainedSalesMonth: rlSustainedSalesMonth,
       targetSi: targetSi, addSalesDaySi: addSalesDaySi, addSalesMonthSi: addSalesMonthSi, mitadsNeededSi: mitadsNeededSi, addMitadsSi: addMitadsSi, addTablesSi: addTablesSi, scenariosSi: scenariosSi,
       rlLines: rlLines, rlContingency: rlContingency, rlTotal: rlTotal,
       siLines: siLines, siContingency: siContingency, siTotal: siTotal,
@@ -7835,11 +7830,11 @@ window.BAREEDA_DATA = {
     var m = invModel();
     var totalAll = m.rlTotal + m.siTotal;
     setText('#investmentTotalChip', money(totalAll));
-    // Redline (target 2400)
-    setText('#rlAddSales', money(m.addSalesMonthRl));
+    // Redline (survival at current 1,200 pcs/day capacity)
+    setText('#rlAddSales', money(m.rlSustainedSalesMonth));
     setText('#rlCostSaved', money(m.costSavedLow) + ' – ' + money(m.costSavedHigh));
     setText('#rlInvest', money(m.rlTotal));
-    setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር' : ' months') : '—');
+    setText('#rlPayback', m.paybackRl ? m.paybackRl.toFixed(1) + (am() ? ' ወር (ግምት)' : ' months (est.)') : '—');
     // Second (target 5000)
     setText('#siAddSales', money(m.addSalesMonthSi));
     setText('#siProdGain', '+' + fmt(m.targetSi - m.current) + (am() ? ' ቁራጭ' : ' pcs'));
@@ -7965,7 +7960,7 @@ window.BAREEDA_DATA = {
           'Bulk buy at 13,000/quintal (incl. transport) vs repeated small buys at ~16,000/quintal; farmer target ~12,000/quintal when available.'
         ],
         impact: [
-          'Covers teff stock strategy and operating buffer to ramp toward 5,000/day (no customers yet; prospects being prepared).',
+          'Covers teff stock strategy and operating buffer to sustain current 1,200 pcs/day capacity and prevent production stoppage (prospects being prepared).',
           'If only Redline funds arrive now, stated: “I think nothing” stops production first (Q10) — but teff cash remains the key watch item.'
         ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }, { text: 'Answers applied', cls: 'info' }]
@@ -7984,7 +7979,7 @@ window.BAREEDA_DATA = {
         ],
         saving: ['No direct cash saving — investment to unlock sales.'],
         impact: [
-          'Generates leads for the planned 5,000/day forecast.',
+          'Supports selling and sustaining current 1,200 pcs/day output.',
           'No signed contracts yet (Q7); demand must be built.'
         ],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
@@ -8007,12 +8002,12 @@ window.BAREEDA_DATA = {
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
         cost: money(I.meterUpgrade || 50000),
         necessity: [
-          'Priority #4 (Q1): run more mitads/load safely for scale-up.',
+          'Priority #4 (Q1): support safe, reliable electrical load for current 1,200 pcs/day operations.',
           'Estimate ~50,000 ETB (utility/application/wiring as applicable).'
         ],
-        efficiency: ['Enables higher electrical capacity for production expansion.'],
-        saving: ['Reduces downtime/trips; allows planned mitads to operate.'],
-        impact: ['Required to support reaching 5,000/day with added mitads.'],
+        efficiency: ['Provides stable electrical capacity for current 1,200 pcs/day production.'],
+        saving: ['Reduces downtime and trip risk during current operations.'],
+        impact: ['Supports reliable, uninterrupted operation at current 1,200 pcs/day capacity.'],
         badges: [{ text: am() ? 'አደገኛ' : 'Redline', cls: 'bad' }]
       }));
     }
