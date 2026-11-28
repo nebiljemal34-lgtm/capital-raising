@@ -1916,7 +1916,13 @@
     $$('.nav button').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-page')); }); });
     $$('.demo-nav button').forEach(function (b) { b.addEventListener('click', function () { demoGo(b.getAttribute('data-demo-page')); }); });
     $$('[data-demo-go]').forEach(function (el) { el.addEventListener('click', function () { demoGo(el.getAttribute('data-demo-go')); }); });
-    $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { go(el.getAttribute('data-go')); }); });
+    $$('[data-go]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var sect = el.getAttribute('data-invest-section');
+        if (el.getAttribute('data-go') === 'investment-detail' && sect) navigateInvestmentDetail(sect);
+        else go(el.getAttribute('data-go'));
+      });
+    });
     $$('.invest-summary').forEach(function (c) {
       function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
       c.addEventListener('click', open);

@@ -1790,6 +1790,33 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
       </div>
     </section>
 
+    <!-- ================= PHASE 2 · SIX-MONTH EXPANSION ================= -->
+    <section class="dk-slide" id="dk-p2" data-dk-no="P2" data-dk-name="Expansion horizon · six months">
+      <div class="dk-in">
+        <header class="dk-head">
+          <div class="dk-no dk-r">P2</div>
+          <div class="dk-r" style="--i:1">
+            <div class="dk-kicker">Growth horizon · after six months</div>
+            <h2 class="dk-title" data-en="After six months — Dabo · Baltena · breads · dried fruit" data-am="ከ6 ወር በኋላ — ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ">After six months — Dabo · Baltena · breads · dried fruit</h2>
+            <div class="dk-am">ከ6 ወር በኋላ — ዳቦ · ባልቲና · ዳቦዎች · ደረቅ ፍራፍሬ</div>
+          </div>
+          <p class="dk-lede dk-r" style="--i:2">The second line is ready to be built: cultural breads and Dabo, Baltina products, dried fruit and catering in Dire Dawa. Prices are per-pack Estimates; volumes and quotes are still pending.</p>
+        </header>
+        <div class="dk-grid dk-g4">
+          <div class="dk-card dk-r" style="--i:3"><div class="dk-lab">Product lines in scope</div><div class="dk-val"><span data-dk="sixLines"></span><small>lines</small></div><div class="dk-sub"><span data-dk="sixBreads"></span> cultural breads · <span data-dk="sixBaltina"></span> Baltina · <span data-dk="sixDried"></span> dried fruit.</div></div>
+          <div class="dk-card dk-r" style="--i:4"><div class="dk-lab">Catering packages</div><div class="dk-val"><span data-dk="sixCatering"></span><small>packages</small></div><div class="dk-sub">From the supplied list, for Dire Dawa.</div></div>
+          <div class="dk-card dk-r" style="--i:5"><div class="dk-lab">Local price range</div><div class="dk-val"><small>ETB</small><span data-dk="sixLocalAvg"></span></div><div class="dk-sub">Average of priced lines; export USD <span data-dk="sixExportAvg"></span> / kg FOB.</div></div>
+          <div class="dk-card dk-hl dk-r" style="--i:6"><div class="dk-lab">Investment required</div><div class="dk-val dk-accent"><small>PENDING</small></div><div class="dk-sub">Equipment, packing and sales volumes are not quoted yet.</div></div>
+        </div>
+        <div class="dk-grid dk-g3 dk-mt">
+          <div class="dk-pillar dk-r" style="--i:7"><svg class="dk-ic"><use href="#i-grain"/></svg><b>What launches</b><span>Dabo and cultural breads baked alongside injera, Baltina packing and labelling, dried-fruit lines and catering. From February 2027 (B1).</span></div>
+          <div class="dk-pillar dk-r" style="--i:8"><svg class="dk-ic"><use href="#i-pin"/></svg><b>Why here</b><span>Dire Dawa demand: the 45-item Baltina price list and the field survey. Per-pack prices are Estimates, not a sales forecast.</span></div>
+          <div class="dk-pillar dk-r" style="--i:9"><svg class="dk-ic"><use href="#i-doc"/></svg><b>What is still needed</b><span>Equipment quotes, pack volumes and a costed investment line. 40 scope questions across 5 categories.</span></div>
+        </div>
+        <div class="dk-kfoot dk-r" style="--i:10"><span class="dk-ev dk-ev-est">Estimate · investment PENDING</span><button type="button" class="dk-src" data-go="investment-detail" data-invest-section="six">Investment detail</button><button type="button" class="dk-src" data-go="products">Products</button><button type="button" class="dk-src" data-go="feasibility">Feasibility</button></div>
+      </div>
+    </section>
+
     <!-- ================= PHASE 3 · PEANUT ================= -->
     <section class="dk-slide dk-alt" id="dk-peanut" data-dk-no="P3" data-dk-name="Strategic horizon · peanut">
       <div class="dk-in">
@@ -9300,7 +9327,13 @@ window.BAREEDA_DATA = {
     $$('.nav button').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-page')); }); });
     $$('.demo-nav button').forEach(function (b) { b.addEventListener('click', function () { demoGo(b.getAttribute('data-demo-page')); }); });
     $$('[data-demo-go]').forEach(function (el) { el.addEventListener('click', function () { demoGo(el.getAttribute('data-demo-go')); }); });
-    $$('[data-go]').forEach(function (el) { el.addEventListener('click', function () { go(el.getAttribute('data-go')); }); });
+    $$('[data-go]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var sect = el.getAttribute('data-invest-section');
+        if (el.getAttribute('data-go') === 'investment-detail' && sect) navigateInvestmentDetail(sect);
+        else go(el.getAttribute('data-go'));
+      });
+    });
     $$('.invest-summary').forEach(function (c) {
       function open() { navigateInvestmentDetail(c.getAttribute('data-section')); }
       c.addEventListener('click', open);
@@ -9392,6 +9425,17 @@ window.BAREEDA_DATA = {
   function $(s, r) { return (r || root).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); }
   function num(n) { return (n == null || isNaN(n)) ? '—' : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* Six-month expansion price ranges — same parsing basis as app.js avgRange. */
+  function priceRange(field) {
+    var lo = [], hi = [];
+    (D.six || []).forEach(function (p) {
+      var m = String(p[field] || '').match(/(\d[\d,]*(?:\.\d+)?)\s*[–-]\s*(\d[\d,]*(?:\.\d+)?)/);
+      if (m) { lo.push(Number(m[1].replace(/,/g, ''))); hi.push(Number(m[2].replace(/,/g, ''))); }
+    });
+    if (!lo.length) return '—';
+    function avg(a) { return num(a.reduce(function (x, y) { return x + y; }, 0) / a.length); }
+    return avg(lo) + '–' + avg(hi);
+  }
   function dec(n, p) { return (n == null || isNaN(n)) ? '—' : Number(n).toFixed(p == null ? 2 : p); }
   function pct(x, p) { return (x == null || isNaN(x)) ? '—' : (x * 100).toFixed(p == null ? 0 : p) + '%'; }
   function mil(n, p) { return (n == null || isNaN(n)) ? '—' : (n / 1e6).toFixed(p == null ? 1 : p) + 'M'; }
@@ -9565,7 +9609,11 @@ window.BAREEDA_DATA = {
         pnRaw: num(P.rawKgPerDay), pnRawPrice: num(P.rawPrice), pnKernel: num(P.kernelKgPerDay), pnYield: num(P.yieldPct),
         pnPrice: num(P.salesPrice), pnRevMonth: mil(pnRevMonth, 1), pnGpMonth: num(P.grossProfitPerMonth),
         pnMargin: pnRevMonth ? pct((P.grossProfitPerMonth || 0) / pnRevMonth) : '—',
-        pnSkus: num((D.peanutSkus || []).length), pnSnacks: num((D.nutSnacks || []).length)
+        pnSkus: num((D.peanutSkus || []).length), pnSnacks: num((D.nutSnacks || []).length),
+        sixLines: num((D.six || []).length + (D.baltena || []).length + (D.driedFruits || []).length),
+        sixBreads: num((D.six || []).length), sixBaltina: num((D.baltena || []).length), sixDried: num((D.driedFruits || []).length),
+        sixCatering: num((D.catering || []).length),
+        sixLocalAvg: priceRange('local'), sixExportAvg: priceRange('export')
       }
     };
   }

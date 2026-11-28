@@ -31,6 +31,17 @@
   function $(s, r) { return (r || root).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); }
   function num(n) { return (n == null || isNaN(n)) ? '—' : Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  /* Six-month expansion price ranges — same parsing basis as app.js avgRange. */
+  function priceRange(field) {
+    var lo = [], hi = [];
+    (D.six || []).forEach(function (p) {
+      var m = String(p[field] || '').match(/(\d[\d,]*(?:\.\d+)?)\s*[–-]\s*(\d[\d,]*(?:\.\d+)?)/);
+      if (m) { lo.push(Number(m[1].replace(/,/g, ''))); hi.push(Number(m[2].replace(/,/g, ''))); }
+    });
+    if (!lo.length) return '—';
+    function avg(a) { return num(a.reduce(function (x, y) { return x + y; }, 0) / a.length); }
+    return avg(lo) + '–' + avg(hi);
+  }
   function dec(n, p) { return (n == null || isNaN(n)) ? '—' : Number(n).toFixed(p == null ? 2 : p); }
   function pct(x, p) { return (x == null || isNaN(x)) ? '—' : (x * 100).toFixed(p == null ? 0 : p) + '%'; }
   function mil(n, p) { return (n == null || isNaN(n)) ? '—' : (n / 1e6).toFixed(p == null ? 1 : p) + 'M'; }
@@ -204,7 +215,11 @@
         pnRaw: num(P.rawKgPerDay), pnRawPrice: num(P.rawPrice), pnKernel: num(P.kernelKgPerDay), pnYield: num(P.yieldPct),
         pnPrice: num(P.salesPrice), pnRevMonth: mil(pnRevMonth, 1), pnGpMonth: num(P.grossProfitPerMonth),
         pnMargin: pnRevMonth ? pct((P.grossProfitPerMonth || 0) / pnRevMonth) : '—',
-        pnSkus: num((D.peanutSkus || []).length), pnSnacks: num((D.nutSnacks || []).length)
+        pnSkus: num((D.peanutSkus || []).length), pnSnacks: num((D.nutSnacks || []).length),
+        sixLines: num((D.six || []).length + (D.baltena || []).length + (D.driedFruits || []).length),
+        sixBreads: num((D.six || []).length), sixBaltina: num((D.baltena || []).length), sixDried: num((D.driedFruits || []).length),
+        sixCatering: num((D.catering || []).length),
+        sixLocalAvg: priceRange('local'), sixExportAvg: priceRange('export')
       }
     };
   }
