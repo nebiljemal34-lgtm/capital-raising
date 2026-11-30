@@ -4088,6 +4088,22 @@ window.BAREEDA_DATA = {
     },
     {
       "name": {
+        "en": "Special Mulmul",
+        "am": "ልዩ ሙልሙል"
+      },
+      "category": {
+        "en": "Cultural bread",
+        "am": "የባህል ዳቦ"
+      },
+      "pack": "PENDING",
+      "local": "120 ETB (management-supplied)",
+      "export": "PENDING",
+      "evidence": "MANAGEMENT-SUPPLIED · quote pending",
+      "badge": "pack & export price pending",
+      "basis": "Supplied price of 120 ETB — not a published or written quote. Pack, export price and volume pending."
+    },
+    {
+      "name": {
         "en": "Ambasha",
         "am": "አንባሻ"
       },
