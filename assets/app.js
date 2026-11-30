@@ -1288,7 +1288,7 @@
       compressProductPhoto(file, function (data, err) {
         upText.textContent = own ? (am() ? 'ፎቶ ቀይር' : 'Change') : (am() ? '+ ፎቶ' : '+ Photo');
         if (err) { window.alert(err); return; }
-        if (saveProductPhoto(key, { data: data, name: file.name, ts: Date.now() })) renderProducts();
+        if (saveProductPhoto(key, { data: data, name: file.name, ts: Date.now() })) renderProductAreas();
       });
     });
     up.appendChild(fi);
@@ -1302,15 +1302,25 @@
       del.setAttribute('aria-label', del.title);
       del.addEventListener('click', function () {
         if (!window.confirm(am() ? 'ይህን ፎቶ ያስወግዱ?' : 'Remove this photo?')) return;
-        if (saveProductPhoto(key, null)) renderProducts();
+        if (saveProductPhoto(key, null)) renderProductAreas();
       });
       ph.appendChild(del);
     }
     return ph;
   }
 
+  // Product photos appear in several separate grids; repaint all of them after a change.
+  function renderProductAreas() {
+    renderProducts();
+    renderBaltena();
+    renderDriedFruits();
+    renderCatering();
+    renderPeanutSkus();
+    renderNutSnacks();
+  }
+
   window.addEventListener('storage', function (ev) {
-    if (ev.key === PRODUCT_PHOTO_KEY) { productPhotoCache = null; renderProducts(); }
+    if (ev.key === PRODUCT_PHOTO_KEY) { productPhotoCache = null; renderProductAreas(); }
   });
 
   function renderBaltena() {
