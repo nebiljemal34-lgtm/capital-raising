@@ -4569,22 +4569,26 @@ window.BAREEDA_DATA = {
     }
   ],
   "peanutModel": {
+    "scenario": "Best case of the supplied ranges",
     "rawKgPerDay": 1000,
-    "rawPrice": 400,
+    "rawPrice": 300,
     "rawRange": "300–500 (seasonal)",
     "yieldPct": 70,
     "kernelKgPerDay": 700,
-    "salesPrice": 700,
+    "salesPrice": 800,
     "salesRange": "600–800",
-    "revenuePerDay": 490000,
-    "rawCostPerDay": 400000,
+    "revenuePerDay": 560000,
+    "rawCostPerDay": 300000,
     "productionPct": 20,
-    "productionCostPerDay": 80000,
-    "grossProfitPerDay": 10000,
-    "grossProfitPerMonth": 300000,
-    "grossProfitPerYear": 3600000,
+    "productionCostPerDay": 60000,
+    "grossProfitPerDay": 200000,
+    "grossProfitPerMonth": 6000000,
+    "grossProfitPerYear": 72000000,
+    "priceBasis": "Best case: raw at the lower end (300 ETB/kg) and roasted sales at the upper end (800 ETB/kg) of the supplied ranges. Management-supplied; no written quote attached.",
+    "volumeBasis": "1,000 kg unshelled groundnut/day is an illustrative throughput assumption — demand and 100% sell-through are not validated.",
+    "profitBasis": "Gross contribution after raw material and the assumed 20% of raw cost as production cost. Excludes labour, rent, packaging, transport, wastage, aflatoxin testing, fixed costs and tax.",
     "yieldSource": "NIFTEM Groundnut Processing PDF",
     "yieldUrl": "https://www.niftem.ac.in/newsite/pmfme/wp-content/uploads/2022/08/groundnutprocessing.pdf",
-    "label": "Estimate"
+    "label": "Estimate · best case"
   }
 };

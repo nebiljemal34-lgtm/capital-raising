@@ -1698,12 +1698,17 @@
     setText('#peanutKernel', fmt(P.kernelKgPerDay) + ' kg/day');
     setText('#peanutRevenue', money(P.revenuePerDay));
     setText('#peanutGrossMonth', money(P.grossProfitPerMonth));
-    setText('#peanutProdCost', money(P.productionCostPerDay) + ' (20% of raw cost)');
+    setText('#peanutProdCost', money(P.productionCostPerDay) + ' (20% of raw cost · assumption)');
     setText('#peanutGrossDay', money(P.grossProfitPerDay));
     setText('#peanutGrossYear', money(P.grossProfitPerYear));
     var host = $('#peanutYieldSource');
     if (host) {
-      host.textContent = (am() ? 'ምርት መጠን፡ ' : 'Yield source: ') + P.yieldSource + ' — 70% shelling yield, ' + P.yieldPct + '% of ' + fmt(P.rawKgPerDay) + ' kg unshelled raw = ' + fmt(P.kernelKgPerDay) + ' kg kernels. ' + (am() ? 'ምንጭ፡ ' : 'Source: ') + P.yieldUrl;
+      var note = (am() ? 'ምርት መጠን፡ ' : 'Yield source: ') + P.yieldSource + ' — ' + P.yieldPct + '% shelling yield, ' + P.yieldPct + '% of ' + fmt(P.rawKgPerDay) + ' kg unshelled raw = ' + fmt(P.kernelKgPerDay) + ' kg kernels. ' + (am() ? 'ምንጭ፡ ' : 'Source: ') + P.yieldUrl;
+      if (P.scenario) note += ' ' + P.scenario + '.';
+      if (P.priceBasis) note += ' ' + P.priceBasis;
+      if (P.volumeBasis) note += ' ' + P.volumeBasis;
+      if (P.profitBasis) note += ' ' + P.profitBasis;
+      host.textContent = note;
     }
   }
 
