@@ -1132,7 +1132,12 @@
     'six:mulmul': 'six:dabo-bushneto'
   };
   // Card removed from the plan — drop any photo saved for it.
-  var PRODUCT_PHOTO_REMOVE = ['six:gebs-baltina', 'baltena:n5'];
+  var PRODUCT_PHOTO_REMOVE = [
+    'six:gebs-baltina',
+    'baltena:n5',
+    'baltena:n21', 'baltena:n22',
+    'baltena:n41', 'baltena:n42', 'baltena:n43', 'baltena:n44', 'baltena:n45'
+  ];
 
   var DEFAULT_PRODUCT_PHOTOS = {
     'six:aja-teqorach-dabo': 'assets/img/aja-teqorach-dabo.png'
