@@ -4088,22 +4088,6 @@ window.BAREEDA_DATA = {
     },
     {
       "name": {
-        "en": "Gebs baltina",
-        "am": "ገብስ ባልትና"
-      },
-      "category": {
-        "en": "Cultural bread",
-        "am": "የባህል ዳቦ"
-      },
-      "pack": "250 g pack",
-      "local": "40 – 60 ETB",
-      "export": "3.00 – 5.00 USD / kg FOB",
-      "evidence": "ESTIMATE (planning placeholder)",
-      "badge": "no published local price — quote required",
-      "basis": "Research register W1 · no product-specific public price found"
-    },
-    {
-      "name": {
         "en": "Ambasha",
         "am": "አንባሻ"
       },

@@ -113,7 +113,7 @@ Total teff input 151.9 g; total water 244.5 ml. This must be reconciled with you
 ### 3.5 Products
 
 - **Operating now:** White Teff, Red Teff, Family, HORECA (prices above). All other lines are *not started* — company in establishment stage.
-- **Next 6 months:** አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, የህብስት ዳቦ, ዳቦ ቡሽኔቶ, ገብስ ባልትና, አንባሻ, የደረቀ ፍሩት, plus catering. Pack and price to be researched; local and export prices shown separately.
+- **Next 6 months:** አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, የህብስት ዳቦ, ዳቦ ቡሽኔቶ, አንባሻ, የደረቀ ፍሩት, plus catering. Pack and price to be researched; local and export prices shown separately.
 - **Baltina:** 45 items with proposed price ranges supplied. Display format (range vs midpoint) pending. Brand/market-volatility notes retained as caveats, not claims.
 - **Dried fruit:** deep research required on best export fruits, post-harvest loss from absent cold rooms and vehicles, and export opportunity.
 

@@ -1130,6 +1130,8 @@
     'six:teff-teqorach-dabo': 'six:ef-teqorach-dabo',
     'six:hibist-dabo': 'six:tekur-dabo'
   };
+  // Card removed from the plan — drop any photo saved for it.
+  var PRODUCT_PHOTO_REMOVE = ['six:gebs-baltina'];
 
   var DEFAULT_PRODUCT_PHOTOS = {
     'six:aja-teqorach-dabo': 'assets/img/aja-teqorach-dabo.png'
@@ -1162,6 +1164,9 @@
       }
     } catch (e) { map = {}; }
     var migrated = false;
+    PRODUCT_PHOTO_REMOVE.forEach(function (k) {
+      if (map[k]) { delete map[k]; migrated = true; }
+    });
     Object.keys(PRODUCT_PHOTO_ALIASES).forEach(function (to) {
       var from = PRODUCT_PHOTO_ALIASES[to];
       if (!map[to] && map[from]) {
