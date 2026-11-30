@@ -57,6 +57,14 @@ for rel in set(re.findall(r'(?:src|href)="(assets/[^"]+)"', html)):
     if os.path.isfile(p):
         html = html.replace(rel, data_uri(p))
 
+# Also inline any remaining assets/img or assets/fonts references in JS/HTML strings
+for m in set(re.findall(r"['\"]((?:assets/(?:img|fonts)/)[^'\"]+)['\"]", html)):
+    p = os.path.join(ROOT, m.replace('/', os.sep))
+    if os.path.isfile(p):
+        du = data_uri(p)
+        html = html.replace("'" + m + "'", "'" + du + "'")
+        html = html.replace('"' + m + '"', '"' + du + '"')
+
 with open(OUT, 'w', encoding='utf-8') as fh:
     fh.write(html)
 print('Built %s (%.2f MB)' % (OUT, os.path.getsize(OUT) / 1024 / 1024))

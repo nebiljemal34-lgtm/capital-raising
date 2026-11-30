@@ -892,43 +892,49 @@
         title: 'Working capital (ERP-based + bulk teff plan)',
         titleAm: 'የሥራ ካፒታል (ከERP + የጅምላ ጤፍ እቅድ)',
         cost: money(I.workingCapital || 0),
-        summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት የሚያስፈልግ የሥራ ካፒታል።' : 'Required working capital to sustain current 1,200 pcs/day operations.',
-        breakdownTitle: am() ? 'የሚያስፈልገው የሥራ ካፒታል ዝርዝር' : 'Required working capital breakdown',
-        breakdown: [
-          { label: am() ? 'የ14 ቀን እቃዎች' : '14 days materials', value: '2,071,300 ETB' },
-          { label: am() ? 'የ30 ቀን ቋሚ ክወና' : '30 days fixed ops', value: '186,000 ETB' },
-          { label: am() ? 'የERP ቋት ጠቅላላ' : 'ERP buffer total', value: '2,257,300 ETB' },
-          { label: am() ? 'የተጠጋጋ የሥራ ካፒታል' : 'Rounded working capital', value: money(I.workingCapital || 2260000) }
-        ]
+        summary: am()
+          ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት፡ የ30 ቀን እቃዎች 1,065,240 + የ30 ቀን ቋሚ ክወና 168,860 (የERP ደመወዝ 144,860 + መገልገያዎች 15,000 + ሌላ 9,000፤ የፋብሪካ ኪራይ አስቀድሞ ተከፍሏል) + የPOS ሱቅ ኪራይ 120,000 (20,000 × 6) + የፎርስ ኪራይ 540,000 (3,000 × 180 ቀን) = 1,894,100 ብር። የጅምላ ጤፍ፡ 50 ኩንታል × 13,000 = 650,000 ብር፣ በወር ሁለት ጊዜ ግዢ።'
+          : 'To sustain current 1,200 pcs/day: 30 days materials 1,065,240 + 30 days fixed ops 168,860 (ERP labour 144,860 + utilities 15,000 + other 9,000; factory rent already prepaid) + POS shop rent 120,000 (20,000 × 6) + force rental 540,000 (3,000 × 180 days) = 1,894,100 ETB. Bulk teff: 50 quintals × 13,000 = 650,000 ETB, bought twice monthly.'
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
         titleAm: 'ግብይት (1 ወር)',
-        cost: money(I.marketingMonthly || 50000),
+        cost: money(I.marketingMonthly || 55000),
         summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን ምርት ለመሸጥና ለማቆየት የ1 ወር ግብይት።' : 'One month of marketing to sell and sustain current 1,200 pcs/day output.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
-          { label: am() ? 'ዲጂታል ግብይት (1 ወር)' : 'Digital marketing (1 month)', value: money(I.marketingMonthly || 50000) }
+          { label: am() ? 'የግብይት ኤጀንሲ' : 'Marketing agency', value: '20,000 ETB / month' },
+          { label: am() ? 'TikTok ማስተዋወቂያ (USD ምዝገባ)' : 'TikTok promotion (USD subscription)', value: '5,000 ETB' },
+          { label: am() ? 'Telegram ማስታወቂያዎች' : 'Telegram ads', value: '3,000 ETB' },
+          { label: am() ? 'SMS ማስታወቂያዎች' : 'SMS ads', value: '4,000 ETB' },
+          { label: am() ? 'Facebook/Meta ማስታወቂያዎች' : 'Facebook/Meta ads', value: am() ? '5,000 ETB (WhatsApp, Facebook, Instagram)' : '5,000 ETB (WhatsApp, Facebook, Instagram)' },
+          { label: am() ? 'ፖስተር ማተም' : 'Poster printing', value: '3,000 ETB' },
+          { label: am() ? 'TikTok ተጽዕኖ ፈጣሪዎች' : 'TikTok influencers', value: am() ? '10,000 ETB (የግንዛቤ ማስታወቂያ፣ ቻሌንጆች)' : '10,000 ETB (awareness, challenges)' },
+          { label: am() ? 'ሌሎች የግብይት ቻናሎች' : 'Other marketing channels', value: '5,000 ETB' },
+          { label: am() ? 'ጠቅላላ' : 'Total', value: money(I.marketingMonthly || 55000) },
+          { label: am() ? 'የተረጋገጠ አውድ' : 'Confirmed context', value: am() ? '1,900 TikTok ተከታዮች፤ ትኩረት በድሬዳዋ HORECA እና ችርቻሮ መሪዎች' : '1,900 TikTok followers; focus on Dire Dawa HORECA and retail leads' }
         ]
       }));
       rlCards.appendChild(lcCard({
         title: 'Delivery bikes × 3',
         titleAm: 'የማድረሻ ሳይክሎች × 3',
-        cost: money(I.bikesCost || 120000),
-        summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለመደገፍ የማድረሻ ሳይክሎች።' : 'Delivery bikes to support current 1,200 pcs/day operations.',
+        cost: money(I.bikesCost || 150000),
+        summary: am() ? 'ለቤት ለቤት ማድረስ የሚያገለግሉ የማድረሻ ሳይክሎች፣ በተለይ ለቤተሰብ ጥቅል ምርቶቻችን።' : 'Delivery bikes for home-to-door delivery, especially for our family package products.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
-          { label: am() ? 'የማድረሻ ሳይክሎች' : 'Delivery bikes', value: '3 × 40,000 ETB = ' + money(I.bikesCost || 120000) }
+          { label: am() ? 'የማድረሻ ሳይክሎች' : 'Delivery bikes', value: '3 × 50,000 ETB = ' + money(I.bikesCost || 150000) },
+          { label: am() ? 'የተገመተ ወርሃዊ ቁጠባ' : 'Estimated monthly saving', value: am() ? '~132,000 ETB/ወር ከራይደር ክፍያ በኋላ (ጠንቃቃ ግምት)' : '~132,000 ETB/month after rider pay (conservative model estimate)' }
         ]
       }));
       rlCards.appendChild(lcCard({
         title: '3-phase meter upgrade: 12 kW → 24 kW',
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
-        cost: money(I.meterUpgrade || 50000),
+        cost: money(I.meterUpgrade || 100000),
         summary: am() ? 'ለአሁኑ 1,200 ቁራጭ/ቀን ምርት አስተማማኝ የኤሌክትሪክ አቅም ለማረጋገጥ የሜትር ማሻሻያ።' : 'Meter upgrade to support reliable electrical capacity for current 1,200 pcs/day operations.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
-          { label: am() ? 'የሜትር ማሻሻያ 12 kW → 24 kW' : 'Meter upgrade 12 kW → 24 kW', value: money(I.meterUpgrade || 50000) + (am() ? ' (ግምት)' : ' (estimate)') }
+          { label: am() ? 'የሜትር ማሻሻያ 12 kW → 24 kW' : 'Meter upgrade 12 kW → 24 kW', value: money(I.meterUpgrade || 100000) + (am() ? ' (ግምት)' : ' (estimate)') },
+          { label: am() ? 'የአሠራር ተጽእኖ' : 'Operational impact', value: am() ? 'በአሁኑ 1,200 ቁራጭ/ቀን ምርት የእረፍት ጊዜንና የትሪፕ አደጋን ይቀንሳል' : 'Reduces downtime and trip risk during current 1,200 pcs/day production' }
         ]
       }));
     }
@@ -936,19 +942,19 @@
     if (rlCat) {
       rlCat.innerHTML = '';
       rlCat.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
-        { label: 'Working capital (to compute)', cost: (I.workingCapital || 0) > 0 ? money(I.workingCapital) : (am() ? 'ይጠበቃል' : 'PENDING'), value: I.workingCapital || 0 }
+        { label: am() ? 'የሥራ ካፒታል (30 ቀን እቃዎች + 30 ቀን ቋሚ ክወና + POS ሱቅ 6 ወር + ፎርስ ኪራይ 6 ወር)' : 'Working capital (30 days materials + 30 days fixed ops + 6 months POS shop + 6 months force rental)', cost: money(I.workingCapital || 0), value: I.workingCapital || 0 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
-        { label: 'Marketing (1 month)', cost: money(I.marketingMonthly || 50000), value: I.marketingMonthly || 50000 }
+        { label: am() ? 'ግብይት (1 ወር)' : 'Marketing (1 month)', cost: money(I.marketingMonthly || 55000), value: I.marketingMonthly || 55000 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
-        { label: 'Bikes × 3', cost: money(I.bikesCost || 120000), value: I.bikesCost || 120000 }
+        { label: am() ? 'ሳይክሎች × 3' : 'Bikes × 3', cost: money(I.bikesCost || 150000), value: I.bikesCost || 150000 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Utilities / meter', am: 'ኤሌክትሪክ / ሜትር', lines: [
-        { label: 'Meter 12 kW → 24 kW', cost: money(I.meterUpgrade || 50000), value: I.meterUpgrade || 50000 }
+        { label: am() ? 'ሜትር 12 kW → 24 kW' : 'Meter 12 kW → 24 kW', cost: money(I.meterUpgrade || 100000), value: I.meterUpgrade || 100000 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Contingency (3%)', am: 'ድንገተኛ (3%)', lines: [
-        { label: 'On WC? + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
+        { label: am() ? 'በWC + ግብይት + ሳይክሎች + ሜትር ላይ 3%' : '3% on WC + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
       ]}));
     }
 
@@ -1139,7 +1145,16 @@
       grid.innerHTML = '';
       (D.six || []).filter(function (p) { return !p.category || p.category.en === 'Cultural bread'; }).forEach(function (p) {
         var card = el('div','prod-card');
-        var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+        var ph = el('div','ph');
+        if (p.name && p.name.en === 'Aja teqorach dabo') {
+          var img = document.createElement('img');
+          img.src = 'assets/img/aja-teqorach-dabo.png';
+          img.alt = 'Aja teqorach dabo';
+          img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
+          ph.appendChild(img);
+        } else {
+          ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+        }
         card.appendChild(ph);
         var inn = el('div','in');
         inn.appendChild(el('div','lab', tx(p.category) + ' · ' + p.pack));
@@ -1284,14 +1299,48 @@
       tr.appendChild(el('td', null, p.name));
       tr.appendChild(el('td', null, p.location));
       var st = el('td');
-      st.appendChild(el('span','badge ' + (p.test ? 'warn' : 'frame'), p.test
-        ? (am() ? 'የፈተና ረድፍ · አልተገናኘም — መገናኘት አለበት' : 'Placeholder/test row · not contacted — to be contacted')
-        : (am() ? 'አልተገናኘም — መገናኘት አለበት' : 'not contacted — to be contacted')));
+      if (p.wants) {
+        tr.className = 'prospect-win';
+        var b = el('span', 'badge ok', am()
+          ? 'ከእኛ ጋር መሥራት ይፈልጋል · 100 ቁራጭ/ቀን'
+          : 'Wants to work with us · 100 pcs/day');
+        b.style.fontWeight = '700';
+        st.appendChild(b);
+      } else {
+        st.appendChild(el('span','badge ' + (p.test ? 'warn' : 'frame'), p.test
+          ? (am() ? 'የፈተና ረድፍ · አልተገናኘም — መገናኘት አለበት' : 'Placeholder/test row · not contacted — to be contacted')
+          : (am() ? 'አልተገናኘም — መገናኘት አለበት' : 'not contacted — to be contacted')));
+      }
       tr.appendChild(st);
       body.appendChild(tr);
     });
     setText('#prospectCount', String((D.prospects || []).length));
     setText('#testRowCount', String((D.prospects || []).filter(function(p){return p.test;}).length));
+
+    // Sample-outbound win: 40% want to work with us, Adotena 100 pcs/day.
+    var win = $('#custWin');
+    if (win) {
+      win.innerHTML = '';
+      var winTop = el('div', 'cust-win-top');
+      winTop.appendChild(el('div', 'cust-win-pct', '40%'));
+      var winTx = el('div', 'cust-win-tx');
+      winTx.appendChild(el('b', null, am()
+        ? 'ከተመረጡት ተስፋዎች ከእኛ ጋር መሥራት ይፈልጋሉ'
+        : 'of sampled prospects want to work with us'));
+      winTx.appendChild(el('span', 'cust-win-sub', am()
+        ? 'የናሙና የውጭ ጉብኝት · 29 ህዳር 2026'
+        : 'Sample outbound · 29 Nov 2026'));
+      winTop.appendChild(winTx);
+      win.appendChild(winTop);
+
+      var winOrder = el('div', 'cust-win-order');
+      winOrder.appendChild(el('span', 'badge ok', am() ? 'ከእኛ ጋር መሥራት ይፈልጋል' : 'Wants to work with us'));
+      var orderTx = el('div', 'cust-win-ob');
+      orderTx.appendChild(el('b', null, 'Adotena'));
+      orderTx.appendChild(el('span', null, am() ? '100 ቁራጭ/ቀን ትእዛዝ' : '100 pcs/day order'));
+      winOrder.appendChild(orderTx);
+      win.appendChild(winOrder);
+    }
   }
 
   
