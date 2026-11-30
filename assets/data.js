@@ -143,8 +143,8 @@ window.BAREEDA_DATA = {
     "resaleValue": 650000.0,
     "meterUpgrade": 50000,
     "redlineContingency": 0.05,
-    "workingCapital": 1004359,
-    "workingCapitalNote": "Final revision, management-supplied. Teff-only materials: white 24.61 qt × (14,000 Shewa + 1,300 freight) = 376,499; red 5 qt × (12,500 + 1,300) = 69,000 (≈27 days at the 10% red share); teff stock total 445,499. Plus 30 days fixed ops 168,860 (ERP labour 144,860 + utilities 15,000 + other 9,000; factory rent prepaid), POS shop rent 120,000 (20,000 × 6), force rental 270,000 (3,000 × 90 days / 3 months). Total working capital = 1,004,359 ETB. Fenugreek left aside for now; ERP planMaterial 29.59 retained for the 5,000/day plan.",
+    "workingCapital": 1342079,
+    "workingCapitalNote": "Final revision, management-supplied. Teff-only materials: white 24.61 qt × (14,000 Shewa + 1,300 freight) = 376,499; red 5 qt × (12,500 + 1,300) = 69,000 (≈27 days at the 10% red share); teff stock total 445,499. Plus 3 months fixed ops 506,580 (ERP labour 144,860 + utilities 15,000 + other 9,000 per month, ×3; factory rent prepaid), POS shop rent 120,000 (20,000 × 6), force rental 270,000 (3,000 × 90 days / 3 months). Total working capital = 1,342,079 ETB. Fenugreek left aside for now; ERP planMaterial 29.59 retained for the 5,000/day plan.",
     "redlineWc": {
       "teffGramsPerPiece": 151.9,
       "whiteShare": 0.9,
@@ -157,7 +157,7 @@ window.BAREEDA_DATA = {
       "directDireDawaPerKg": 165,
       "whiteSalePerPiece": 42,
       "redSalePerPiece": 40,
-      "fixedOps": 168860,
+      "fixedOps": 506580,
       "erpLabour": 144860,
       "utilities": 15000,
       "other": 9000,
@@ -166,14 +166,14 @@ window.BAREEDA_DATA = {
       "forceRentalDaily": 3000,
       "forceRentalDays": 90
     },
-    "immediateSubtotal": 1224359,
-    "immediateContingency": 61218,
-    "immediateTotal": 1285577,
+    "immediateSubtotal": 1562079,
+    "immediateContingency": 78104,
+    "immediateTotal": 1640183,
     "recurringMonthly": 76000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
     "threeWheelPurchase": 1300000,
-    "contingencyBase": 1224359
+    "contingencyBase": 1562079
   },
   "assets": [
     {

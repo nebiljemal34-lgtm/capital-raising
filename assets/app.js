@@ -898,7 +898,7 @@
     var whiteCost = Math.round(whiteQt * whiteUnit);
     var redCost = Math.round(redQt * redUnit);
     var teffTotal = whiteCost + redCost;
-    var fixedOps = W.fixedOps || 168860;
+    var fixedOps = W.fixedOps || 506580;
     var pos = (W.posRentMonthly || 20000) * (W.posMonths || 6);
     var force = (W.forceRentalDaily || 3000) * (W.forceRentalDays || 90);
     var total = teffTotal + fixedOps + pos + force;
@@ -929,13 +929,13 @@
         titleAm: 'የሥራ ካፒታል (ከERP + የጅምላ ጤፍ እቅድ)',
         cost: money(I.workingCapital || W.total),
         summary: am()
-          ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት — የጤፍ ክምችት ' + money(W.teffTotal) + ' + የ30 ቀን ቋሚ ክወና ' + money(W.fixedOps) + ' + የPOS ሱቅ 6 ወር ' + money(W.pos) + ' + የፎርስ ኪራይ 3 ወር ' + money(W.force) + ' = ' + money(W.total) + '።'
-          : 'To sustain current 1,200 pcs/day — teff stock ' + money(W.teffTotal) + ' + 30 days fixed ops ' + money(W.fixedOps) + ' + 6 months POS shop ' + money(W.pos) + ' + 3 months force rental ' + money(W.force) + ' = ' + money(W.total) + '.',
+          ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት — የጤፍ ክምችት ' + money(W.teffTotal) + ' + የ3 ወር ቋሚ ክወና ' + money(W.fixedOps) + ' + የPOS ሱቅ 6 ወር ' + money(W.pos) + ' + የፎርስ ኪራይ 3 ወር ' + money(W.force) + ' = ' + money(W.total) + '።'
+          : 'To sustain current 1,200 pcs/day — teff stock ' + money(W.teffTotal) + ' + 3 months fixed ops ' + money(W.fixedOps) + ' + 6 months POS shop ' + money(W.pos) + ' + 3 months force rental ' + money(W.force) + ' = ' + money(W.total) + '.',
         breakdownTitle: am() ? 'የሥራ ካፒታል ክፍሎች' : 'Working capital components',
         breakdown: [
           { label: am() ? 'ነጭ ጤፍ (90% · 15 ቀን)' : 'White teff (90% · 15 days)', value: dec(W.whiteQt, 2) + ' qt × (' + fmt(W.whiteUnit) + ' ETB) = ' + money(W.whiteCost), note: am() ? '1,080 pcs/day · 151.9 g/piece · 14,000 Shewa + 1,300 freight' : '1,080 pcs/day · 151.9 g/piece · 14,000 Shewa + 1,300 freight' },
           { label: am() ? 'ቀይ ጤፍ (10% · ' + W.redDays + ' ቀን)' : 'Red teff (10% · ' + W.redDays + ' days)', value: fmt(W.redQt) + ' qt × (' + fmt(W.redUnit) + ' ETB) = ' + money(W.redCost), note: '120 pcs/day · 12,500 Shewa + 1,300 freight' },
-          { label: am() ? 'የ30 ቀን ቋሚ ክወና' : '30 days fixed operations', value: money(W.fixedOps), note: am() ? 'የERP ደመወዝ 144,860 + መገልገያዎች 15,000 + ሌላ 9,000፤ የፋብሪካ ኪራይ አስቀድሞ ተከፍሏል' : 'ERP labour 144,860 + utilities 15,000 + other 9,000; factory rent already prepaid' },
+          { label: am() ? 'የ3 ወር ቋሚ ክወና' : '3 months fixed operations', value: money(W.fixedOps), note: am() ? 'የERP ደመወዝ 144,860 + መገልገያዎች 15,000 + ሌላ 9,000 በወር ×3፤ የፋብሪካ ኪራይ አስቀድሞ ተከፍሏል' : 'ERP labour 144,860 + utilities 15,000 + other 9,000 per month × 3; factory rent already prepaid' },
           { label: am() ? 'የPOS ሱቅ ኪራይ (6 ወር)' : 'POS shop rent (6 months)', value: money(W.pos), note: '20,000 × 6' },
           { label: am() ? 'የፎርስ ኪራይ (3 ወር)' : 'Force rental (3 months)', value: money(W.force), note: '3,000 × 90 days' },
           { label: am() ? 'ጠቅላላ' : 'Total', value: money(W.total) },
@@ -989,7 +989,7 @@
     if (rlCat) {
       rlCat.innerHTML = '';
       rlCat.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
-        { label: am() ? 'የሥራ ካፒታል (15 ቀን ነጭ ጤፍ + 5 ኩንታል ቀይ ጤፍ + 30 ቀን ቋሚ ክወና + POS 6 ወር + ፎርስ 3 ወር)' : 'Working capital (15-day white teff + 5 qt red teff + 30 days fixed ops + 6 months POS + 3 months force rental)', cost: money(I.workingCapital || W.total), value: I.workingCapital || W.total }
+        { label: am() ? 'የሥራ ካፒታል (15 ቀን ነጭ ጤፍ + 5 ኩንታል ቀይ ጤፍ + 3 ወር ቋሚ ክወና + POS 6 ወር + ፎርስ 3 ወር)' : 'Working capital (15-day white teff + 5 qt red teff + 3 months fixed ops + 6 months POS + 3 months force rental)', cost: money(I.workingCapital || W.total), value: I.workingCapital || W.total }
       ]}));
       rlCat.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
         { label: am() ? 'ግብይት (1 ወር)' : 'Marketing (1 month)', cost: money(I.marketingMonthly || 50000), value: I.marketingMonthly || 50000 }
