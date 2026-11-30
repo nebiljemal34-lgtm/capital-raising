@@ -1127,7 +1127,8 @@
   var productPhotoCache = null;
   // Renamed product keys keep any photo the user already attached.
   var PRODUCT_PHOTO_ALIASES = {
-    'six:teff-teqorach-dabo': 'six:ef-teqorach-dabo'
+    'six:teff-teqorach-dabo': 'six:ef-teqorach-dabo',
+    'six:hibist-dabo': 'six:tekur-dabo'
   };
 
   var DEFAULT_PRODUCT_PHOTOS = {

@@ -19,7 +19,7 @@
 
 ## Workstream 1 — Pack and price research: 9 cultural breads/products + catering
 
-**Objective:** Local and export pack/price structure for አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, ጥቁር ዳቦ, ዳቦ ቡሽኔቶ, ገብስ ባልትና, አንባሻ, የደረቀ ፍራፍሬ and catering.
+**Objective:** Local and export pack/price structure for አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, የህብስት ዳቦ, ዳቦ ቡሽኔቶ, ገብስ ባልትና, አንባሻ, የደረቀ ፍራፍሬ and catering.
 
 ### Critical caveat
 
@@ -35,7 +35,7 @@ No publicly verifiable, product-by-product price list exists for these nine spec
 | ገብስ ተቆራጭ ዳቦ (barley sliced bread) | 400 g retail pack | none found | 45–60 | 2.50–3.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ጤፍ ተቆራጭ ዳቦ (teff sliced bread) | 400 g retail pack | none found | 50–70 | 2.80–4.00/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ጥቁር ስንዴ (black wheat product) | 500 g pack | none found | 55–75 | 3.00–4.50/kg FOB | **ESTIMATE — not verifiable** | product type described in community recipe sources, e.g. https://theethiopianfood.com/ethiopian-breads |
-| ጥቁር ዳቦ (black bread) | 500 g pack | none found | 55–75 | 3.00–4.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
+| የህብስት ዳቦ (hibist bread) | 500 g pack | none found | 55–75 | 3.00–4.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ዳቦ ቡሽኔቶ (busheneto bread) | 500 g pack | none found | 60–80 | 3.20–4.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ገብስ ባልትና (barley baltina) | 250 g pack | none found | 40–60 | 3.00–5.00/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | አንባሻ (ambasha / himbasha) | 1 piece ≈400–600 g | $6.00 per piece on a diaspora marketplace; $26.99 for a fresh-baked Etsy listing (not an Ethiopian farmgate/local price) | 40–70 | 3.00–5.00/piece FOB | **PARTIAL** (diaspora retail only) | https://adarashmarket.com/products/ambasha_75 ; https://www.etsy.com/listing/745842812/fresh-baked-himbasha-bread-ethiopian |

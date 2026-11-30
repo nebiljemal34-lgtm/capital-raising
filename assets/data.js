@@ -4056,8 +4056,8 @@ window.BAREEDA_DATA = {
     },
     {
       "name": {
-        "en": "Tekur dabo",
-        "am": "ጥቁር ዳቦ"
+        "en": "Hibist dabo",
+        "am": "የህብስት ዳቦ"
       },
       "category": {
         "en": "Cultural bread",
