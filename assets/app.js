@@ -1115,13 +1115,188 @@
   }
   window.navigateInvestmentDetail = navigateInvestmentDetail;
 
+  /* ------------------------------------------------------ product photos
+     Photos live in their own versioned storage key so a full photo library
+     can never corrupt the asset/team data-entry records. Uploads are decoded,
+     re-encoded through a canvas (strips EXIF/scripts), resized and stored only
+     after a successful write is verified. */
+  var PRODUCT_PHOTO_KEY = 'bareeda-product-photos-v1';
+  var PRODUCT_PHOTO_VERSION = 1;
+  var PRODUCT_PHOTO_LIMIT = 4200000;      // characters; safely below the ~5M localStorage quota
+  var PRODUCT_PHOTO_MAX_CHARS = 90000;    // per-image ceiling after compression
+  var productPhotoCache = null;
+
+  var DEFAULT_PRODUCT_PHOTOS = {
+    'six:aja-teqorach-dabo': 'assets/img/aja-teqorach-dabo.png'
+  };
+
+  function photoSlug(s) {
+    return String(s || '').toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'item';
+  }
+
+  function loadProductPhotos() {
+    if (productPhotoCache) return productPhotoCache;
+    var map = {};
+    try {
+      var raw = JSON.parse(localStorage.getItem(PRODUCT_PHOTO_KEY) || 'null');
+      if (raw && raw.v === PRODUCT_PHOTO_VERSION && raw.photos && typeof raw.photos === 'object') {
+        Object.keys(raw.photos).forEach(function (k) {
+          var item = raw.photos[k];
+          if (item && typeof item.data === 'string' && item.data.indexOf('data:image/') === 0) {
+            map[k] = {
+              data: item.data,
+              name: String(item.name || '').slice(0, 120),
+              ts: Number(item.ts) || 0
+            };
+          }
+        });
+      }
+    } catch (e) { map = {}; }
+    productPhotoCache = map;
+    return map;
+  }
+
+  function saveProductPhoto(key, item) {
+    var map = loadProductPhotos();
+    var previous = map[key] || null;
+    if (item) map[key] = item; else delete map[key];
+    var json = JSON.stringify({ v: PRODUCT_PHOTO_VERSION, photos: map });
+    if (json.length > PRODUCT_PHOTO_LIMIT) {
+      if (previous) map[key] = previous; else delete map[key];
+      window.alert(am()
+        ? 'የፎቶ ማከማቻው ሙሉ ነው። እባክዎ አንዳንድ ፎቶዎችን ያስወግዱ እና እንደገና ይሞክሩ።'
+        : 'Photo storage is full. Remove a few photos, then try again.');
+      return false;
+    }
+    try {
+      localStorage.setItem(PRODUCT_PHOTO_KEY, json);
+      if (localStorage.getItem(PRODUCT_PHOTO_KEY) !== json) throw new Error('write verification failed');
+      productPhotoCache = map;
+      return true;
+    } catch (err) {
+      if (previous) map[key] = previous; else delete map[key];
+      window.alert(am()
+        ? 'ፎቶውን ማስቀመጥ አልተቻለም። የአሳሽ ማከማቻ ሙሉ ሊሆን ይችላል።'
+        : 'Could not save the photo. Browser storage may be full.');
+      return false;
+    }
+  }
+
+  function encodeProductPhoto(img, maxDim, quality) {
+    var sc = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round((img.width || 1) * sc));
+    cv.height = Math.max(1, Math.round((img.height || 1) * sc));
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv.toDataURL('image/jpeg', quality);
+  }
+
+  function compressProductPhoto(file, done) {
+    if (!file) return done(null, am() ? 'ምንም ፎቶ አልተመረጠም።' : 'No photo was selected.');
+    if (!/^image\//.test(file.type || '') || /svg/i.test(file.type || '')) {
+      return done(null, am() ? 'እባክዎ JPG፣ PNG ወይም WEBP ፎቶ ይምረጡ።' : 'Please choose a JPG, PNG or WEBP image.');
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      return done(null, am() ? 'ፎቶው በጣም ትልቅ ነው (ከ15 MB በላይ)።' : 'That image is too large (over 15 MB).');
+    }
+    var rd = new FileReader();
+    rd.onerror = function () { done(null, am() ? 'ፎቶውን ማንበብ አልተቻለም።' : 'Could not read that image.'); };
+    rd.onload = function () {
+      var img = new Image();
+      img.onerror = function () { done(null, am() ? 'ፎቶው የተበላሸ ይመስላል።' : 'That image could not be decoded.'); };
+      img.onload = function () {
+        try {
+          var data = encodeProductPhoto(img, 640, 0.68);
+          if (data.length > PRODUCT_PHOTO_MAX_CHARS) data = encodeProductPhoto(img, 520, 0.60);
+          if (data.length > PRODUCT_PHOTO_MAX_CHARS) data = encodeProductPhoto(img, 420, 0.52);
+          if (data.length > PRODUCT_PHOTO_MAX_CHARS) data = encodeProductPhoto(img, 340, 0.48);
+          if (!data || data.indexOf('data:image/') !== 0) throw new Error('encode failed');
+          done(data, null);
+        } catch (e) {
+          done(null, am() ? 'ፎቶውን ማዘጋጀት አልተቻለም።' : 'Could not prepare that image.');
+        }
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
+  function productPhoto(section, id, alt) {
+    var key = section + ':' + id;
+    var own = loadProductPhotos()[key];
+    var src = own ? own.data : (DEFAULT_PRODUCT_PHOTOS[key] || '');
+    var ph = el('div', 'ph' + (src ? ' has-photo' : ''));
+    function placeholder() {
+      ph.classList.remove('has-photo');
+      if (!ph.querySelector('.ph-label')) ph.appendChild(el('span', 'ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+    }
+    if (src) {
+      var img = document.createElement('img');
+      img.className = 'prod-photo';
+      img.src = src;
+      img.alt = alt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', function () { img.remove(); placeholder(); });
+      ph.appendChild(img);
+    } else {
+      placeholder();
+    }
+    var up = el('label', 'prod-photo-up');
+    up.title = own ? (am() ? 'ፎቶውን ቀይር' : 'Change photo') : (am() ? 'ፎቶ አያይዝ' : 'Upload photo');
+    var upText = el('span', null, own ? (am() ? 'ፎቶ ቀይር' : 'Change') : (am() ? '+ ፎቶ' : '+ Photo'));
+    up.appendChild(upText);
+    var fi = document.createElement('input');
+    fi.type = 'file';
+    fi.accept = 'image/png,image/jpeg,image/webp';
+    fi.setAttribute('aria-label', up.title);
+    fi.addEventListener('change', function () {
+      var file = fi.files && fi.files[0];
+      fi.value = '';
+      if (!file) return;
+      upText.textContent = am() ? 'በማዘጋጀት…' : 'Preparing…';
+      compressProductPhoto(file, function (data, err) {
+        upText.textContent = own ? (am() ? 'ፎቶ ቀይር' : 'Change') : (am() ? '+ ፎቶ' : '+ Photo');
+        if (err) { window.alert(err); return; }
+        if (saveProductPhoto(key, { data: data, name: file.name, ts: Date.now() })) renderProducts();
+      });
+    });
+    up.appendChild(fi);
+    ph.appendChild(up);
+    if (own) {
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'prod-photo-del';
+      del.textContent = '×';
+      del.title = am() ? 'ፎቶውን አስወግድ' : 'Remove photo';
+      del.setAttribute('aria-label', del.title);
+      del.addEventListener('click', function () {
+        if (!window.confirm(am() ? 'ይህን ፎቶ ያስወግዱ?' : 'Remove this photo?')) return;
+        if (saveProductPhoto(key, null)) renderProducts();
+      });
+      ph.appendChild(del);
+    }
+    return ph;
+  }
+
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === PRODUCT_PHOTO_KEY) { productPhotoCache = null; renderProducts(); }
+  });
+
   function renderBaltena() {
     var grid = $('#baltenaGrid');
     if (!grid) return;
     grid.innerHTML = '';
     (D.baltena || []).forEach(function (b) {
       var card = el('div','prod-card');
-      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      var ph = productPhoto('baltena', 'n' + b.n, tx(b.name));
       card.appendChild(ph);
       var inn = el('div','in');
       inn.appendChild(el('div','lab', String(b.n).padStart(2,'0') + ' · ' + tx(b.group)));
@@ -1145,16 +1320,7 @@
       grid.innerHTML = '';
       (D.six || []).filter(function (p) { return !p.category || p.category.en === 'Cultural bread'; }).forEach(function (p) {
         var card = el('div','prod-card');
-        var ph = el('div','ph');
-        if (p.name && p.name.en === 'Aja teqorach dabo') {
-          var img = document.createElement('img');
-          img.src = 'assets/img/aja-teqorach-dabo.png';
-          img.alt = 'Aja teqorach dabo';
-          img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block';
-          ph.appendChild(img);
-        } else {
-          ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
-        }
+        var ph = productPhoto('six', photoSlug(p.name && p.name.en), tx(p.name));
         card.appendChild(ph);
         var inn = el('div','in');
         inn.appendChild(el('div','lab', tx(p.category) + ' · ' + p.pack));
@@ -1181,9 +1347,10 @@
     var cgrid = $('#currentGrid');
     if (cgrid) {
       cgrid.innerHTML = '';
-      cur.forEach(function (p) {
+      var curKeys = ['white-teff', 'red-teff', 'family', 'horeca'];
+      cur.forEach(function (p, i) {
         var card = el('div','prod-card');
-        var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'HD ፎቶ' : 'HD image'));
+        var ph = productPhoto('current', curKeys[i] || ('item-' + i), am() ? p[1] : p[0]);
         card.appendChild(ph);
         var inn = el('div','in');
         inn.appendChild(el('div','lab', am() ? 'እንጀራ' : 'Injera'));
@@ -1205,7 +1372,7 @@
     grid.innerHTML = '';
     (D.driedFruits || []).forEach(function (p) {
       var card = el('div','prod-card');
-      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      var ph = productPhoto('dried', photoSlug(p.name && p.name.en), tx(p.name));
       card.appendChild(ph);
       var inn = el('div','in');
       inn.appendChild(el('div','lab', am() ? 'ደረቅ ፍራፍሬ' : 'Dried fruit'));
@@ -1230,7 +1397,7 @@
     grid.innerHTML = '';
     (D.catering || []).forEach(function (p) {
       var card = el('div','prod-card');
-      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      var ph = productPhoto('catering', 'n' + p.n, tx(p.name));
       card.appendChild(ph);
       var inn = el('div','in');
       inn.appendChild(el('div','lab', (am() ? 'ፓኬጅ ' : 'Package ') + p.n + ' · ' + (am() ? p.type : p.type)));
@@ -1249,7 +1416,7 @@
     grid.innerHTML = '';
     (D.peanutSkus || []).forEach(function (p) {
       var card = el('div','prod-card');
-      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      var ph = productPhoto('peanut', 'n' + p.n, tx(p.name));
       card.appendChild(ph);
       var inn = el('div','in');
       inn.appendChild(el('div','lab', am() ? 'ስትራቴጂያዊ ምርት' : 'Strategic product'));
@@ -1270,7 +1437,7 @@
     grid.innerHTML = '';
     (D.nutSnacks || []).forEach(function (p) {
       var card = el('div','prod-card');
-      var ph = el('div','ph'); ph.appendChild(el('span','ph-label', am() ? 'የፎቶ ቦታ' : 'Image placeholder'));
+      var ph = productPhoto('nut', 'n' + p.n, tx(p.name));
       card.appendChild(ph);
       var inn = el('div','in');
       inn.appendChild(el('div','lab', String(p.n).padStart(2,'0') + ' · ' + (am() ? 'የለውዝ ዓይነት' : 'Nut species')));

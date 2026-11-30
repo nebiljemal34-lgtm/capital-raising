@@ -145,13 +145,13 @@ window.BAREEDA_DATA = {
     "workingCapital": 2260000,
     "workingCapitalNote": "Computed from ERP: 14 days materials (planMaterial 29.59 ETB/piece × 5000/day × 14/30 = 2,071,300) + 30 days fixed ops (labour 120k + rent 42k + utilities 15k + other 9k = 186,000) = 2,257,300 → rounded to 2,260,000 ETB (no receivables/payables credit assumed).",
     "immediateSubtotal": 2480000,
-    "immediateContingency": 6600,
-    "immediateTotal": 2486600,
+    "immediateContingency": 74400,
+    "immediateTotal": 2554400,
     "recurringMonthly": 76000,
     "officeDesktopPrinter": 100000,
     "scooterYadea": 300000,
     "threeWheelPurchase": 1300000,
-    "contingencyBase": 220000
+    "contingencyBase": 2480000
   },
   "assets": [
     {
@@ -3524,6 +3524,16 @@ window.BAREEDA_DATA = {
       "location": "Dire Dawa",
       "contacted": false,
       "flag": "not contacted — to be contacted",
+      "test": false
+    },
+    {
+      "id": "PR-0192",
+      "name": "Adotena",
+      "location": "Dire Dawa",
+      "contacted": true,
+      "flag": "wants to work with us — 100 pcs/day order",
+      "wants": true,
+      "orderPerDay": 100,
       "test": false
     }
   ],
