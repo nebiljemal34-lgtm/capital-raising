@@ -718,7 +718,7 @@
     var addTablesSi = Math.ceil(addMitadsSi / pansPerTable);
     // Redline costs
     var rlLines = (I.workingCapital || 0) + (I.marketingMonthly || 0) + (I.bikesCost || 0) + (I.meterUpgrade || 0);
-    var rlContingency = rlLines * (I.contingency || 0.03);
+    var rlContingency = rlLines * (I.redlineContingency != null ? I.redlineContingency : (I.contingency || 0.03));
     var rlTotal = rlLines + rlContingency;
     // Second costs (for 5000 target)
     var siLines = addTablesSi * (I.mitadCost || 60000) + (I.officeDesktopPrinter || 0) + (I.scooterYadea || 0);
@@ -882,24 +882,71 @@
 
 
 
+  function redlineWcModel() {
+    var W = I.redlineWc || {};
+    var daily = E.currentDaily || 1200;
+    var kgPerPiece = (W.teffGramsPerPiece || 151.9) / 1000;
+    var whiteShare = W.whiteShare == null ? 0.9 : W.whiteShare;
+    var redShare = W.redShare == null ? 0.1 : W.redShare;
+    var whitePcs = daily * whiteShare;
+    var redPcs = daily * redShare;
+    var whiteQt = whitePcs * kgPerPiece * (W.whiteStockDays || 15) / 100;
+    var redQt = W.redStockQt || 5;
+    var freight = W.freightPerQt || 1300;
+    var whiteUnit = (W.whiteShewaPrice || 14000) + freight;
+    var redUnit = (W.redShewaPrice || 12500) + freight;
+    var whiteCost = Math.round(whiteQt * whiteUnit);
+    var redCost = Math.round(redQt * redUnit);
+    var teffTotal = whiteCost + redCost;
+    var fixedOps = W.fixedOps || 168860;
+    var pos = (W.posRentMonthly || 20000) * (W.posMonths || 6);
+    var force = (W.forceRentalDaily || 3000) * (W.forceRentalDays || 90);
+    var total = teffTotal + fixedOps + pos + force;
+    var redDays = Math.round(redQt * 100 / (redPcs * kgPerPiece));
+    var whitePerPiece = whiteUnit / 100 * kgPerPiece;
+    var redPerPiece = redUnit / 100 * kgPerPiece;
+    var mixPerPiece = whiteShare * whitePerPiece + redShare * redPerPiece;
+    var directPerPiece = (W.directDireDawaPerKg || 165) * kgPerPiece;
+    return {
+      whitePcs: whitePcs, redPcs: redPcs, whiteQt: whiteQt, redQt: redQt,
+      whiteUnit: whiteUnit, redUnit: redUnit, whiteCost: whiteCost, redCost: redCost,
+      teffTotal: teffTotal, fixedOps: fixedOps, pos: pos, force: force, total: total,
+      redDays: redDays, whitePerPiece: whitePerPiece, redPerPiece: redPerPiece,
+      mixPerPiece: mixPerPiece, directPerPiece: directPerPiece, gapPerPiece: directPerPiece - whitePerPiece,
+      whiteSale: W.whiteSalePerPiece || 42, redSale: W.redSalePerPiece || 40
+    };
+  }
+
   function renderInvestmentDetail(m) {
     renderModelTable(m);
     // ---- Redline Immediate ----
+    var W = redlineWcModel();
     var rlCards = document.getElementById('rlLineCards');
     if (rlCards) {
       rlCards.innerHTML = '';
       rlCards.appendChild(lcCard({
         title: 'Working capital (ERP-based + bulk teff plan)',
         titleAm: 'የሥራ ካፒታል (ከERP + የጅምላ ጤፍ እቅድ)',
-        cost: money(I.workingCapital || 0),
+        cost: money(I.workingCapital || W.total),
         summary: am()
-          ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት፡ የ30 ቀን እቃዎች 1,065,240 + የ30 ቀን ቋሚ ክወና 168,860 (የERP ደመወዝ 144,860 + መገልገያዎች 15,000 + ሌላ 9,000፤ የፋብሪካ ኪራይ አስቀድሞ ተከፍሏል) + የPOS ሱቅ ኪራይ 120,000 (20,000 × 6) + የፎርስ ኪራይ 540,000 (3,000 × 180 ቀን) = 1,894,100 ብር። የጅምላ ጤፍ፡ 50 ኩንታል × 13,000 = 650,000 ብር፣ በወር ሁለት ጊዜ ግዢ።'
-          : 'To sustain current 1,200 pcs/day: 30 days materials 1,065,240 + 30 days fixed ops 168,860 (ERP labour 144,860 + utilities 15,000 + other 9,000; factory rent already prepaid) + POS shop rent 120,000 (20,000 × 6) + force rental 540,000 (3,000 × 180 days) = 1,894,100 ETB. Bulk teff: 50 quintals × 13,000 = 650,000 ETB, bought twice monthly.'
+          ? 'የአሁኑን 1,200 ቁራጭ/ቀን አቅም ለማቆየት — የጤፍ ክምችት ' + money(W.teffTotal) + ' + የ30 ቀን ቋሚ ክወና ' + money(W.fixedOps) + ' + የPOS ሱቅ 6 ወር ' + money(W.pos) + ' + የፎርስ ኪራይ 3 ወር ' + money(W.force) + ' = ' + money(W.total) + '።'
+          : 'To sustain current 1,200 pcs/day — teff stock ' + money(W.teffTotal) + ' + 30 days fixed ops ' + money(W.fixedOps) + ' + 6 months POS shop ' + money(W.pos) + ' + 3 months force rental ' + money(W.force) + ' = ' + money(W.total) + '.',
+        breakdownTitle: am() ? 'የሥራ ካፒታል ክፍሎች' : 'Working capital components',
+        breakdown: [
+          { label: am() ? 'ነጭ ጤፍ (90% · 15 ቀን)' : 'White teff (90% · 15 days)', value: dec(W.whiteQt, 2) + ' qt × (' + fmt(W.whiteUnit) + ' ETB) = ' + money(W.whiteCost), note: am() ? '1,080 pcs/day · 151.9 g/piece · 14,000 Shewa + 1,300 freight' : '1,080 pcs/day · 151.9 g/piece · 14,000 Shewa + 1,300 freight' },
+          { label: am() ? 'ቀይ ጤፍ (10% · ' + W.redDays + ' ቀን)' : 'Red teff (10% · ' + W.redDays + ' days)', value: fmt(W.redQt) + ' qt × (' + fmt(W.redUnit) + ' ETB) = ' + money(W.redCost), note: '120 pcs/day · 12,500 Shewa + 1,300 freight' },
+          { label: am() ? 'የ30 ቀን ቋሚ ክወና' : '30 days fixed operations', value: money(W.fixedOps), note: am() ? 'የERP ደመወዝ 144,860 + መገልገያዎች 15,000 + ሌላ 9,000፤ የፋብሪካ ኪራይ አስቀድሞ ተከፍሏል' : 'ERP labour 144,860 + utilities 15,000 + other 9,000; factory rent already prepaid' },
+          { label: am() ? 'የPOS ሱቅ ኪራይ (6 ወር)' : 'POS shop rent (6 months)', value: money(W.pos), note: '20,000 × 6' },
+          { label: am() ? 'የፎርስ ኪራይ (3 ወር)' : 'Force rental (3 months)', value: money(W.force), note: '3,000 × 90 days' },
+          { label: am() ? 'ጠቅላላ' : 'Total', value: money(W.total) },
+          { label: am() ? 'ዋጋ ክፍተት' : 'Price gap', value: am() ? 'ድሬዳዋ 165 ብር/ኪ.ግ vs ሸዋ 140 + 13 ጭነት' : 'Dire Dawa 165 ETB/kg vs Shewa 140 + 13 freight', note: am() ? 'በነጭ ጤፍ እንጀራ በአንድ ቁራጭ +' + dec(W.gapPerPiece, 2) + ' ብር' : '+' + dec(W.gapPerPiece, 2) + ' ETB per white injera' },
+          { label: am() ? 'የጤፍ ዋጋ / እንጀራ' : 'Teff cost / injera', value: am() ? 'ነጭ ' + dec(W.whitePerPiece, 2) + ' · ቀይ ' + dec(W.redPerPiece, 2) + ' · ድብልቅ ' + dec(W.mixPerPiece, 2) + ' ብር' : 'White ' + dec(W.whitePerPiece, 2) + ' · red ' + dec(W.redPerPiece, 2) + ' · mix ' + dec(W.mixPerPiece, 2) + ' ETB', note: am() ? 'ፈንገስክ ለጊዜው ቀርቷል' : 'fenugreek left aside for now' }
+        ]
       }));
       rlCards.appendChild(lcCard({
         title: 'Marketing (1 month)',
         titleAm: 'ግብይት (1 ወር)',
-        cost: money(I.marketingMonthly || 55000),
+        cost: money(I.marketingMonthly || 50000),
         summary: am() ? 'የአሁኑን 1,200 ቁራጭ/ቀን ምርት ለመሸጥና ለማቆየት የ1 ወር ግብይት።' : 'One month of marketing to sell and sustain current 1,200 pcs/day output.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
@@ -911,29 +958,29 @@
           { label: am() ? 'ፖስተር ማተም' : 'Poster printing', value: '3,000 ETB' },
           { label: am() ? 'TikTok ተጽዕኖ ፈጣሪዎች' : 'TikTok influencers', value: am() ? '10,000 ETB (የግንዛቤ ማስታወቂያ፣ ቻሌንጆች)' : '10,000 ETB (awareness, challenges)' },
           { label: am() ? 'ሌሎች የግብይት ቻናሎች' : 'Other marketing channels', value: '5,000 ETB' },
-          { label: am() ? 'ጠቅላላ' : 'Total', value: money(I.marketingMonthly || 55000) },
+          { label: am() ? 'ጠቅላላ' : 'Total', value: money(I.marketingMonthly || 50000) },
           { label: am() ? 'የተረጋገጠ አውድ' : 'Confirmed context', value: am() ? '1,900 TikTok ተከታዮች፤ ትኩረት በድሬዳዋ HORECA እና ችርቻሮ መሪዎች' : '1,900 TikTok followers; focus on Dire Dawa HORECA and retail leads' }
         ]
       }));
       rlCards.appendChild(lcCard({
         title: 'Delivery bikes × 3',
         titleAm: 'የማድረሻ ሳይክሎች × 3',
-        cost: money(I.bikesCost || 150000),
+        cost: money(I.bikesCost || 120000),
         summary: am() ? 'ለቤት ለቤት ማድረስ የሚያገለግሉ የማድረሻ ሳይክሎች፣ በተለይ ለቤተሰብ ጥቅል ምርቶቻችን።' : 'Delivery bikes for home-to-door delivery, especially for our family package products.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
-          { label: am() ? 'የማድረሻ ሳይክሎች' : 'Delivery bikes', value: '3 × 50,000 ETB = ' + money(I.bikesCost || 150000) },
+          { label: am() ? 'የማድረሻ ሳይክሎች' : 'Delivery bikes', value: '3 × 40,000 ETB = ' + money(I.bikesCost || 120000) },
           { label: am() ? 'የተገመተ ወርሃዊ ቁጠባ' : 'Estimated monthly saving', value: am() ? '~132,000 ETB/ወር ከራይደር ክፍያ በኋላ (ጠንቃቃ ግምት)' : '~132,000 ETB/month after rider pay (conservative model estimate)' }
         ]
       }));
       rlCards.appendChild(lcCard({
         title: '3-phase meter upgrade: 12 kW → 24 kW',
         titleAm: 'የ3-ፋዝ ሜትር ማሻሻያ፡ 12 kW → 24 kW',
-        cost: money(I.meterUpgrade || 100000),
+        cost: money(I.meterUpgrade || 50000),
         summary: am() ? 'ለአሁኑ 1,200 ቁራጭ/ቀን ምርት አስተማማኝ የኤሌክትሪክ አቅም ለማረጋገጥ የሜትር ማሻሻያ።' : 'Meter upgrade to support reliable electrical capacity for current 1,200 pcs/day operations.',
         breakdownTitle: am() ? 'የወጪ ዝርዝር' : 'Cost breakdown',
         breakdown: [
-          { label: am() ? 'የሜትር ማሻሻያ 12 kW → 24 kW' : 'Meter upgrade 12 kW → 24 kW', value: money(I.meterUpgrade || 100000) + (am() ? ' (ግምት)' : ' (estimate)') },
+          { label: am() ? 'የሜትር ማሻሻያ 12 kW → 24 kW' : 'Meter upgrade 12 kW → 24 kW', value: money(I.meterUpgrade || 50000) + (am() ? ' (ግምት)' : ' (estimate)') },
           { label: am() ? 'የአሠራር ተጽእኖ' : 'Operational impact', value: am() ? 'በአሁኑ 1,200 ቁራጭ/ቀን ምርት የእረፍት ጊዜንና የትሪፕ አደጋን ይቀንሳል' : 'Reduces downtime and trip risk during current 1,200 pcs/day production' }
         ]
       }));
@@ -942,19 +989,19 @@
     if (rlCat) {
       rlCat.innerHTML = '';
       rlCat.appendChild(catCard({ en: 'Working capital', am: 'የሥራ ካፒታል', lines: [
-        { label: am() ? 'የሥራ ካፒታል (30 ቀን እቃዎች + 30 ቀን ቋሚ ክወና + POS ሱቅ 6 ወር + ፎርስ ኪራይ 6 ወር)' : 'Working capital (30 days materials + 30 days fixed ops + 6 months POS shop + 6 months force rental)', cost: money(I.workingCapital || 0), value: I.workingCapital || 0 }
+        { label: am() ? 'የሥራ ካፒታል (15 ቀን ነጭ ጤፍ + 5 ኩንታል ቀይ ጤፍ + 30 ቀን ቋሚ ክወና + POS 6 ወር + ፎርስ 3 ወር)' : 'Working capital (15-day white teff + 5 qt red teff + 30 days fixed ops + 6 months POS + 3 months force rental)', cost: money(I.workingCapital || W.total), value: I.workingCapital || W.total }
       ]}));
       rlCat.appendChild(catCard({ en: 'Marketing', am: 'ግብይት', lines: [
-        { label: am() ? 'ግብይት (1 ወር)' : 'Marketing (1 month)', cost: money(I.marketingMonthly || 55000), value: I.marketingMonthly || 55000 }
+        { label: am() ? 'ግብይት (1 ወር)' : 'Marketing (1 month)', cost: money(I.marketingMonthly || 50000), value: I.marketingMonthly || 50000 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Delivery units', am: 'የማድረሻ አሃዶች', lines: [
-        { label: am() ? 'ሳይክሎች × 3' : 'Bikes × 3', cost: money(I.bikesCost || 150000), value: I.bikesCost || 150000 }
+        { label: am() ? 'ሳይክሎች × 3' : 'Bikes × 3', cost: money(I.bikesCost || 120000), value: I.bikesCost || 120000 }
       ]}));
       rlCat.appendChild(catCard({ en: 'Utilities / meter', am: 'ኤሌክትሪክ / ሜትር', lines: [
-        { label: am() ? 'ሜትር 12 kW → 24 kW' : 'Meter 12 kW → 24 kW', cost: money(I.meterUpgrade || 100000), value: I.meterUpgrade || 100000 }
+        { label: am() ? 'ሜትር 12 kW → 24 kW' : 'Meter 12 kW → 24 kW', cost: money(I.meterUpgrade || 50000), value: I.meterUpgrade || 50000 }
       ]}));
-      rlCat.appendChild(catCard({ en: 'Contingency (3%)', am: 'ድንገተኛ (3%)', lines: [
-        { label: am() ? 'በWC + ግብይት + ሳይክሎች + ሜትር ላይ 3%' : '3% on WC + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
+      rlCat.appendChild(catCard({ en: 'Contingency (5%)', am: 'ድንገተኛ (5%)', lines: [
+        { label: am() ? 'በWC + ግብይት + ሳይክሎች + ሜትር ላይ 5%' : '5% on WC + marketing + bikes + meter', cost: money(m.rlContingency || 0), value: m.rlContingency || 0 }
       ]}));
     }
 

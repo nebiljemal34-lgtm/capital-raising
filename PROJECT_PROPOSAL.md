@@ -141,7 +141,7 @@ Channel mix for injera: HORECA / retail / home delivery at equal share (Q42), ov
 
 ### 4.3 Investment and payback
 
-Each line: quantity × unit cost, supplier, timing, mandatory gate and saving. Category subtotals plus 3% contingency. Payback computed from incremental cash flow, not from revenue.
+Each line: quantity × unit cost, supplier, timing, mandatory gate and saving. Category subtotals plus contingency (5% for Redline, 3% for Second). Payback computed from incremental cash flow, not from revenue.
 
 ### 4.4 Evidence labelling
 

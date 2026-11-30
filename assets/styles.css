@@ -398,9 +398,11 @@ td.b{font-weight:600}
 .line-card .lc-row{border-top:1px solid var(--border);padding-top:8px}
 .line-card .lc-row .k{font-family:var(--font-display);letter-spacing:.1em;font-size:9px;text-transform:uppercase;color:var(--muted)}
 .line-card .lc-row .t{font-size:12px;color:var(--navy-800);margin-top:3px;line-height:1.42}
-.line-card .lc-list{margin:4px 0 0 0;padding-left:18px;font-size:12px;color:var(--navy-800);line-height:1.5}
-.line-card .lc-list li{margin-bottom:4px}
-.line-card .lc-list li:last-child{margin-bottom:0}
+.line-card .lc-list{margin:6px 0 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:12px;color:var(--navy-800);line-height:1.5}
+.line-card .lc-list li{position:relative;margin:0;padding:8px 10px 8px 25px;background:linear-gradient(90deg,rgba(191,163,119,.13),rgba(191,163,119,.05));border:1px solid rgba(191,163,119,.32);border-radius:9px}
+.line-card .lc-list li::before{content:'◆';position:absolute;left:9px;top:9px;color:var(--gold-deep);font-size:9px;line-height:1}
+.line-card .lc-list li b{font-weight:700;color:var(--navy-800)}
+.line-card .lc-list li b::after{content:' ·';color:var(--gold-700);font-weight:700}
 .line-card .lc-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 
 .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
