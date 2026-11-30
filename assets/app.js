@@ -762,7 +762,7 @@
       : 'ERP software: 500,000 ETB current value; 500,000 ETB recorded cost — already an asset, not new cash required.');
     setText('#contingencyNote', am()
       ? '3% ድንገተኛ የሚሰላው በተመዘገቡ መስመሮች ላይ ይተገበራል።'
-      : '3% contingency applied to defined costed lines; see each tier for details.');
+      : '5% contingency on Redline costed lines, 3% on Second tables; see each tier for details.');
     renderInvestmentDetail(m);
   }
 

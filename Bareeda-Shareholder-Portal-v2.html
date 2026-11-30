@@ -1885,7 +1885,7 @@ body.dk-present .dk-slide{min-height:calc(100vh - 46px);scroll-margin-top:46px}
         </header>
         <div class="dk-risks">
           <div class="dk-risk dk-r" style="--i:2"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-bolt"/></svg><b>Power cuts stop baking</b></div><dl><dt>In place today</dt><dd>Wood-fired backup mitads, four spare mitads, a 3 kW generator.</dd><dt>With this round</dt><dd>Meter upgrade from 12 to 24 kW. A 20 kW generator follows in Phase 2.</dd></dl></div>
-          <div class="dk-risk dk-r" style="--i:3"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-cash"/></svg><b>Cash runs out before sales arrive</b></div><dl><dt>In place today</dt><dd>ETB 5,422.05 on hand (ERP, danger). Rent prepaid for the year.</dd><dt>With this round</dt><dd>ETB <span data-dk="wc"></span> of working capital: 14 days of materials and 30 days of fixed costs.</dd></dl></div>
+          <div class="dk-risk dk-r" style="--i:3"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-cash"/></svg><b>Cash runs out before sales arrive</b></div><dl><dt>In place today</dt><dd>ETB 5,422.05 on hand (ERP, danger). Rent prepaid for the year.</dd><dt>With this round</dt><dd>ETB <span data-dk="wc"></span> of working capital: 15-day white-teff stock plus 5 qt red teff, 3 months fixed operations, 6 months POS shop rent and 3 months force rental.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:4"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-grain"/></svg><b>Teff price jumps</b></div><dl><dt>Exposure</dt><dd>Teff is <span data-dk="teffShare"></span> of the cost of one injera.</dd><dt>Mitigation</dt><dd>Buy 50 quintals at a time, store whole grain, move to farmer-direct supply.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:5"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-target"/></svg><b>Demand is not yet proven</b></div><dl><dt>Exposure</dt><dd>No contract is signed. Sales are about 40 a day.</dd><dt>Mitigation</dt><dd><span data-dk="prospects"></span> prospects to sample; the receipt and the purity guarantee are the opening offer. Break-even needs only <span data-dk="bePcs"></span> a day.</dd></dl></div>
           <div class="dk-risk dk-r" style="--i:6"><div class="dk-risk-h"><svg class="dk-ic"><use href="#i-clock"/></svg><b>Two-day shelf life</b></div><dl><dt>Exposure</dt><dd>Dire Dawa heat. Unsold injera is lost.</dd><dt>Mitigation</dt><dd>Bake to order, deliver the same day, dry safe rejects into Dirqosh.</dd></dl></div>
@@ -8133,7 +8133,7 @@ window.BAREEDA_DATA = {
       : 'ERP software: 500,000 ETB current value; 500,000 ETB recorded cost — already an asset, not new cash required.');
     setText('#contingencyNote', am()
       ? '3% ድንገተኛ የሚሰላው በተመዘገቡ መስመሮች ላይ ይተገበራል።'
-      : '3% contingency applied to defined costed lines; see each tier for details.');
+      : '5% contingency on Redline costed lines, 3% on Second tables; see each tier for details.');
     renderInvestmentDetail(m);
   }
 
@@ -9763,7 +9763,7 @@ window.BAREEDA_DATA = {
       ['Desktop & printer', I.officeDesktopPrinter || 0],
       ['Meter upgrade 12 → 24 kW', I.meterUpgrade || 0],
       ['Launch marketing · 1 month', I.marketingMonthly || 0],
-      ['Contingency · 3%', cont]
+      ['Contingency · 5% / 3%', cont]
     ].filter(function (f) { return f[1] > 0; });
     var fundsSum = funds.reduce(function (a, f) { return a + f[1]; }, 0);
     if (Math.abs(fundsSum - ask) > 1 && window.console) console.warn('Deck: use-of-funds lines (' + fundsSum + ') do not sum to the ask (' + ask + ').');

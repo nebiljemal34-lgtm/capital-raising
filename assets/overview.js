@@ -101,7 +101,7 @@
       ['Desktop & printer', I.officeDesktopPrinter || 0],
       ['Meter upgrade 12 → 24 kW', I.meterUpgrade || 0],
       ['Launch marketing · 1 month', I.marketingMonthly || 0],
-      ['Contingency · 3%', cont]
+      ['Contingency · 5% / 3%', cont]
     ].filter(function (f) { return f[1] > 0; });
     var fundsSum = funds.reduce(function (a, f) { return a + f[1]; }, 0);
     if (Math.abs(fundsSum - ask) > 1 && window.console) console.warn('Deck: use-of-funds lines (' + fundsSum + ') do not sum to the ask (' + ask + ').');
