@@ -1128,7 +1128,8 @@
   // Renamed product keys keep any photo the user already attached.
   var PRODUCT_PHOTO_ALIASES = {
     'six:teff-teqorach-dabo': 'six:ef-teqorach-dabo',
-    'six:hibist-dabo': 'six:tekur-dabo'
+    'six:hibist-dabo': 'six:tekur-dabo',
+    'six:mulmul': 'six:dabo-bushneto'
   };
   // Card removed from the plan — drop any photo saved for it.
   var PRODUCT_PHOTO_REMOVE = ['six:gebs-baltina'];

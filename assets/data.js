@@ -4072,8 +4072,8 @@ window.BAREEDA_DATA = {
     },
     {
       "name": {
-        "en": "Dabo bushneto",
-        "am": "ዳቦ ቡሽኔቶ"
+        "en": "Mulmul",
+        "am": "ሙልሙል"
       },
       "category": {
         "en": "Cultural bread",
