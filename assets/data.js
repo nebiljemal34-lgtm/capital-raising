@@ -920,25 +920,6 @@ window.BAREEDA_DATA = {
       "price": "420 – 500 ETB"
     },
     {
-      "n": 5,
-      "group": {
-        "en": "Shiro / Chickpea-bean-lentil blends",
-        "am": "ሽሮ — የሽምብራ/ባቄላ/ምስር ዱቄት ውህዶች"
-      },
-      "name": {
-        "en": "Mitten Pea Shiro (ምጥን አተር ሽሮ)",
-        "am": "ምጥን አተር ሽሮ"
-      },
-      "pack": "1 kg",
-      "low": 500,
-      "high": 650,
-      "note": {
-        "en": "Higher-quality pea-based shiro",
-        "am": "Higher-quality pea-based shiro"
-      },
-      "price": "500 – 650 ETB"
-    },
-    {
       "n": 6,
       "group": {
         "en": "Shiro / Chickpea-bean-lentil blends",

@@ -41,7 +41,7 @@ The build is staged. Stage 1 (UI framework) is complete. Stage 2 (deep build) be
 | **Feasibility summary** | Three separated businesses (injera, 6-month products, peanut), each ending with Ethiopian feasibility studies and research references. |
 | **Investment required** | Three categories: immediate injera, after-6-months products, strategic peanut. Line items carry quantity, unit cost, supplier, timing and cost saving. |
 | **Financial projection** | Four views: injera only, Baltena/Dabo/dried fruit, peanut, and a combined strategic profitability card. |
-| **Products & pipeline** | Operating now vs next 6 months; HD image placeholders; category/type/price; 45-item Baltina price list; cultural bread list; catering; dried fruits. |
+| **Products & pipeline** | Operating now vs next 6 months; HD image placeholders; category/type/price; 44-item Baltina price list; cultural bread list; catering; dried fruits. |
 | **Customers & prospects** | Categorised: injera, Dabo/Baltena/dried food, peanut. Verified Dire Dawa prospects listed by name and location only. |
 | **Team & employees** | No photos; roles from ERP including multi-role assignments; structured questionnaire to collect names. |
 | **Export** | Djibouti, Somaliland, Canada, USA and others; Ethiopia's market share (last 5 years, current, forecast) and our entry gap, cited from public sources. |
@@ -114,7 +114,7 @@ Total teff input 151.9 g; total water 244.5 ml. This must be reconciled with you
 
 - **Operating now:** White Teff, Red Teff, Family, HORECA (prices above). All other lines are *not started* — company in establishment stage.
 - **Next 6 months:** አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, የህብስት ዳቦ, ሙልሙል, ልዩ ሙልሙል, የ አጃ ዳቦ 2 ኪሎ, ቆጮ ቀይ ዝርግ, ተቆራጭ አነባበሮ, አንባሻ, የደረቀ ፍሩት, plus catering. Pack and price to be researched; local and export prices shown separately.
-- **Baltina:** 45 items with proposed price ranges supplied. Display format (range vs midpoint) pending. Brand/market-volatility notes retained as caveats, not claims.
+- **Baltina:** 44 items with proposed price ranges supplied. Display format (range vs midpoint) pending. Brand/market-volatility notes retained as caveats, not claims.
 - **Dried fruit:** deep research required on best export fruits, post-harvest loss from absent cold rooms and vehicles, and export opportunity.
 
 ---
@@ -161,7 +161,7 @@ Each line: quantity × unit cost, supplier, timing, mandatory gate and saving. C
 | ECAE claim | 34 registered injera bakers in Dire Dawa, none with ECAE product-purity certificate — treat as management research, label verification status. |
 | Export | Ethiopia's exports by product for last 5 years, current year and forecast; Canada demand and marketing/sales channels; destination countries. |
 | Dried fruit | Best export fruits, post-harvest loss from missing cold rooms/vehicles, export opportunity, estimated prices. |
-| Baltina products | Pack and price research; category structure per your 45-item list. |
+| Baltina products | Pack and price research; category structure per your 44-item list. |
 | Peanut | 140-question scope (mostly outstanding). |
 
 Research outputs go into the feasibility page as "research basis", each with a source label. No study finding is paraphrased as fact without a source.

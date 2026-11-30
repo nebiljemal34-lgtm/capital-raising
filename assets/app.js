@@ -1132,7 +1132,7 @@
     'six:mulmul': 'six:dabo-bushneto'
   };
   // Card removed from the plan — drop any photo saved for it.
-  var PRODUCT_PHOTO_REMOVE = ['six:gebs-baltina'];
+  var PRODUCT_PHOTO_REMOVE = ['six:gebs-baltina', 'baltena:n5'];
 
   var DEFAULT_PRODUCT_PHOTOS = {
     'six:aja-teqorach-dabo': 'assets/img/aja-teqorach-dabo.png'
@@ -1328,12 +1328,13 @@
     var grid = $('#baltenaGrid');
     if (!grid) return;
     grid.innerHTML = '';
-    (D.baltena || []).forEach(function (b) {
+    (D.baltena || []).forEach(function (b, i) {
       var card = el('div','prod-card');
       var ph = productPhoto('baltena', 'n' + b.n, tx(b.name));
       card.appendChild(ph);
       var inn = el('div','in');
-      inn.appendChild(el('div','lab', String(b.n).padStart(2,'0') + ' · ' + tx(b.group)));
+      // Display numbers stay sequential; b.n remains the stable photo key.
+      inn.appendChild(el('div','lab', String(i + 1).padStart(2,'0') + ' · ' + tx(b.group)));
       inn.appendChild(el('h4', null, tx(b.name)));
       if (b.name && b.name.am) inn.appendChild(el('div','am', b.name.am));
       inn.appendChild(el('div','cat-note', b.pack + ' · ' + tx(b.note || '')));
