@@ -4024,8 +4024,8 @@ window.BAREEDA_DATA = {
     },
     {
       "name": {
-        "en": "Ef teqorach dabo",
-        "am": "ኤፍ ተቆራጭ ዳቦ"
+        "en": "Teff teqorach dabo",
+        "am": "ጤፍ ተቆራጭ ዳቦ"
       },
       "category": {
         "en": "Cultural bread",

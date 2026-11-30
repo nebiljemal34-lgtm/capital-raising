@@ -1125,6 +1125,10 @@
   var PRODUCT_PHOTO_LIMIT = 4200000;      // characters; safely below the ~5M localStorage quota
   var PRODUCT_PHOTO_MAX_CHARS = 90000;    // per-image ceiling after compression
   var productPhotoCache = null;
+  // Renamed product keys keep any photo the user already attached.
+  var PRODUCT_PHOTO_ALIASES = {
+    'six:teff-teqorach-dabo': 'six:ef-teqorach-dabo'
+  };
 
   var DEFAULT_PRODUCT_PHOTOS = {
     'six:aja-teqorach-dabo': 'assets/img/aja-teqorach-dabo.png'
@@ -1156,6 +1160,19 @@
         });
       }
     } catch (e) { map = {}; }
+    var migrated = false;
+    Object.keys(PRODUCT_PHOTO_ALIASES).forEach(function (to) {
+      var from = PRODUCT_PHOTO_ALIASES[to];
+      if (!map[to] && map[from]) {
+        map[to] = map[from];
+        delete map[from];
+        migrated = true;
+      }
+    });
+    if (migrated) {
+      try { localStorage.setItem(PRODUCT_PHOTO_KEY, JSON.stringify({ v: PRODUCT_PHOTO_VERSION, photos: map })); }
+      catch (e) { /* keep the in-memory copy for this session */ }
+    }
     productPhotoCache = map;
     return map;
   }

@@ -19,7 +19,7 @@
 
 ## Workstream 1 — Pack and price research: 9 cultural breads/products + catering
 
-**Objective:** Local and export pack/price structure for አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ኤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, ጥቁር ዳቦ, ዳቦ ቡሽኔቶ, ገብስ ባልትና, አንባሻ, የደረቀ ፍራፍሬ and catering.
+**Objective:** Local and export pack/price structure for አጃ ተቆራጭ ዳቦ, ገብስ ተቆራጭ ዳቦ, ጤፍ ተቆራጭ ዳቦ, ጥቁር ስንዴ, ጥቁር ዳቦ, ዳቦ ቡሽኔቶ, ገብስ ባልትና, አንባሻ, የደረቀ ፍራፍሬ and catering.
 
 ### Critical caveat
 
@@ -33,7 +33,7 @@ No publicly verifiable, product-by-product price list exists for these nine spec
 | Standard commercial bread, Addis Ababa (benchmark) | single loaf | 15–30 ETB; specialty/branded bakery items 30–80 ETB | — | — | **PARTIAL** (market-summary snippet; full report paywalled) | https://www.indexbox.io/store/ethiopia-bakers-wares-no-added-sweetening-market-analysis-forecast-size-trends-and-insights |
 | አጃ ተቆራጭ ዳቦ (oat sliced bread) | 400 g retail pack | none found | 45–60 | 2.50–3.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ገብስ ተቆራጭ ዳቦ (barley sliced bread) | 400 g retail pack | none found | 45–60 | 2.50–3.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
-| ኤፍ ተቆራጭ ዳቦ (fortified/enriched sliced bread) | 400 g retail pack | none found | 50–70 | 2.80–4.00/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
+| ጤፍ ተቆራጭ ዳቦ (teff sliced bread) | 400 g retail pack | none found | 50–70 | 2.80–4.00/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ጥቁር ስንዴ (black wheat product) | 500 g pack | none found | 55–75 | 3.00–4.50/kg FOB | **ESTIMATE — not verifiable** | product type described in community recipe sources, e.g. https://theethiopianfood.com/ethiopian-breads |
 | ጥቁር ዳቦ (black bread) | 500 g pack | none found | 55–75 | 3.00–4.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
 | ዳቦ ቡሽኔቶ (busheneto bread) | 500 g pack | none found | 60–80 | 3.20–4.50/kg FOB | **ESTIMATE — not verifiable** | no product-specific public price found |
